@@ -234,7 +234,16 @@ select{-webkit-appearance:none;appearance:none;padding-inline-end:38px;backgroun
 @keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 @media print{#splash{display:none!important}}
 </style>
-<script>try{var c=window.Capacitor;if((c&&c.isNativePlatform&&c.isNativePlatform())||/; wv\)/.test(navigator.userAgent))document.documentElement.classList.add("native")}catch(e){}</script>
+<script>try{var c=window.Capacitor;if((c&&c.isNativePlatform&&c.isNativePlatform())||/; wv\)/.test(navigator.userAgent))document.documentElement.classList.add("native");if(document.documentElement.classList.contains("native")||(/Android/.test(navigator.userAgent)&&innerHeight>=screen.height-4))document.documentElement.classList.add("e2e")}catch(e){}</script>
+<style>
+:root{--sat:env(safe-area-inset-top,0px)}html.e2e{--sat:max(env(safe-area-inset-top,0px),36px)}
+header{padding-top:calc(12px + var(--sat))}
+#box .x{width:44px;height:44px;font-size:26px;z-index:2}
+@media screen{#box,#box.full{max-height:calc(100% - var(--sat) - 56px)}#box.full{height:calc(100% - var(--sat) - 56px);border-radius:26px 26px 0 0}}
+#box.full h2{min-height:44px}#box.full>.backb{align-self:flex-start;min-height:44px;padding-inline:22px}
+#scan{padding-top:calc(16px + var(--sat))}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:22px;height:22px;margin:0}
+</style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><img src="icons/icon-512.png" alt=""><b>Wadiestock</b><small>تسيير المخزون والتوزيع</small><i></i></div>
@@ -243,7 +252,480 @@ select{-webkit-appearance:none;appearance:none;padding-inline-end:38px;backgroun
 <nav id="nav"></nav>
 <main id="main"><div class="empty"><span class="spin"></span><br>جارٍ التحميل…</div></main>
 <div id="modal"><div id="box"></div></div>
-<script src="i18n.js"></script>
+<script>
+(function(){
+let lang='ar';try{lang=localStorage.getItem('lang')==='fr'?'fr':'ar'}catch(e){}
+window.LANG=lang;
+const root=document.documentElement;root.lang=lang;root.dir=lang==='fr'?'ltr':'rtl';
+window.toggleLang=()=>{try{localStorage.setItem('lang',lang==='fr'?'ar':'fr')}catch(e){}location.reload()};
+const b=document.getElementById('lang');b.textContent=lang==='fr'?'ع':'FR';
+if(lang!=='fr')return;
+const D=`تحميل|Charger
+إرجاع للمستودع|Retour au dépôt
+إرجاع كل الحمولة|Retourner tout le chargement
+الحمولة|Chargement
+حمولة {}|Chargement de {}
+حمولتي|Mon chargement
+في المستودع {}|Au dépôt : {}
+مع الموزع {}|Chez le distributeur : {}
+تأكيد التحميل|Confirmer le chargement
+تأكيد الإرجاع|Confirmer le retour
+لا سلعة مع هذا الموزع|Aucune marchandise chez ce distributeur
+أدخل الكمية|Saisissez la quantité
+الكمية أكبر من المتاح: {}|Quantité supérieure au disponible : {}
+تم تحميل الموزع|Distributeur chargé
+تم الإرجاع إلى المستودع|Retourné au dépôt
+تعذّر الحفظ، حدّث قواعد Firestore|Échec : mettez à jour les règles Firestore
+تعذّر تحميل الحمولة|Impossible de charger le chargement
+لم يحمّل لك المدير أي سلعة بعد|Le gérant ne vous a encore rien chargé
+حمولتك فارغة. اطلب من المدير تحميلها|Chargement vide. Demandez au gérant de le remplir
+منتجات في الحمولة: {}|Produits chargés : {}
+هل تريد تسجيل الخروج؟|Voulez-vous vous déconnecter ?
+ستحتاج إلى البريد وكلمة السر للدخول من جديد.|Il faudra l’e-mail et le mot de passe pour vous reconnecter.
+نعم، خروج|Oui, quitter
+تأكيد الخروج|Confirmer la déconnexion
+كلمة سر الحذف والتعديل|Mot de passe suppression et modification
+مفعّلة|Activé
+غير مفعّلة|Désactivé
+كلمة السر الجديدة (4 أحرف أو أرقام فأكثر)|Nouveau mot de passe (4 caractères ou chiffres min.)
+تأكيد كلمة السر|Confirmer le mot de passe
+طلبها عند الحذف|Le demander pour supprimer
+طلبها عند التعديل|Le demander pour modifier
+كلمة سر حسابك (للتأكيد)|Mot de passe de votre compte (confirmation)
+إزالة كلمة السر|Retirer le mot de passe
+تمت إزالة كلمة السر|Mot de passe retiré
+تم حفظ كلمة السر|Mot de passe enregistré
+أدخل كلمة السر للمتابعة|Saisissez le mot de passe pour continuer
+كلمة السر خاطئة|Mot de passe incorrect
+تأكيد|Confirmer
+اكتب كلمة سر حسابك|Saisissez le mot de passe du compte
+الإعدادات|Paramètres
+خروج|Quitter
+جارٍ التحميل…|Chargement…
+المتابعة|Suivi
+المخزون|Stock
+الزبائن|Clients
+الطرق|Tournées
+الموزعون|Distributeurs
+العمليات|Opérations
+طريقي|Ma tournée
+عملياتي|Mes opérations
+تعذّر تحميل Firebase. تحقق من الإنترنت ثم أعد فتح الصفحة.|Impossible de charger Firebase. Vérifiez Internet puis rouvrez la page.
+تعذّر تحميل Firebase. تحقق من اتصال الإنترنت ثم أعد فتح الصفحة.|Impossible de charger Firebase. Vérifiez la connexion puis rouvrez la page.
+تعذّر تحميل {}|Impossible de charger {}
+كود التفعيل غير صحيح|Code d’activation incorrect
+هذا الكود منتهي الصلاحية|Ce code a expiré
+تم التفعيل إلى غاية {}|Activé jusqu’au {}
+تعذّر حفظ الكود|Impossible d’enregistrer le code
+كود التفعيل|Code d’activation
+تفعيل الاشتراك|Activer l’abonnement
+انتهى الاشتراك|Abonnement expiré
+التطبيق غير مفعّل|Application non activée
+الاشتراك متاح لمدة 3 أشهر أو 6 أشهر أو سنة. أرسل معرّف النسخة إلى المزوّد للحصول على الكود.|Abonnement de 3 mois, 6 mois ou 1 an. Envoyez l’identifiant au fournisseur pour obtenir le code.
+معرّف النسخة:|Identifiant :
+تواصل مع المدير لتجديد الاشتراك.|Contactez le gérant pour renouveler l’abonnement.
+الاشتراك|Abonnement
+صالح إلى غاية|Valable jusqu’au
+(بقي {} يومًا)|({} jours restants)
+البيع وإصدار الفواتير|Vendre et facturer
+تحصيل الديون|Encaisser les dettes
+عرض صفحة المخزون|Voir le stock
+إضافة زبائن إلى طرقه|Ajouter des clients à ses tournées
+إضافة طرق جديدة لنفسه|Créer ses propres tournées
+الصلاحيات|Permissions
+صلاحيات {}|Permissions de {}
+تم حفظ الصلاحيات|Permissions enregistrées
+تعذّر الحفظ|Échec de l’enregistrement
+أغلق يوم {} أولًا|Clôturez d’abord la journée du {}
+تم غلق هذا اليوم. اطلب من المدير إعادة فتحه|Journée clôturée. Demandez au gérant de la rouvrir
+غلق يوم {}|Clôture du {}
+عدد الفواتير|Nombre de factures
+إجمالي المبيعات|Total des ventes
+بيع بالدين|Ventes à crédit
+المبلغ الواجب تسليمه|Montant à remettre
+المبلغ المسلَّم فعليًا|Montant réellement remis
+ملاحظة (اختياري)|Remarque (facultatif)
+بعد الغلق لا يمكن إضافة بيع أو تحصيل لهذا اليوم.|Après la clôture, aucune vente ni encaissement pour ce jour.
+تأكيد الغلق|Confirmer la clôture
+إلغاء|Annuler
+المبلغ مطابق|Montant exact
+عجز: {}|Manque : {}
+زيادة: {}|Excédent : {}
+أدخل المبلغ المسلَّم|Saisissez le montant remis
+تعذّر الغلق، تحقق من الاتصال|Clôture impossible, vérifiez la connexion
+وصل غلق يوم {}|Reçu de clôture du {}
+الموزع:|Distributeur :
+الواجب تسليمه|À remettre
+المسلَّم|Remis
+الفارق|Écart
+طباعة|Imprimer
+إغلاق|Fermer
+إعادة فتح اليوم|Rouvrir la journée
+سيُحذف غلق|La clôture de
+ليوم|du
+ليتمكن من التعديل ثم الغلق من جديد.|sera supprimée pour permettre la correction puis une nouvelle clôture.
+إعادة الفتح|Rouvrir
+الوصل|Reçu
+إعادة فتح|Rouvrir
+لا يوجد أي غلق بعد|Aucune clôture
+{} · المسلَّم {} ·|{} · Remis {} ·
+المسلَّم {} ·|Remis {} ·
+الفارق {}|Écart {}
+فعّل بريدك الإلكتروني|Confirmez votre e-mail
+أرسلنا رابط التفعيل إلى|Lien d’activation envoyé à
+. افتح الرسالة واضغط الرابط، ثم ارجع هنا.|. Ouvrez le message, cliquez sur le lien, puis revenez ici.
+لم تصلك؟ تحقق من البريد غير المرغوب (Spam).|Rien reçu ? Vérifiez les courriers indésirables (Spam).
+فعّلت بريدي، متابعة|E-mail confirmé, continuer
+إعادة إرسال الرابط|Renvoyer le lien
+تم إرسال رابط التفعيل|Lien d’activation envoyé
+انتظر قليلًا ثم أعد المحاولة|Patientez un peu puis réessayez
+لم يتم التفعيل بعد|Pas encore activé
+تحقق من الاتصال|Vérifiez la connexion
+أُرسلت رسالة إلى {}|Message envoyé à {}
+تعذّر الإرسال، تحقق من البريد|Envoi impossible, vérifiez l’e-mail
+اكتب بريدك في الخانة أولًا|Saisissez d’abord votre e-mail
+تم تفعيل الموزع|Distributeur activé
+تم إيقاف الموزع|Distributeur suspendu
+صورة المنتج (اختياري)|Photo du produit (facultatif)
+التقط صورة أو اختر من الهاتف|Prendre une photo ou choisir
+صورة المنتج|Photo du produit
+حجم الصورة: {} ك.ب|Taille : {} Ko
+إزالة الصورة|Retirer la photo
+تعذّرت قراءة الصورة، جرّب صورة أخرى|Image illisible, essayez-en une autre
+الحساب موقوف|Compte suspendu
+تواصل مع المدير لإعادة تفعيله.|Contactez le gérant pour le réactiver.
+إعادة المحاولة|Réessayer
+هذا الحساب غير مفعّل لدى المدير بعد، أو أن قواعد Firestore لم تُضبط.|Compte pas encore activé par le gérant, ou règles Firestore non configurées.
+جارٍ التحقق من الاشتراك…|Vérification de l’abonnement…
+المدير · {}|Gérant · {}
+موزع · {}|Distributeur · {}
+ينتهي اشتراكك خلال {} يومًا.|Votre abonnement expire dans {} jours.
+تجديد|Renouveler
+إعداد Firebase (مرة واحدة)|Configuration Firebase (une seule fois)
+أنشئ مشروعًا في|Créez un projet sur
+(الخطة المجانية Spark).|(offre gratuite Spark).
+أضف تطبيق ويب وانسخ|Ajoutez une application web et copiez
+الصقه في ملف|Collez-le dans le fichier
+مكان PASTE.|à la place de PASTE.
+Authentication ← فعّل|Authentication → activez
+Firestore Database ← أنشئ قاعدة، ثم Rules والصق القواعد أدناه وانشر.|Firestore Database → créez la base, puis collez les règles ci-dessous dans Rules et publiez.
+انشر المجلد على استضافة HTTPS وشارك الرابط.|Publiez le dossier sur un hébergement HTTPS et partagez le lien.
+قواعد Firestore|Règles Firestore
+سجّل دخولك للمتابعة|Connectez-vous pour continuer
+تسجيل الدخول|Connexion
+تسيير المخزون والتوزيع|Gestion de stock et distribution
+إظهار كلمة السر|Afficher le mot de passe
+البريد الإلكتروني|Adresse e-mail
+كلمة السر|Mot de passe
+دخول|Se connecter
+نسيت كلمة السر؟|Mot de passe oublié ?
+أول استعمال؟ إنشاء حساب المدير|Première utilisation ? Créer le compte gérant
+بيانات الدخول خاطئة|Identifiants incorrects
+حساب المدير|Compte gérant
+يُنشأ مرة واحدة فقط، وبعدها يُمنع إنشاء مدير آخر.|Créé une seule fois ; aucun autre gérant ne pourra être ajouté.
+الاسم|Nom
+كلمة السر (6 أحرف فأكثر)|Mot de passe (6 caractères minimum)
+أكمل الحقول|Complétez les champs
+تعذّر الإنشاء: يوجد مدير مسبقًا أو البريد مستعمل|Création impossible : gérant existant ou e-mail déjà utilisé
+إعدادات الشركة|Paramètres de l’entreprise
+تظهر على الفواتير والوصولات.|Affichés sur les factures et en haut de l’application.
+اسم الشركة|Nom de l’entreprise
+الهاتف|Téléphone
+العنوان|Adresse
+الاشتراك والتجديد|Abonnement et renouvellement
+تم الحفظ|Enregistré
+بدون طريق|Sans tournée
+مرحبًا بك في Wadiestock|Bienvenue dans Wadiestock
+النظام فارغ. ابدأ بإضافة الموزعين (لكل موزع حساب دخول)، ثم المنتجات، ثم الطرق، ثم الزبائن.|L’application est vide. Ajoutez les distributeurs, puis les produits, les tournées et les clients.
++ ابدأ بإضافة موزع|+ Ajouter un distributeur
+مبيعات آخر 7 أيام|Ventes des 7 derniers jours
+مبيعات اليوم|Ventes du jour
+المحصَّل اليوم|Encaissé aujourd’hui
+ديون الزبائن|Dettes clients
+قيمة المخزون|Valeur du stock
+أداء الموزعين اليوم|Performance du jour
+الزيارات|Visites
+المبيعات|Ventes
+المحصَّل|Encaissé
+لا موزعين|Aucun distributeur
+أعلى الديون|Plus grosses dettes
+لا توجد ديون|Aucune dette
+تنبيه نقص المخزون ({})|Alerte stock bas ({})
+كل المنتجات فوق الحد الأدنى|Tous les produits sont au-dessus du seuil
+السعر {} · الحد الأدنى {}|Prix {} · Seuil {}
++ وارد|+ Entrée
+تعديل|Modifier
+المنتجات|Produits
++ منتج|+ Produit
+ابحث عن منتج ثم Enter|Chercher un produit puis Entrée
+لا منتجات|Aucun produit
++ زبون|+ Client
+كل الطرق|Toutes les tournées
+🔍 بحث (اسم، هاتف، عنوان) ثم Enter|🔍 Nom, téléphone, adresse puis Entrée
+لا زبائن بعد|Aucun client
+الطرق (Routes)|Tournées
++ طريق|+ Tournée
+{} زبون · يوم الزيارة: {}|{} client(s) · Jour : {}
+بدون موزع|Sans distributeur
+أضف طريقًا ثم أسنده إلى موزع|Ajoutez une tournée puis affectez un distributeur
++ موزع|+ Distributeur
+الطرق: {}|Tournées : {}
+موقوف|Suspendu
+مفعّل|Actif
+تفعيل|Activer
+إيقاف|Suspendre
+إرسال رسالة|Envoyer l’e-mail
+حذف|Supprimer
+يدخل الموزع ببريده وكلمة السر التي اختارها. زر «إرسال رسالة» يتيح له تعيين كلمة سر جديدة.|Le distributeur se connecte avec son e-mail et son mot de passe. « Envoyer l’e-mail » permet d’en choisir un nouveau.
+مغلق|Clôturé
+لم يغلق|Non clôturé
+غلق اليوم {}|Clôture du jour {}
+غلق اليوم|Clôturer
+سجل الإغلاقات|Historique des clôtures
+سجل العمليات|Journal des opérations
+كل الموزعين|Tous les distributeurs
+التاريخ|Date
+الموزع|Distributeur
+الزبون|Client
+النوع|Type
+المبلغ|Montant
+المدفوع|Payé
+بيع|Vente
+تحصيل|Encaisser
+لا عمليات|Aucune opération
++ طريق جديد|+ Nouvelle tournée
+لم يُسند إليك المدير أي طريق بعد|Aucune tournée ne vous est encore affectée
+يوم {} غير مغلق.|La journée du {} n’est pas clôturée.
+أغلقه الآن|Clôturer
+تم غلق اليوم|Journée clôturée
+عرض الوصل|Voir le reçu
+محصَّل اليوم: {}|Encaissé : {}
+الدين: {}|Dette : {}
+لا زبائن في هذا الطريق|Aucun client dans cette tournée
+إغلاقاتي|Mes clôtures
+عملياتي اليوم|Mes opérations du jour
+حفظ|Enregistrer
+تأكيد الحذف|Confirmer la suppression
+سيتم حذف|Suppression de
+نهائيًا. لا يمكن التراجع.|définitive et irréversible.
+نعم، احذف|Oui, supprimer
+تم الحذف|Supprimé
+تعذّر الحذف|Suppression impossible
+تعديل منتج|Modifier le produit
+منتج جديد|Nouveau produit
+الوحدة (كرتون، كغ…)|Unité (carton, kg…)
+الكمية الحالية|Quantité actuelle
+الحد الأدنى للتنبيه|Seuil d’alerte
+سعر البيع|Prix de vente
+تعذّر حفظ المنتج|Produit non enregistré
+وارد: {}|Entrée : {}
+الكمية المستلمة|Quantité reçue
+تعديل زبون|Modifier le client
+زبون جديد|Nouveau client
+اسم المحل|Nom du magasin
+اسم صاحب المحل|Nom du propriétaire
+الطريق (Route)|Tournée
+اختر الطريق|Choisissez la tournée
+الموزع الخاص بهذا الطريق|Distributeur de cette tournée
+اختر الموزع…|Choisir le distributeur…
++ أضف موزعًا أولًا|+ Ajoutez d’abord un distributeur
+تعديل طريق|Modifier la tournée
+طريق جديد|Nouvelle tournée
+اسم الطريق|Nom de la tournée
+يوم الزيارة (مثال: السبت)|Jour de visite (ex. samedi)
+أدخل اسم الطريق واختر الموزع|Saisissez le nom et choisissez le distributeur
+تم حفظ الطريق|Tournée enregistrée
+لا تملك صلاحية إضافة طريق|Vous n’avez pas le droit d’ajouter une tournée
+موزع جديد|Nouveau distributeur
+البريد الإلكتروني للموزع|E-mail du distributeur
+ستصله رسالة لتعيين كلمة السر وتفعيل حسابه.|Il recevra un e-mail pour choisir son mot de passe et activer son compte.
+أدخل الاسم وبريدًا صحيحًا|Saisissez un nom et un e-mail valide
+تعذّر الإنشاء: قد يكون البريد مستعملًا|Création impossible : e-mail peut-être déjà utilisé
+بيع إلى {}|Vente à {}
+{} · متوفر {}|{} · Dispo {}
+لا مخزون متاح|Aucun stock disponible
+الإجمالي:|Total :
+المبلغ المدفوع الآن|Montant payé maintenant
+الكمية أكبر من المخزون|Quantité supérieure au stock
+تعذّر الحفظ، تحقق من صلاحياتك|Échec, vérifiez vos permissions
+فاتورة بيع|Facture de vente
+{} · الموزع: {}|{} · Distributeur : {}
+المنتج|Produit
+الكمية|Qté
+السعر|Prix
+المجموع|Montant
+المدفوع: {}|Payé : {}
+المتبقي:|Reste :
+🖨 طباعة|🖨 Imprimer
+تحصيل من {}|Encaissement : {}
+الدين الحالي:|Dette actuelle :
+المبلغ المحصَّل|Montant encaissé
+المحاسبة والوصولات|Compte et reçus
+محاسبة {}|Comptabilité : {}
+تعذّر تحميل المحاسبة، تحقق من الاتصال|Chargement impossible, vérifiez la connexion
+الفترة|Période
+اليوم|Aujourd’hui
+آخر 7 أيام|7 derniers jours
+هذا الشهر|Ce mois
+الكل|Tout
+ديون الزبائن الحالية|Dettes actuelles
+حسب الزبون|Par client
+الدين|Dette
+الوصولات|Reçus
+{} · بيع|{} · Vente
+{} · تحصيل|{} · Encaissement
+المبلغ {} · المدفوع {}|Montant {} · Payé {}
+طباعة الكشف|Imprimer le relevé
+وصل تحصيل|Reçu d’encaissement
+الدين الإجمالي بعد العملية|Dette totale après l’opération
+رجوع|Retour
+سعر الشراء|Prix d’achat
+هامش الربح (%)|Marge (%)
+الربح في الوحدة: {}|Gain par unité : {}
+الشراء {} · الهامش {}% · الربح {}|Achat {} · Marge {}% · Gain {}
+تعذّر حفظ سعر الشراء، حدّث قواعد Firestore|Prix d’achat non enregistré : mettez à jour les règles Firestore
+الباركود|Code-barres
+مسح الباركود بالكاميرا|Scanner le code-barres
+هذا الباركود مستعمل لمنتج آخر|Ce code-barres est déjà utilisé
+مسح منتج لإدخاله|Scanner un produit à entrer
+مسح المنتجات بالكاميرا|Scanner les produits
+وجّه الكاميرا نحو الباركود|Visez le code-barres
+أو اكتب الرقم|ou saisissez le numéro
+إضافة|Ajouter
+تم|Terminé
+منتج غير معروف: {}|Produit inconnu : {}
+نفد المخزون: {}|Rupture : {}
+هذا المتصفح لا يدعم المسح. استعمل Chrome على أندرويد أو اكتب الرقم.|Scan non pris en charge : utilisez Chrome sur Android ou saisissez le numéro.
+تعذّر فتح الكاميرا. اسمح بالوصول إليها أو اكتب الرقم.|Caméra inaccessible : autorisez-la ou saisissez le numéro.
+الدين الحالي|Dette actuelle
+ابحث عن منتج|Chercher un produit
+مسح بالكاميرا|Scanner
+إنقاص|Diminuer
+زيادة|Augmenter
+طريقة الدفع|Paiement
+دفع كامل المبلغ|Tout payé
+بالدين|À crédit
+لم تختر أي منتج|Aucun produit choisi
+عدد المنتجات: {}|Produits : {}
+متابعة إلى الدفع|Passer au paiement
+تأكيد البيع|Confirmer la vente
+تعديل السلة|Modifier le panier
+المتبقي من هذه الفاتورة|Reste sur cette facture
+يُخصم من الدين السابق|Déduit de l’ancienne dette
+الدين بعد العملية|Dette après l’opération
+حدّد المبلغ المدفوع|Indiquez le montant payé
+جارٍ الحفظ…|Enregistrement…
+تم حفظ البيع|Vente enregistrée
+حسابي: البريد وكلمة السر|Mon compte : e-mail et mot de passe
+حسابي|Mon compte
+البريد الحالي:|E-mail actuel :
+كلمة السر الحالية|Mot de passe actuel
+تغيير البريد الإلكتروني|Changer l’e-mail
+البريد الجديد|Nouvel e-mail
+إرسال رابط التأكيد|Envoyer le lien
+تغيير كلمة السر|Changer le mot de passe
+كلمة السر الجديدة (6 أحرف فأكثر)|Nouveau mot de passe (6 caractères min.)
+تأكيد كلمة السر الجديدة|Confirmer le nouveau mot de passe
+حفظ كلمة السر|Enregistrer le mot de passe
+كلمة السر الحالية خاطئة|Mot de passe actuel incorrect
+هذا البريد مستعمل في حساب آخر|E-mail déjà utilisé
+محاولات كثيرة، انتظر قليلًا|Trop de tentatives, patientez
+تعذّرت العملية، تحقق من الاتصال|Opération impossible, vérifiez la connexion
+اكتب كلمة السر الحالية|Saisissez le mot de passe actuel
+اكتب بريدًا صحيحًا|Saisissez un e-mail valide
+كلمة السر قصيرة|Mot de passe trop court
+كلمتا السر غير متطابقتين|Les mots de passe diffèrent
+تم تغيير كلمة السر|Mot de passe modifié
+تحقق من بريدك الجديد|Vérifiez votre nouvel e-mail
+أرسلنا رابط التأكيد إلى|Lien de confirmation envoyé à
+افتح الرابط، ثم سجّل الدخول بالبريد الجديد. يبقى البريد القديم صالحًا إلى أن تؤكد.|Ouvrez le lien puis connectez-vous avec le nouvel e-mail. L’ancien reste valable jusqu’à confirmation.
+حسنًا|OK
+البريد خاطئ؟ غيّره|E-mail erroné ? Modifiez-le
+استرجاع كلمة السر|Récupérer le mot de passe
+اكتب بريد حسابك، وسنرسل إليه رابطًا لتعيين كلمة سر جديدة.|Saisissez l’e-mail du compte : nous enverrons un lien de réinitialisation.
+إرسال الرابط|Envoyer le lien
+تحقق من بريدك|Vérifiez votre boîte mail
+إذا كان هذا البريد مسجلًا، سيصلك رابط على|Si ce compte existe, un lien sera envoyé à
+افتح الرابط، اختر كلمة سر جديدة، ثم سجّل الدخول.|Ouvrez le lien, choisissez un nouveau mot de passe, puis connectez-vous.
+لم تصلك الرسالة؟ تحقق من البريد غير المرغوب (Spam).|Rien reçu ? Vérifiez les courriers indésirables (Spam).
+منتج جديد|Nouveau produit
+مسح منتج|Scanner
+زبون جديد|Nouveau client
+موزع جديد|Nouveau distrib.
+طريق جديد|Nouvelle tournée
+منتجات ناقصة|Produits en manque
+الفواتير|Factures
+الفواتير: {}|Factures : {}
+المحصَّل: {}|Encaissé : {}
+محصَّل اليوم|Encaissé aujourd’hui
+المدير|Gérant
+موزع|Distributeur
+عام|Général
+معلومات الشركة|Informations de l’entreprise
+الحساب والأمان|Compte et sécurité
+البريد وكلمة السر|E-mail et mot de passe
+المظهر|Apparence
+تلقائي|Auto
+فاتح|Clair
+داكن|Sombre
+اللغة|Langue
+تسجيل الخروج|Se déconnecter
+رسالة أسفل الفاتورة (اختياري)|Message en bas de facture (facultatif)
+الكل|Tous
+ابحث عن منتج (اسم أو باركود)|Rechercher un produit (nom ou code-barres)
+ناقصة|En manque
+نفدت|Épuisés
+لا نتائج مطابقة|Aucun résultat
+لا منتجات بعد. ابدأ بإضافة أول منتج|Aucun produit. Ajoutez le premier
+لا زبائن بعد|Aucun client pour le moment
+بحث (اسم، هاتف، عنوان)|Recherche (nom, téléphone, adresse)
+بحث|Recherche
+عليهم دين|Avec dette
+{} زبون · إجمالي الديون {}|{} clients · Total des dettes {}
+ابحث عن زبون|Rechercher un client
+✓ تمت الزيارة|✓ Visité
+تمت زيارة {} من {}|{} visités sur {}
+اتصال|Appeler
+عدد العمليات|Nombre d’opérations
+ابحث باسم الزبون|Rechercher par client
+كل الأنواع|Tous les types
+الموزع|Distributeur
+النوع|Type
+الطريق|Tournée
+لا يوجد اتصال — ستُحفظ عملياتك وتُرسل تلقائيًا عند عودة الإنترنت|Hors ligne — vos opérations sont enregistrées et seront envoyées au retour d’Internet
+لا يوجد اتصال، سيُرسل البيع تلقائيًا عند عودة الإنترنت|Hors ligne : la vente sera envoyée automatiquement au retour d’Internet
+تعذّر مزامنة العملية، تحقق من صلاحياتك|Échec de synchronisation, vérifiez vos droits
+تسديد كامل الدين ({})|Régler toute la dette ({})
+الدين بعد التحصيل: {}|Dette après encaissement : {}
+مشاركة|Partager
+تثبيت التطبيق|Installer l’application
+أضفه إلى الشاشة الرئيسية|Ajouter à l’écran d’accueil
+أدخل البريد وكلمة السر|Saisissez e-mail et mot de passe
+جارٍ الدخول…|Connexion…
+تعذّر الدخول، تحقق من الاتصال|Connexion impossible, vérifiez Internet
+الاتجاهات|Itinéraire
+الموقع على الخريطة (إحداثيات أو رابط Google Maps)|Position sur la carte (coordonnées ou lien Google Maps)
+التقط موقعي الحالي (أنا عند الزبون)|Capturer ma position (je suis chez le client)
+الصق رابط الموقع من Google Maps أو اضغط الزر وأنت أمام المحل.|Collez le lien Google Maps ou appuyez sur le bouton une fois devant le magasin.
+جارٍ تحديد موقعك…|Localisation en cours…
+تم التقاط الموقع (الدقة ≈ {} م)|Position capturée (précision ≈ {} m)
+تعذّر تحديد الموقع. فعّل GPS واسمح للتطبيق بالوصول إليه|Localisation impossible. Activez le GPS et autorisez l’accès
+الجهاز لا يدعم تحديد الموقع|Localisation non prise en charge`.split('\n').map(l=>l.split('|'));
+const AR=/[\u0621-\u064A]/,norm=s=>s.replace(/\s+/g,' ').trim(),exact=new Map(),pats=[];
+for(const [a,f] of D){if(a.includes('{}'))pats.push([new RegExp('^'+a.split('{}').map(x=>x.replace(/[.*+?^$()[\]\\|]/g,'\\$&')).join('(.*?)')+'$'),f,a.replace(/\{\}/g,'').length]);else exact.set(a,f)}
+pats.sort((x,y)=>y[2]-x[2]);
+function tr(s){const k=norm(s);if(!AR.test(k))return s;let out=exact.get(k);
+  if(out===undefined)for(const [re,f] of pats){const m=k.match(re);if(m){let i=1;out=f.replace(/\{\}/g,()=>tr(m[i++]));break}}
+  return out===undefined?s:s.match(/^\s*/)[0]+out+s.match(/\s*$/)[0]}
+const ATTR=['placeholder','title','aria-label','alt'];
+function walk(n){if(n.nodeType===3){const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+  if(n.nodeType!==1||/^(SCRIPT|STYLE|PRE|TEXTAREA)$/.test(n.tagName)&&!n.placeholder)return;
+  for(const a of ATTR){const v=n.getAttribute(a);if(v){const t=tr(v);if(t!==v)n.setAttribute(a,t)}}
+  n.childNodes.forEach(walk)}
+walk(document.body);
+new MutationObserver(l=>l.forEach(m=>m.type==='childList'?m.addedNodes.forEach(walk):walk(m.target))).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
+})();
+</script>
 <script src="config.js"></script>
 <script>
 const S={cfg:{},products:[],routes:[],distributors:[],customers:[],ops:[],closings:[],costs:[],removed:[]};
@@ -285,7 +767,15 @@ service cloud.firestore {
     match /products/{p} {
       allow read: if signed();
       allow create, delete: if mgr();
-      allow update: if mgr() || (perm('sell', true) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['qty']));
+      allow update: if mgr();
+    }
+    match /loads/{d} {
+      allow read: if mgr() || (signed() && resource.data.dist == request.auth.uid);
+      allow write: if mgr();
+      // الموزع: يُنقص كمية حمولته فقط، ولا يزيدها ولا تنزل تحت الصفر
+      allow update: if perm('sell', true) && resource.data.dist == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['qty'])
+        && request.resource.data.qty < resource.data.qty && request.resource.data.qty >= 0;
     }
     match /costs/{p} { allow read, write: if mgr(); }
     match /customers/{c} {
@@ -317,7 +807,7 @@ const del=(c,id)=>FB.deleteDoc(FB.doc(FB.db,c,id));
 function boot(){booted=true;const k=(window.FIREBASE_CONFIG||{}).apiKey;if(!k||k.startsWith('PASTE')){needConfig=true;render();return}if(typeof FB==='undefined'){$('main').innerHTML='<div class="empty">تعذّر تحميل Firebase. تحقق من الإنترنت ثم أعد فتح الصفحة.</div>';return}FB.onAuthStateChanged(FB.auth,onUser)}
 setTimeout(()=>{if(!booted)$('main').innerHTML='<div class="empty">تعذّر تحميل Firebase. تحقق من اتصال الإنترنت ثم أعد فتح الصفحة.</div>'},8000);
 async function onUser(u){unsubs.forEach(f=>f());unsubs=[];user=u;profile=null;isMgr=false;me=null;COLS.forEach(c=>S[c]=[]);if(u)await loadProfile();render()}
-const COLS=['products','routes','distributors','customers','ops','closings','costs','removed'];
+const COLS=['products','routes','distributors','customers','ops','closings','costs','removed','loads'];
 async function loadProfile(){
   unsubs.forEach(f=>f());unsubs=[];
   let snap;try{snap=await FB.getDoc(FB.doc(FB.db,'users',user.uid))}catch(e){snap=null}
@@ -329,9 +819,10 @@ async function loadProfile(){
   const sub=(c,extra,map)=>unsubs.push(FB.onSnapshot(FB.query(FB.collection(FB.db,c),...extra),s=>{S[map||c]=s.docs.map(d=>({id:d.id,...d.data()}));if(c==='users'){const all=S.distributors.filter(x=>x.role==='distributor');S.removed=all.filter(x=>x.deleted);S.distributors=all.filter(x=>!x.deleted)}render()},e=>toast('تعذّر تحميل '+c)));
   ['products','routes','customers'].forEach(c=>sub(c,[]));
   lic=null;unsubs.push(FB.onSnapshot(FB.doc(FB.db,'settings','license'),async d=>{lic={exp:d.exists?await readCode(d.data().code):null};render()},()=>{lic={exp:null};render()}));
+  S.pin=null;unsubs.push(FB.onSnapshot(FB.doc(FB.db,'settings','pin'),d=>{S.pin=d.exists?d.data():null},()=>{}));
   unsubs.push(FB.onSnapshot(FB.doc(FB.db,'settings','main'),d=>{S.cfg=d.exists?d.data():{};render()},()=>{}));
-  if(isMgr){sub('costs',[]);sub('users',[],'distributors');sub('ops',[FB.orderBy('ts','desc'),FB.limit(500)]);sub('closings',[FB.orderBy('ts','desc'),FB.limit(200)])}
-  else{S.distributors=[{id:me,name:profile.name}];sub('ops',[FB.where('dist','==',me),FB.where('day','in',lastDays(30))]);sub('closings',[FB.where('dist','==',me)]);unsubs.push(FB.onSnapshot(FB.doc(FB.db,'users',me),d=>{if(d.exists){profile=d.data();S.distributors=[{id:me,name:profile.name}];render()}},()=>{}))}
+  if(isMgr){sub('costs',[]);sub('loads',[]);sub('users',[],'distributors');sub('ops',[FB.orderBy('ts','desc'),FB.limit(500)]);sub('closings',[FB.orderBy('ts','desc'),FB.limit(200)])}
+  else{S.distributors=[{id:me,name:profile.name}];sub('loads',[FB.where('dist','==',me)]);sub('ops',[FB.where('dist','==',me),FB.where('day','in',lastDays(30))]);sub('closings',[FB.where('dist','==',me)]);unsubs.push(FB.onSnapshot(FB.doc(FB.db,'users',me),d=>{if(d.exists){profile=d.data();S.distributors=[{id:me,name:profile.name}];render()}},()=>{}))}
   render();
 }
 const LIC_PUB={"key_ops": ["verify"], "ext": true, "kty": "EC", "x": "rs5BrUgf6f4B7PbjJFpSrM9xplDUZO_ov1jwnLBIviA", "y": "B7QnKm8FMS9m5uu7XTngxWRjjTJseha2guxVXhZfgHk", "crv": "P-256"};
@@ -369,7 +860,7 @@ async function saveClose(day){if(g('cc')===''){toast('أدخل المبلغ ال
   const c={dist:me,day,ts:Date.now(),...t,cash,diff:cash-t.paid,note:g('cn')};
   try{await put('closings',me+'_'+day,c);if(!closing(me,day))S.closings.push({id:me+'_'+day,...c});render();closingM(me+'_'+day)}catch(e){toast('تعذّر الغلق، تحقق من الاتصال')}}
 function closingM(id){const c=by('closings',id);openM(`<h2>وصل غلق يوم ${c.day}</h2><p>الموزع: <b>${dname(c.dist)}</b></p>${line('عدد الفواتير',c.count)}${line('إجمالي المبيعات',fmt(c.sales))}${line('بيع بالدين',fmt(c.credit))}${line('الواجب تسليمه',fmt(c.paid))}${line('المسلَّم',fmt(c.cash))}${line('الفارق',fmt(c.diff),c.diff<0?'low':'ok')}${c.note?`<p class="mut">${esc(c.note)}</p>`:''}<p class="row acts noprint"><button class="b" onclick="doPrint()">طباعة</button><button class="b s" onclick="closeM()">إغلاق</button></p>`)}
-function reopenM(id){const c=by('closings',id);openM(`<div class="dlg"><span class="dic">${ic('warn')}</span><h2>إعادة فتح اليوم</h2><p>سيُحذف غلق <b>${dname(c.dist)}</b> ليوم <b>${c.day}</b> ليتمكن من التعديل ثم الغلق من جديد.</p></div><p class="row acts"><button class="b r" onclick="doRm('closings','${id}')">إعادة الفتح</button><button class="b s" onclick="closeM()">إلغاء</button></p>`)}
+function reopenM(id){const c=by('closings',id);openM(`<div class="dlg"><span class="dic">${ic('warn')}</span><h2>إعادة فتح اليوم</h2><p>سيُحذف غلق <b>${dname(c.dist)}</b> ليوم <b>${c.day}</b> ليتمكن من التعديل ثم الغلق من جديد.</p></div><p class="row acts"><button class="b r" onclick="needPin('del',()=>doRm('closings','${id}'))">إعادة الفتح</button><button class="b s" onclick="closeM()">إلغاء</button></p>`)}
 const closingList=()=>[...S.closings].sort((a,b)=>b.day.localeCompare(a.day)).slice(0,60).map(c=>`<div class="pr"><div class="n"><b>${isMgr?dname(c.dist):c.day}</b><br><small class="mut">${isMgr?c.day+' · ':''}المسلَّم ${fmt(c.cash)} · <span class="${c.diff<0?'low':'ok'}">الفارق ${fmt(c.diff)}</span></small></div><button class="b s sm" onclick="closingM('${c.id}')">الوصل</button>${isMgr?`<button class="b r sm" onclick="reopenM('${c.id}')">إعادة فتح</button>`:''}</div>`).join('')||empty('لا يوجد أي غلق بعد');
 const verified=()=>!!user&&(user.emailVerified===true||String(user.email).endsWith('@distrib.local'));
 function gate(title,body){$('nav').innerHTML='';$('gear').style.display='none';$('main').innerHTML=`<div class="login"><img src="icons/icon-192.png" alt=""><h1>Wadiestock</h1></div><div class="card" style="max-width:420px;margin:12px auto"><h2>${title}</h2>${body}</div>`}
@@ -443,14 +934,32 @@ const backBtn='<button class="b s sm backb" onclick="settingsM()">رجوع</butt
 const setLang=l=>{if(l!==window.LANG)toggleLang()};
 function settingsM(){const c=S.cfg||{},n=(profile&&profile.name)||'';
   openM(`<h2>الإعدادات</h2><div class="pcard"><span class="pav">${esc(n.slice(0,1))}</span><div class="n"><b>${esc(n)}</b><small>${isMgr?'المدير':'موزع'}</small><small dir="ltr">${esc(user.email)}</small></div></div>
-  <h4>عام</h4><div class="sgroup">${isMgr?srow('cust','معلومات الشركة',esc(c.name||'Wadiestock'),'companyM()'):''}${srow('gear','الحساب والأمان','البريد وكلمة السر','accountM()')}${ip?srow('stock','تثبيت التطبيق','أضفه إلى الشاشة الرئيسية','installApp()'):''}${isMgr&&lic&&lic.exp?srow('money','الاشتراك',`<span>صالح إلى غاية</span> ${esc(lic.exp)}`,'renewM()'):''}</div>
+  <h4>عام</h4><div class="sgroup">${isMgr?srow('cust','معلومات الشركة',esc(c.name||'Wadiestock'),'companyM()'):''}${srow('gear','الحساب والأمان','البريد وكلمة السر','accountM()')}${isMgr?srow('gear','كلمة سر الحذف والتعديل',S.pin?'مفعّلة':'غير مفعّلة','pinM()'):''}${ip?srow('stock','تثبيت التطبيق','أضفه إلى الشاشة الرئيسية','installApp()'):''}${isMgr&&lic&&lic.exp?srow('money','الاشتراك',`<span>صالح إلى غاية</span> ${esc(lic.exp)}`,'renewM()'):''}</div>
   <h4>المظهر</h4>${seg(lsGet('theme')||'auto',[['auto','تلقائي'],['light','فاتح'],['dark','داكن']],'setTheme')}
   <h4>اللغة</h4>${seg(window.LANG,[['ar','العربية'],['fr','Français']],'setLang')}
   <button class="b r" style="width:100%;margin-top:20px;min-height:48px" onclick="logout()">تسجيل الخروج</button>`);
   $('box').className='full'}
+const pinHash=async(p,salt)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+p))),b=>b.toString(16).padStart(2,'0')).join('');
+let pinNext=null;
+function needPin(kind,fn){if(!S.pin||!S.pin[kind])return fn();pinNext=fn;
+  openM(`<div class="dlg"><span class="dic">${ic('warn')}</span><h2>أدخل كلمة السر للمتابعة</h2></div>${fld('pk','كلمة السر','','password')}<p class="row acts"><button class="b" onclick="checkPin()">تأكيد</button><button class="b s" onclick="closeM()">إلغاء</button></p>`)}
+async function checkPin(){const f=pinNext;if(!f||!S.pin)return;if(await pinHash($('pk').value,S.pin.salt)!==S.pin.hash){toast('كلمة السر خاطئة');return}pinNext=null;const t=mt;f();if(mt===t)closeM()}
+function pinM(){if(!isMgr)return;const p=S.pin;
+  openM(`${backBtn}<h2>كلمة سر الحذف والتعديل</h2>${fld('k1','كلمة السر الجديدة (4 أحرف أو أرقام فأكثر)','','password')}${fld('k2','تأكيد كلمة السر','','password')}<label class="chk"><input type="checkbox" id="kd" ${!p||p.del?'checked':''}>طلبها عند الحذف</label><label class="chk"><input type="checkbox" id="ke" ${!p||p.edit?'checked':''}>طلبها عند التعديل</label>${fld('ka','كلمة سر حسابك (للتأكيد)','','password')}<p class="row acts"><button class="b" onclick="savePin()">حفظ</button>${p?'<button class="b r" onclick="removePin()">إزالة كلمة السر</button>':''}</p>`);$('box').className='full'}
+async function pinAuth(){if(!$('ka').value){toast('اكتب كلمة سر حسابك');return false}try{await FB.reauth($('ka').value);return true}catch(x){toast(authMsg(x));return false}}
+async function savePin(){const a=$('k1').value,old=S.pin,del=$('kd').checked,edit=$('ke').checked;
+  if(a||!old){if(a.length<4){toast('كلمة السر قصيرة');return}if(a!==$('k2').value){toast('كلمتا السر غير متطابقتين');return}}
+  if(!await pinAuth())return;
+  const salt=a?uid():old.salt,d={salt,hash:a?await pinHash(a,salt):old.hash,del,edit};
+  try{await put('settings','pin',d);S.pin=d;toast('تم حفظ كلمة السر');settingsM()}catch(e){toast('تعذّر الحفظ')}}
+async function removePin(){if(!await pinAuth())return;try{await del('settings','pin');S.pin=null;toast('تمت إزالة كلمة السر');settingsM()}catch(e){toast('تعذّر الحذف')}}
+/* أزرار التعديل تطلب كلمة السر (الإضافة لا تطلبها) */
+addEventListener('DOMContentLoaded',()=>{for(const [n,isEdit] of [['prodM',a=>a[0]],['custM',a=>a[0]],['routeM',a=>a[0]],['permsM',()=>1],['toggleDist',()=>1],['companyM',()=>1]]){const f=window[n];if(f)window[n]=(...a)=>isEdit(a)?needPin('edit',()=>f(...a)):f(...a)}});
+function changeDist(id,el){const v=el.value;el.value=(by('routes',id)||{}).dist||'';needPin('edit',()=>upd('routes',id,{dist:v}).catch(()=>toast('تعذّر الحفظ')))}
 function companyM(){if(!isMgr)return;const c=S.cfg||{};openM(`${backBtn}<h2>معلومات الشركة</h2>${fld('sn','اسم الشركة',c.name)}${fld('sp','الهاتف',c.phone,'tel')}${fld('sa','العنوان',c.address)}${fld('sf','رسالة أسفل الفاتورة (اختياري)',c.footer)}${acts('saveSettings()')}`);$('box').className='full'}
 async function saveSettings(){try{const d={name:g('sn'),phone:g('sp'),address:g('sa'),footer:g('sf')};await put('settings','main',d);S.cfg=d;toast('تم الحفظ');settingsM()}catch(e){toast('تعذّر الحفظ')}}
-function logout(){closeM();if(typeof FB!=='undefined')FB.signOut()}
+function logout(){openM(`<div class="dlg"><span class="dic">${ic('warn')}</span><h2>تأكيد الخروج</h2><p><b>هل تريد تسجيل الخروج؟</b></p><p>ستحتاج إلى البريد وكلمة السر للدخول من جديد.</p></div><p class="row acts"><button class="b r" onclick="doLogout()">نعم، خروج</button><button class="b s" onclick="closeM()">إلغاء</button></p>`)}
+function doLogout(){closeM();if(typeof FB!=='undefined')FB.signOut()}
 function go(t){tab=t;render();window.scrollTo(0,0)}
 function pickMe(){const v=$('pick').value;if(!v)return;me=v;lsSet('did',v);render()}
 let mh=false,skip=0,mt=0;
@@ -470,7 +979,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return
 let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e});addEventListener('appinstalled',()=>{ip=null});
 function installApp(){if(!ip)return;ip.prompt();ip=null;closeM()}
 const netUp=()=>$('net').classList.toggle('on',!navigator.onLine);addEventListener('online',netUp);addEventListener('offline',netUp);netUp();
-$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+let downOut=false;$('modal').addEventListener('pointerdown',e=>{downOut=e.target.id==='modal'});
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal'&&downOut)closeM()});
 const fld=(id,l,v='',t='text')=>`<label>${l}</label><input id="${id}" type="${t}" value="${esc(v)}"${t==='number'?' inputmode="decimal"':''}${t==='email'?' autocapitalize="off" autocomplete="email"':''}>`;
 const g=id=>$(id).value.trim();
 const empty=m=>`<div class="empty">${m}</div>`;
@@ -535,10 +1045,10 @@ cust(){
   <input id="qc" type="search" placeholder="بحث (اسم، هاتف، عنوان)" aria-label="بحث" value="${esc(filt.q||'')}" oninput="filt.q=this.value;$('clist').innerHTML=custRows()" style="margin-top:8px"><div class="chips">${[['all','الكل'],['debt','عليهم دين']].map(c=>`<button class="${(filt.cf||'all')===c[0]?'on':''}" onclick="filt.cf='${c[0]}';render()">${c[1]}</button>`).join('')}</div><div id="clist">${custRows()}</div></div>`;
 },
 routes(){
-  return `<div class="card"><h2>الطرق (Routes) <button class="b sm" onclick="routeM()">+ طريق</button></h2>${S.routes.map(r=>`<div class="pr" style="display:block"><b>${esc(r.name)}</b><br><small class="mut">${S.customers.filter(c=>c.route===r.id).length} زبون · يوم الزيارة: ${esc(r.day||'—')}</small><select style="margin-top:8px" onchange="upd('routes','${r.id}',{dist:this.value})"><option value="">بدون موزع</option>${S.distributors.map(d=>`<option value="${d.id}" ${r.dist===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select><div class="btns">${isMgr?`<button class="b sm" onclick="accM('${r.id}')">المحاسبة والوصولات</button>`:''}<button class="b s sm" onclick="routeM('${r.id}')">تعديل</button></div></div>`).join('')||empty('أضف طريقًا ثم أسنده إلى موزع')}</div>`;
+  return `<div class="card"><h2>الطرق (Routes) <button class="b sm" onclick="routeM()">+ طريق</button></h2>${S.routes.map(r=>`<div class="pr" style="display:block"><b>${esc(r.name)}</b><br><small class="mut">${S.customers.filter(c=>c.route===r.id).length} زبون · يوم الزيارة: ${esc(r.day||'—')}</small><select style="margin-top:8px" onchange="changeDist('${r.id}',this)"><option value="">بدون موزع</option>${S.distributors.map(d=>`<option value="${d.id}" ${r.dist===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select><div class="btns">${isMgr?`<button class="b sm" onclick="accM('${r.id}')">المحاسبة والوصولات</button>`:''}<button class="b s sm" onclick="routeM('${r.id}')">تعديل</button></div></div>`).join('')||empty('أضف طريقًا ثم أسنده إلى موزع')}</div>`;
 },
 dist(){
-  return `<div class="card"><h2>الموزعون <button class="b sm" onclick="distM()">+ موزع</button></h2>${S.distributors.map(d=>`<div class="pr"><div class="n"><b>${esc(d.name)}</b> <small class="mut">${esc(d.phone)}</small> <span class="chip ${d.active===false?'low':'ok'}">${d.active===false?'موقوف':'مفعّل'}</span><br><small class="mut" dir="ltr">${esc(d.email||d.username)}</small><br><small class="mut">الطرق: ${S.routes.filter(r=>r.dist===d.id).map(r=>esc(r.name)).join('، ')||'—'}</small></div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:190px"><button class="b sm" onclick="routeM('','${d.id}')">+ طريق</button><button class="b s sm" onclick="permsM('${d.id}')">الصلاحيات</button><button class="b s sm" onclick="toggleDist('${d.id}')">${d.active===false?'تفعيل':'إيقاف'}</button>${d.email?`<button class="b s sm" onclick="sendReset('${esc(d.email)}')">إرسال رسالة</button>`:''}<button class="b r sm" onclick="rm('users','${d.id}')">حذف</button></div></div>`).join('')||empty('لا موزعين')}</div>`;
+  return `<div class="card"><h2>الموزعون <button class="b sm" onclick="distM()">+ موزع</button></h2>${S.distributors.map(d=>`<div class="pr"><div class="n"><b>${esc(d.name)}</b> <small class="mut">${esc(d.phone)}</small> <span class="chip ${d.active===false?'low':'ok'}">${d.active===false?'موقوف':'مفعّل'}</span><br><small class="mut" dir="ltr">${esc(d.email||d.username)}</small><br><small class="mut">منتجات في الحمولة: ${myLoad(d.id).length}</small><br><small class="mut">الطرق: ${S.routes.filter(r=>r.dist===d.id).map(r=>esc(r.name)).join('، ')||'—'}</small></div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:190px"><button class="b sm" onclick="loadM('${d.id}')">الحمولة</button><button class="b sm" onclick="routeM('','${d.id}')">+ طريق</button><button class="b s sm" onclick="permsM('${d.id}')">الصلاحيات</button><button class="b s sm" onclick="toggleDist('${d.id}')">${d.active===false?'تفعيل':'إيقاف'}</button>${d.email?`<button class="b s sm" onclick="sendReset('${esc(d.email)}')">إرسال رسالة</button>`:''}<button class="b r sm" onclick="rm('users','${d.id}')">حذف</button></div></div>`).join('')||empty('لا موزعين')}</div>`;
 },
 ops(){
   const f=filt.d||'',pd=filt.op||'week',ft=filt.ot||'';
@@ -547,13 +1057,13 @@ ops(){
 },
 mine(){
   const rs=S.routes.filter(r=>r.dist===me);const add=can('addRoute')?'<p><button class="b" onclick="routeM()">+ طريق جديد</button></p>':'';
-  if(!rs.length)return add+`<div class="card">${empty('لم يُسند إليك المدير أي طريق بعد')}</div>`;
+  if(!rs.length)return loadCard()+add+`<div class="card">${empty('لم يُسند إليك المدير أي طريق بعد')}</div>`;
   const p=pending(),done=closing(me,today());
   const T=totals(today());
   const bar=(p?`<div class="warnbar">يوم ${p} غير مغلق. <button class="b sm" onclick="closeDayM('${p}')">أغلقه الآن</button></div>`:'')+`<div class="card hero dhero"><div class="htop"><small>${longDay()}</small>${done?'<small class="delta">تم غلق اليوم</small>':''}</div><span>محصَّل اليوم</span><b class="big1">${fmt(T.paid)}</b><div class="hrow">${hstat('المبيعات',fmt(T.sales))}${hstat('بيع بالدين',fmt(T.credit))}${hstat('الفواتير',T.count)}</div>${done?`<button class="hbtn" onclick="closingM('${done.id}')">عرض الوصل</button>`:p?'':`<button class="hbtn" onclick="closeDayM(today())">غلق اليوم</button>`}</div>`;
   const tot=S.customers.filter(c=>rs.some(r=>r.id===c.route)).length;
   const search=tot>5?`<input id="qm" type="search" placeholder="ابحث عن زبون" aria-label="ابحث عن زبون" value="${esc(filt.m||'')}" oninput="filt.m=this.value;$('mlist').innerHTML=mineRows()" style="margin-bottom:12px">`:'';
-  return bar+add+search+`<div id="mlist">${mineRows()}</div>`;
+  return bar+loadCard()+add+search+`<div id="mlist">${mineRows()}</div>`;
 }};
 const _ops=V.ops;
 V.ops=function(){
@@ -563,8 +1073,8 @@ V.ops=function(){
 };
 
 const acts=(save,id,c)=>`<p class="row acts"><button class="b" onclick="${save}">حفظ</button>${id&&c?`<button class="b r" onclick="rm('${c}','${id}')">حذف</button>`:''}<button class="b s" onclick="closeM()">إلغاء</button></p>`;
-function rm(c,id){const x=by(c==='users'?'distributors':c,id)||{};openM(`<div class="dlg"><span class="dic">${ic('warn')}</span><h2>تأكيد الحذف</h2><p>سيتم حذف <b>${esc(x.name||x.shop)}</b> نهائيًا. لا يمكن التراجع.</p></div><p class="row acts"><button class="b r" onclick="doRm('${c}','${id}')">نعم، احذف</button><button class="b s" onclick="closeM()">إلغاء</button></p>`)}
-async function doRm(c,id){closeM();try{if(c==='users'){await upd('users',id,{deleted:true,active:false});for(const r of S.routes.filter(r=>r.dist===id))await upd('routes',r.id,{dist:''})}else await del(c,id);if(c==='products'&&buyOf(id))await del('costs',id);toast('تم الحذف')}catch(e){toast('تعذّر الحذف')}}
+function rm(c,id){const x=by(c==='users'?'distributors':c,id)||{};openM(`<div class="dlg"><span class="dic">${ic('warn')}</span><h2>تأكيد الحذف</h2><p>سيتم حذف <b>${esc(x.name||x.shop)}</b> نهائيًا. لا يمكن التراجع.</p></div><p class="row acts"><button class="b r" onclick="needPin('del',()=>doRm('${c}','${id}'))">نعم، احذف</button><button class="b s" onclick="closeM()">إلغاء</button></p>`)}
+async function doRm(c,id){closeM();try{if(c==='users'){for(const p of myLoad(id))await upd('products',p.id,{qty:FB.increment(loadOf(id,p.id))});for(const l of S.loads.filter(l=>l.dist===id))await del('loads',l.id);await upd('users',id,{deleted:true,active:false});for(const r of S.routes.filter(r=>r.dist===id))await upd('routes',r.id,{dist:''})}else await del(c,id);if(c==='products'&&buyOf(id))await del('costs',id);toast('تم الحذف')}catch(e){toast('تعذّر الحذف')}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 const buyOf=id=>num((by('costs',id)||{}).buy);
 const margin=(b,s)=>b>0&&num(s)>0?Math.round((num(s)-b)/b*1000)/10:'';
@@ -576,7 +1086,7 @@ function priceCalc(src){const b=num($('pb').value);
 let scan=null;
 const byCode=c=>S.products.find(p=>p.code===c);
 function scanStock(){scanOpen(c=>{const p=byCode(c);p?recvM(p.id):prodM('',c)})}
-function scanSale(c){const p=byCode(c);if(!p)return 'منتج غير معروف: '+c;
+function scanSale(c){const p=sp(byCode(c));if(!p)return 'منتج غير معروف: '+c;
   const i=[...document.querySelectorAll('[data-p]')].find(x=>x.dataset.p===p.id);if(!i)return 'نفد المخزون: '+p.name;
   if(num(i.value)>=num(p.qty))return 'الكمية أكبر من المخزون';i.value=num(i.value)+1;calc();return '✓ '+p.name+' × '+i.value}
 function scanClose(){if(!scan)return;if(scan.stream)scan.stream.getTracks().forEach(t=>t.stop());scan.el.remove();scan=null}
@@ -615,15 +1125,35 @@ async function saveDist(){const n=g('dn'),e=g('de').toLowerCase(),perms=readPerm
   if(old){try{await upd('users',old.id,{name:n,phone,perms,active:true,deleted:false});closeM();await sendReset(e)}catch(x){toast('تعذّر الحفظ')}return}
   try{const w=Array.from(crypto.getRandomValues(new Uint8Array(18)),b=>b.toString(36)).join('');const id=await FB.createUser(e,w);await put('users',id,{role:'distributor',name:n,email:e,phone,perms,active:true});closeM();await sendReset(e)}catch(x){toast('تعذّر الإنشاء: قد يكون البريد مستعملًا')}}
 
+const loadOf=(d,p)=>num((by('loads',d+'_'+p)||{}).qty);
+/* المتاح للبيع: المدير من المستودع، والموزع من حمولته فقط */
+const sp=p=>p&&(isMgr?p:{...p,qty:loadOf(me,p.id)});
+const myLoad=d=>S.products.filter(p=>loadOf(d,p.id)>0).sort(byName('name'));
+let lm={d:'',back:false};
+function loadM(d,back=false){if(!isMgr)return;lm={d,back};saving=false;const list=back?myLoad(d):S.products.filter(p=>num(p.qty)>0||loadOf(d,p.id)>0).sort(byName('name'));
+  openM(`<h2>حمولة ${dname(d)}</h2>${seg(back?'1':'0',[['0','تحميل'],['1','إرجاع للمستودع']],'loadMode')}${back&&list.length?'<button class="b s" style="width:100%;margin-top:10px" onclick="loadAll()">إرجاع كل الحمولة</button>':''}
+  <div class="grow">${list.map(p=>`<div class="pr">${thumb(p)}<div class="n"><b>${esc(p.name)}</b><br><small class="mut">في المستودع ${fmt(p.qty)}</small><br><small class="ok">مع الموزع ${fmt(loadOf(d,p.id))} ${esc(p.unit)}</small></div><input class="lq" type="number" inputmode="decimal" min="0" placeholder="0" aria-label="${esc(p.name)}" data-l="${p.id}" style="width:88px;text-align:center"></div>`).join('')||empty(back?'لا سلعة مع هذا الموزع':'لا مخزون متاح')}</div>
+  <p class="row acts"><button class="b" onclick="saveLoad()">${back?'تأكيد الإرجاع':'تأكيد التحميل'}</button><button class="b s" onclick="closeM()">إلغاء</button></p>`);$('box').className='full'}
+function loadMode(v){loadM(lm.d,v==='1')}
+function loadAll(){document.querySelectorAll('[data-l]').forEach(i=>i.value=loadOf(lm.d,i.dataset.l))}
+async function saveLoad(){if(saving)return;const {d,back}=lm,L=[...document.querySelectorAll('[data-l]')].map(i=>({id:i.dataset.l,q:num(i.value)})).filter(x=>x.q);
+  if(!L.length){toast('أدخل الكمية');return}
+  for(const x of L){const p=by('products',x.id),max=back?loadOf(d,x.id):num(p.qty);if(x.q<0||x.q>max){toast('الكمية أكبر من المتاح: '+p.name);return}}
+  saving=true;try{const b=FB.writeBatch(FB.db),k=back?-1:1;
+    for(const x of L){b.set(FB.doc(FB.db,'loads',d+'_'+x.id),{dist:d,pid:x.id,qty:FB.increment(k*x.q)},{merge:true});b.update(FB.doc(FB.db,'products',x.id),{qty:FB.increment(-k*x.q)})}
+    await commit(b);closeM();toast(back?'تم الإرجاع إلى المستودع':'تم تحميل الموزع')}
+  catch(e){toast('تعذّر الحفظ، حدّث قواعد Firestore')}saving=false}
+const loadCard=()=>{const l=myLoad(me);return `<div class="card"><h2>حمولتي</h2>${l.map(p=>`<div class="pr">${thumb(p)}<div class="n"><b>${esc(p.name)}</b><br><small class="mut">${fmt(p.price)}</small></div><b>${fmt(loadOf(me,p.id))} ${esc(p.unit)}</b></div>`).join('')||empty('لم يحمّل لك المدير أي سلعة بعد')}</div>`};
+
 let saving=false;
-function saleM(cid){if(!guard())return;const c=by('customers',cid),list=S.products.filter(p=>num(p.qty)>0).sort(byName('name'));saving=false;
+function saleM(cid){if(!guard())return;const c=by('customers',cid),list=S.products.map(sp).filter(p=>num(p.qty)>0).sort(byName('name'));saving=false;
   openM(`<h2>بيع إلى ${esc(c.shop)}</h2><div class="who"><span>الدين الحالي</span><b class="${num(c.balance)>0?'low':'ok'}">${fmt(c.balance)}</b></div>
   <div id="st1" class="grow"><div class="row"><input id="sq" type="search" placeholder="ابحث عن منتج" aria-label="ابحث عن منتج" oninput="saleFind()"><button class="b scanb" onclick="scanOpen(scanSale,true)">مسح بالكاميرا</button></div>
-  ${list.map(p=>`<div class="pr item" data-s="${esc((p.name+' '+(p.code||'')).toLowerCase())}">${thumb(p)}<div class="n"><b>${esc(p.name)}</b><br><small class="mut">${fmt(p.price)} · متوفر ${fmt(p.qty)} ${esc(p.unit)}</small></div><div class="step" dir="ltr"><button type="button" aria-label="إنقاص" onclick="bump('${p.id}',-1)">−</button><input type="number" inputmode="decimal" min="0" max="${num(p.qty)}" placeholder="0" aria-label="${esc(p.name)}" data-p="${p.id}" oninput="calc()"><button type="button" aria-label="زيادة" onclick="bump('${p.id}',1)">+</button></div></div>`).join('')||empty('لا مخزون متاح')}</div>
+  ${list.map(p=>`<div class="pr item" data-s="${esc((p.name+' '+(p.code||'')).toLowerCase())}">${thumb(p)}<div class="n"><b>${esc(p.name)}</b><br><small class="mut">${fmt(p.price)} · متوفر ${fmt(p.qty)} ${esc(p.unit)}</small></div><div class="step" dir="ltr"><button type="button" aria-label="إنقاص" onclick="bump('${p.id}',-1)">−</button><input type="number" inputmode="decimal" min="0" max="${num(p.qty)}" placeholder="0" aria-label="${esc(p.name)}" data-p="${p.id}" oninput="calc()"><button type="button" aria-label="زيادة" onclick="bump('${p.id}',1)">+</button></div></div>`).join('')||empty(isMgr?'لا مخزون متاح':'حمولتك فارغة. اطلب من المدير تحميلها')}</div>
   <div id="st2" class="grow" hidden><div id="cart"></div><label>طريقة الدفع</label><div class="row"><button class="b s" id="pfull" onclick="setPaid(saleTotal())">دفع كامل المبلغ</button><button class="b s" id="pcred" onclick="setPaid(0)">بالدين</button></div>${fld('paid','المبلغ المدفوع الآن','','number')}<div id="after"></div></div>
   <div class="acts salebar"><div class="sumline"><span id="cnt">لم تختر أي منتج</span><b id="tot">0</b></div><p class="row" id="b1"><button class="b" id="next" onclick="saleStep(2)" disabled>متابعة إلى الدفع</button></p><p class="row" id="b2" hidden><button class="b" id="okb" onclick="saveSale('${cid}')">تأكيد البيع</button><button class="b s" onclick="saleStep(1)">تعديل السلة</button></p></div>`);
   $('box').className='full';$('paid').oninput=()=>payInfo(cid);$('paid').dataset.c=cid}
-const lines=()=>[...document.querySelectorAll('[data-p]')].map(i=>({p:by('products',i.dataset.p),q:num(i.value)})).filter(x=>x.p&&x.q>0);
+const lines=()=>[...document.querySelectorAll('[data-p]')].map(i=>({p:sp(by('products',i.dataset.p)),q:num(i.value)})).filter(x=>x.p&&x.q>0);
 const saleTotal=()=>lines().reduce((a,x)=>a+x.q*num(x.p.price),0);
 function saleFind(){const q=$('sq').value.trim().toLowerCase();document.querySelectorAll('.item').forEach(r=>r.hidden=!r.dataset.s.includes(q))}
 function bump(id,d){const i=[...document.querySelectorAll('[data-p]')].find(x=>x.dataset.p===id);i.value=Math.max(0,Math.min(num(i.max),num(i.value)+d))||'';calc()}
@@ -645,7 +1175,8 @@ async function saveSale(cid){
   let op=null;try{
     const oid=uid(),o={type:'sale',bal:num(c.balance)+total-paid,day:today(),ts:Date.now(),dist:me,cust:cid,custName:c.shop,route:c.route,total,paid,items:L.map(x=>({pid:x.p.id,name:x.p.name,qty:x.q,price:num(x.p.price)}))};
     const b=FB.writeBatch(FB.db);b.set(FB.doc(FB.db,'ops',oid),o);
-    for(const x of L)b.update(FB.doc(FB.db,'products',x.p.id),{qty:FB.increment(-x.q)});
+    if(isMgr)for(const x of L)b.update(FB.doc(FB.db,'products',x.p.id),{qty:FB.increment(-x.q)});
+    else for(const x of L)b.update(FB.doc(FB.db,'loads',me+'_'+x.p.id),{qty:FB.increment(-x.q)});
     b.update(FB.doc(FB.db,'customers',cid),{balance:FB.increment(total-paid)});
     await commit(b);op={id:oid,...o};
   }catch(e){toast('تعذّر الحفظ، تحقق من صلاحياتك');if($('okb')){$('okb').disabled=false;$('okb').classList.remove('ld');$('okb').textContent='تأكيد البيع'}}
