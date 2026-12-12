@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.benybilel_coder.twa",
-        "sha256_cert_fingerprints": ["8E:F1:2D:64:C3:D8:C4:49:CD:4E:9A:C2:C9:48:F6:EC:2C:0F:62:53:E1:D6:85:7D:67:E6:D5:E9:09:29:AB:3D"]
-      }
-    }]
