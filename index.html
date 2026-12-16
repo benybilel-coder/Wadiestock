@@ -1860,7 +1860,7 @@ const setLang=l=>{if(l!==window.LANG)toggleLang()};
 function settingsM(){const c=S.cfg||{},n=(profile&&profile.name)||'';
   openM(`<h2>الإعدادات</h2><div class="pcard"><span class="pav">${esc(n.slice(0,1))}</span><div class="n"><b>${esc(n)}</b><small>${roleName(profile)}</small><small dir="ltr">${esc(user.email)}</small></div></div>
   <h4>عام</h4><div class="sgroup">${isMgr?srow('cust','معلومات الشركة',esc(c.name||'Wadiestock'),'companyM()'):''}${srow('user','الحساب والأمان','البريد وكلمة السر','accountM()')}${isMgr?srow('lock','كلمة سر الحذف والتعديل',S.pin?'مفعّلة':'غير مفعّلة','pinM()'):''}${ip?srow('stock','تثبيت التطبيق','أضفه إلى الشاشة الرئيسية','installApp()'):''}${isMgr&&lic&&lic.exp?srow('money','الاشتراك',`<span>صالح إلى غاية</span> ${esc(lic.exp)}`,'renewM()'):''}</div>
-  ${isMgr?`<h4>${L2('البيانات','Données')}</h4><div class="sgroup">${srow('share',L2('نسخة احتياطية كاملة','Sauvegarde complète'),bkLast(),'exportBackup()')}${srow('ops',L2('تصدير جداول (Excel)','Export de tableaux (Excel)'),L2('المنتجات والزبائن والفواتير','Produits, clients et factures'),'exportM()')}${srow('stock',L2('ضغط صور المنتجات','Compresser les photos produits'),L2('يقلّل حجم الصور المخزّنة ويوفّر البيانات','Réduit le poids des photos et économise les données'),'shrinkAll()')}${srow('plus',L2('استيراد بيانات','Importer des données'),L2('استعادة نسخة أو منتجات وزبائن من CSV','Restaurer une sauvegarde ou importer produits et clients (CSV)'),'importM()')}</div>`:''}
+  ${isMgr?`<h4>${L2('البيانات','Données')}</h4><div class="sgroup">${srow('share',L2('نسخة احتياطية كاملة','Sauvegarde complète'),bkLast(),'exportBackup()')}${srow('ops',L2('تصدير جداول (Excel)','Export de tableaux (Excel)'),L2('المنتجات والزبائن والفواتير','Produits, clients et factures'),'exportM()')}${srow('plus',L2('استيراد بيانات','Importer des données'),L2('استعادة نسخة أو منتجات وزبائن من CSV','Restaurer une sauvegarde ou importer produits et clients (CSV)'),'importM()')}</div>`:''}
   <h4>المظهر</h4>${seg(lsGet('theme')||'auto',[['auto','تلقائي'],['light','فاتح'],['dark','داكن']],'setTheme')}
   <h4>اللغة</h4>${seg(window.LANG,[['ar','العربية'],['fr','Français']],'setLang')}
   <button class="b r" style="width:100%;margin-top:20px;min-height:48px" onclick="logout()">تسجيل الخروج</button>`);
@@ -3136,30 +3136,6 @@ window.bkLast=()=>{const d=lsGet('lastBackup');return d?T('آخر نسخة: ','D
 applyPF();
 })();
 </script>
-<style>
-/* v45: مساعد التطبيق */
-.hcb{position:fixed;inset-inline-end:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:19;width:52px;height:52px;border-radius:50%;border:0;background:var(--acc,#0ea5c6);color:#fff;box-shadow:0 8px 22px #0f2b4655;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.hcb svg{width:26px;height:26px}
-body:has(#modal.open) .hcb,body.hc-open .hcb{display:none!important}
-@media(min-width:900px){.hcb{bottom:24px}}
-.hc{position:fixed;z-index:60;inset-inline:0;bottom:0;height:min(82dvh,640px);display:flex;flex-direction:column;background:var(--card,#fff);color:var(--tx,#0f2b46);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px #0f2b4655;border:1px solid var(--bd,#dde3ee);padding-bottom:env(safe-area-inset-bottom,0px)}
-.hc[hidden]{display:none}
-@media(min-width:700px){.hc{inset-inline:auto;inset-inline-end:20px;bottom:20px;width:390px;border-radius:20px}}
-.hch{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--bd,#dde3ee)}
-.hch b{font-size:15px}.hcs{font-size:11px;color:var(--mut);margin-inline-end:auto;background:var(--acc-soft,#0e86a81f);padding:2px 8px;border-radius:99px}
-.hch button{border:0;background:none;color:var(--mut);font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}
-.hcm{flex:1;overflow:auto;padding:12px 12px 4px;display:flex;flex-direction:column;gap:8px}
-.hm{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
-.hm.b{align-self:flex-start;background:var(--bg,#eef3f8)}.hm.u{align-self:flex-end;background:var(--acc,#0ea5c6);color:#fff}
-.hcc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.hcc button{border:1px solid var(--bd,#dde3ee);background:var(--card,#fff);color:var(--acc,#0e86a8);border-radius:99px;padding:5px 11px;font-size:12.5px;cursor:pointer}
-.hcin{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--bd,#dde3ee)}
-.hcin input{flex:1;margin:0;min-width:0}.hcin .b{margin:0;white-space:nowrap}
-.hdots{display:inline-flex;gap:4px;align-items:center;height:18px}
-.hdots i{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:hdt 1s infinite ease-in-out}.hdots i:nth-child(2){animation-delay:.15s}.hdots i:nth-child(3){animation-delay:.3s}
-@keyframes hdt{0%,80%,100%{opacity:.25}40%{opacity:1}}
-@media print{.hcb,.hc{display:none!important}}
-</style>
 <style id="v46">
 /* =====================================================================
    v46 — نافذة المنتج الجديدة + حواف دائرية وخلفيات موحّدة لكل النوافذ
@@ -3310,105 +3286,6 @@ nav .nfab{height:34px}
 </style>
 
 
-<script>
-/* v45: مساعد التطبيق (دردشة) — أجوبة محلية فورية + ذكاء اصطناعي اختياري عبر الخادم */
-(function(){
-const KB=[{"id":"intro","t":{"ar":"ما هو Wadiestock؟","fr":"Qu’est-ce que Wadiestock ?"},"k":["ما هو","ما هذا","تعريف","شرح التطبيق","كيف يعمل","البداية","ابدا","presentation","c est quoi","comment ca marche","demarrer","commencer","a quoi sert"],"a":{"ar":"Wadiestock تطبيق لإدارة المخزون والتوزيع: المدير يضيف المنتجات والزبائن والطرق والموزعين، والموزع يبيع ويحصّل ويسجّل المرتجعات من هاتفه ثم يغلق يومه، والتطبيق يحسب الديون والأرباح والمصاريف تلقائيًا ويصدر فاتورة أو وصلًا لكل عملية.","fr":"Wadiestock gère le stock et la distribution : le gérant ajoute produits, clients, tournées et distributeurs ; le distributeur vend, encaisse et enregistre les retours depuis son téléphone puis clôture sa journée. L’application calcule dettes, bénéfices et dépenses, et édite une facture ou un reçu pour chaque opération."}},{"id":"roles","t":{"ar":"الأدوار والصلاحيات","fr":"Rôles et autorisations"},"k":["دور","ادوار","صلاحيات","صلاحية","نوع الموزع","كاش فان","بيع مسبق","سائق","امين مخزن","مدير","role","roles","autorisation","droits","cash van","pre-vente","prevente","livreur","magasinier","manager"],"a":{"ar":"هناك ستة أنواع: المدير (كل الصلاحيات)، أمين المخزن (المخزون والتحميل وتحضير الطلبيات)، وللموزعين: كاش فان (بيع مباشر من الشاحنة)، بيع مسبق Pré-vente (تسجيل طلبيات فقط)، كاش فان وبيع مسبق معًا، وسائق Livreur (يسلّم الطلبيات المسندة إليه فقط). المدير يغيّر النوع والصلاحيات من تبويب «الموزعون» ثم زر «النوع».","fr":"Six profils : Manager (tous les droits), Magasinier (stock, chargement, préparation des commandes) et, pour les distributeurs : Cash van (vente directe), Pré-vente (commandes uniquement), Cash van + Pré-vente, et Livreur (livre uniquement les commandes qui lui sont assignées). Le manager change le profil et les droits dans l’onglet « Distributeurs », bouton « Type »."}},{"id":"sell","t":{"ar":"كيف أسجّل بيعًا؟","fr":"Comment enregistrer une vente ?"},"k":["بيع","ابيع","اسجل بيع","فاتورة بيع","بيع بالدين","دين","sale","vendre","vente","facture de vente","a credit","credit","enregistrer une vente"],"a":{"ar":"1) افتح الزبون من «طريقي» (أو «الزبائن» للمدير) واضغط بيع.\n2) اختر المنتجات والكميات (لا يمكن تجاوز المخزون/الحمولة).\n3) اكتب المبلغ المدفوع: الكامل = بيع نقدي، صفر = بيع بالدين، وأي مبلغ بينهما يبقى الباقي دَينًا على الزبون.\n4) اضغط «تأكيد البيع» فتظهر الفاتورة للطباعة أو المشاركة.\nللزبون غير المسجّل استعمل «زبون عابر» (يُدفع كاملًا).","fr":"1) Ouvrez le client depuis « Ma tournée » (ou « Clients » pour le gérant) et appuyez sur Vente.\n2) Choisissez produits et quantités (impossible de dépasser le stock/chargement).\n3) Saisissez le montant payé : total = vente comptant, zéro = vente à crédit, entre les deux = le reste devient une dette.\n4) Appuyez sur « Confirmer la vente » : la facture s’affiche pour impression ou partage.\nPour un client non enregistré, utilisez « Client de passage » (payé intégralement)."}},{"id":"pay","t":{"ar":"تحصيل دين من زبون","fr":"Encaisser une dette"},"k":["تحصيل","احصل","تسديد","سداد","دفعة","وصل تحصيل","encaisser","encaissement","paiement","regler","rembourser dette","recu"],"a":{"ar":"من بطاقة الزبون اضغط «تحصيل»، اكتب المبلغ (أو اضغط «تسديد كامل الدين»)، ثم احفظ. يُخصم المبلغ من دين الزبون ويصدر «وصل تحصيل» فيه الدين السابق والدين بعد العملية.","fr":"Depuis la fiche du client, appuyez sur « Encaissement », saisissez le montant (ou « Régler toute la dette »), puis enregistrez. Le montant est déduit de la dette et un « reçu d’encaissement » indique le solde précédent et le solde après opération."}},{"id":"return","t":{"ar":"تسجيل مرتجع","fr":"Enregistrer un retour"},"k":["مرتجع","مرتجعات","ارجاع","ترجيع","بضاعة تالفة","retour","retours","marchandise endommagee","rendre","rembourser"],"a":{"ar":"من بطاقة الزبون اضغط «مرتجع»، اختر الأصناف والكميات، وحدّد إن كانت البضاعة صالحة (تعود للمخزون أو لحمولة الشاحنة) أو تالفة (لا تعود). يُخصم قيمة المرتجع من دين الزبون أو يُسترجع نقدًا، ويصدر «وصل مرتجع». المرتجعات تُخصم من مبيعات اليوم عند الغلق.","fr":"Depuis la fiche client, appuyez sur « Retour », choisissez articles et quantités et indiquez si la marchandise est bonne (retour au stock ou au camion) ou endommagée (non remise en stock). La valeur est déduite de la dette ou remboursée en espèces, et un « bon de retour » est édité. Les retours sont déduits des ventes du jour à la clôture."}},{"id":"closeday","t":{"ar":"غلق اليوم","fr":"Clôture de la journée"},"k":["غلق","اغلاق","غلق اليوم","اغلق","اقفال","يوم غير مغلق","الفارق","تسليم المبلغ","cloture","clôture","fermer la journee","journee non cloturee","ecart","cloturer"],"a":{"ar":"في الصفحة الرئيسية اضغط «غلق اليوم»، راجع عدد الفواتير والمبيعات والبيع بالدين والمبلغ الواجب تسليمه، ثم اكتب المبلغ المسلَّم فعليًا فيظهر الفارق، واضغط «تأكيد الغلق» ليصدر وصل الغلق. إن نسيت غلق يوم سابق فلا يمكنك تسجيل أي بيع أو تحصيل أو مرتجع حتى تغلقه. المدير يستطيع «إعادة فتح» إغلاق من سجل الإغلاقات.","fr":"Sur l’accueil, appuyez sur « Clôturer la journée », vérifiez factures, ventes, ventes à crédit et montant à remettre, saisissez le montant réellement remis (l’écart s’affiche) puis « Confirmer la clôture » pour éditer le reçu de clôture. Si vous oubliez de clôturer un jour précédent, aucune vente, encaissement ou retour n’est possible avant. Le gérant peut « Rouvrir » une clôture depuis l’historique."}},{"id":"orders","t":{"ar":"الطلبيات (البيع المسبق)","fr":"Commandes (pré-vente)"},"k":["طلبية","طلبيات","بيع مسبق","تسليم","مسلم","تحضير","commande","commandes","pre-vente","prevente","livraison","livrer","preparation"],"a":{"ar":"مندوب البيع المسبق يفتح بطاقة الزبون ويضغط «طلبية»، يختار الأصناف ويوم التسليم والمسلِّم. تظهر الطلبية معلّقة في تبويب «الطلبيات»؛ أمين المخزن يحضّرها من «قائمة التحضير»، ثم يضغط المسلِّم (سائق أو مدير) «تسليم» فتتحول إلى فاتورة بيع. يمكن إلغاء الطلبية ما دامت معلّقة.","fr":"Le commercial pré-vente ouvre la fiche client, appuie sur « Commande », choisit articles, jour de livraison et livreur. La commande apparaît en attente dans l’onglet « Commandes » ; le magasinier la prépare via la « liste de préparation », puis le livreur (chauffeur ou gérant) appuie sur « Livrer » et elle devient une facture. Une commande en attente peut être annulée."}},{"id":"loads","t":{"ar":"تحميل الشاحنة (الحمولة)","fr":"Chargement du camion"},"k":["حمولة","تحميل","شاحنة","وصل تحميل","وصل ارجاع","سجل الحمولة","chargement","charger","camion","bon de chargement","journal des chargements"],"a":{"ar":"المدير أو أمين المخزن يفتح تبويب «الموزعون» (أو «التحميل») ثم «الحمولة» للموزع ويحدد الكميات المنقولة من المخزن الرئيسي إلى شاحنته، ويمكن عكس العملية بخيار الإرجاع. كل عملية تُسجَّل في «السجل» مع «وصل تحميل» أو «وصل إرجاع» قابل للطباعة. مبيعات الموزع تنقص من حمولته لا من المخزن الرئيسي.","fr":"Le gérant ou le magasinier ouvre l’onglet « Distributeurs » (ou « Chargement »), puis « Chargement » du distributeur, et indique les quantités transférées du stock principal vers son camion ; l’inverse est possible via le retour. Chaque opération figure dans le « Journal » avec un « bon de chargement » ou « bon de retour » imprimable. Les ventes du distributeur diminuent son chargement, pas le stock principal."}},{"id":"stock","t":{"ar":"إضافة منتج وإدارة المخزون","fr":"Ajouter un produit et gérer le stock"},"k":["منتج","منتجات","مخزون","اضافة منتج","باركود","سعر البيع","الحد الادنى","وحدة","produit","produits","stock","ajouter produit","code-barres","code barres","prix de vente","minimum","unite"],"a":{"ar":"في تبويب «المخزون» اضغط إضافة منتج، واكتب الاسم والباركود (يمكن مسحه بالكاميرا) والوحدة والكمية والحد الأدنى وسعر البيع (والمدير يضيف سعر الشراء لحساب الربح). يظهر تنبيه «منخفض» عند بلوغ الحد الأدنى و«نفد» عند الصفر. لاستلام بضاعة جديدة استعمل «+ وارد» على المنتج.","fr":"Dans l’onglet « Stock », ajoutez un produit avec nom, code-barres (scannable par caméra), unité, quantité, minimum et prix de vente (le gérant ajoute le prix d’achat pour calculer la marge). Un badge « Bas » apparaît au minimum et « Épuisé » à zéro. Pour recevoir de la marchandise, utilisez « + Entrée » sur le produit."}},{"id":"customers","t":{"ar":"الزبائن","fr":"Clients"},"k":["زبون","زبائن","عميل","عملاء","اضافة زبون","محل","ديون","اتصال","الاتجاهات","client","clients","ajouter client","magasin","dettes","appeler","itineraire"],"a":{"ar":"تبويب «الزبائن»: أضف زبونًا باسم المحل والمالك والهاتف والعنوان وموقعه والطريق. تظهر ديون كل زبون، ويمكنك تصفية «المدينين» أو حسب الطريق، والاتصال به أو فتح الاتجاهات، وإنشاء طلبية أو مرتجع من بطاقته. الموزع يضيف زبائن إلى طرقه فقط إن منحه المدير هذه الصلاحية.","fr":"Onglet « Clients » : ajoutez un client avec magasin, propriétaire, téléphone, adresse, localisation et tournée. Les dettes sont visibles, avec filtres « débiteurs » et par tournée, appel, itinéraire, commande ou retour depuis la fiche. Un distributeur n’ajoute des clients à ses tournées que si le gérant lui en donne le droit."}},{"id":"routes","t":{"ar":"الطرق","fr":"Tournées"},"k":["طريق","طرق","مسار","يوم الطريق","اسناد","route","routes","tournee","tournees","assigner"],"a":{"ar":"المدير ينشئ الطرق من تبويب «الطرق» ويسند كل طريق إلى موزع ويوم زيارة، ثم يربط الزبائن بها. زر «المحاسبة والوصولات» على الطريق يعرض حساب زبائنه وكل وصولاتهم.","fr":"Le gérant crée les tournées dans l’onglet « Tournées », assigne chacune à un distributeur et à un jour de visite, puis y rattache les clients. Le bouton « Comptabilité et reçus » d’une tournée affiche les comptes de ses clients et tous leurs reçus."}},{"id":"distributors","t":{"ar":"إضافة موزع أو موظف","fr":"Ajouter un distributeur ou un employé"},"k":["اضافة موزع","موزع جديد","حساب موزع","هدف شهري","ايقاف موزع","تفعيل موزع","كلمة سر موزع","ajouter distributeur","nouveau distributeur","compte distributeur","objectif mensuel","suspendre","desactiver"],"a":{"ar":"من تبويب «الموزعون» (للمدير) أضف حسابًا جديدًا بالاسم والبريد وكلمة السر، ثم اضغط «النوع» لاختيار نوعه وصلاحياته وهدفه الشهري للمبيعات. يمكنك إيقاف الحساب أو تفعيله لاحقًا دون حذف بياناته.","fr":"Dans l’onglet « Distributeurs » (gérant), créez un compte avec nom, e-mail et mot de passe, puis « Type » pour choisir profil, droits et objectif mensuel de ventes. Vous pouvez suspendre ou réactiver le compte sans supprimer ses données."}},{"id":"track","t":{"ar":"التتبع بـ GPS","fr":"Suivi GPS"},"k":["تتبع","gps","خريطة","موقع الموزع","زيارات","suivi","carte","position","visites"],"a":{"ar":"عند تفعيل صلاحية التتبع يسجّل الهاتف مسار الموزع أثناء العمل، ويرى المدير الخريطة والزيارات من تبويب «التتبع». تبقى المناطق التي سبق تصفحها متاحة على الخريطة بدون إنترنت. يجب السماح للتطبيق بالوصول إلى الموقع.","fr":"Quand le droit de suivi est actif, le téléphone enregistre le parcours du distributeur pendant le travail ; le gérant voit carte et visites dans l’onglet « Suivi ». Les zones déjà consultées restent disponibles hors ligne. L’application doit être autorisée à accéder à la position."}},{"id":"accounting","t":{"ar":"المحاسبة والأرباح","fr":"Comptabilité et bénéfices"},"k":["محاسبة","ربح","ارباح","هامش","تقرير","تكلفة","صافي","مبيعات الشهر","comptabilite","benefice","marge","rapport","cout","net","chiffre d affaires"],"a":{"ar":"تبويب «المحاسبة» (للمدير) يعرض لفترة تختارها: صافي المبيعات، تكلفة البضاعة، هامش الربح، المصاريف، صافي الربح، والمحصَّل. الربح يعتمد على سعر الشراء المسجَّل لكل منتج. زر «نسخ / مشاركة التقرير» يرسل الملخص نصًا.","fr":"L’onglet « Comptabilité » (gérant) affiche, pour la période choisie : ventes nettes, coût des marchandises, marge, dépenses, bénéfice net et montant encaissé. Le bénéfice dépend du prix d’achat saisi pour chaque produit. Le bouton « Copier / partager le rapport » envoie le résumé en texte."}},{"id":"suppliers","t":{"ar":"الموردون والمشتريات","fr":"Fournisseurs et achats"},"k":["مورد","موردون","مشتريات","شراء","فاتورة شراء","كشف حساب","fournisseur","fournisseurs","achat","achats","facture d achat","releve"],"a":{"ar":"في تبويب «الموردون» أضف المورد ورصيده، ثم سجّل «شراء» بالأصناف والكميات وسعر الوحدة والمبلغ المدفوع: يزيد المخزون ويتحدّث سعر الشراء ورصيد المورد. يمكن تسجيل دفعات وعرض «كشف حساب» المورد.","fr":"Dans « Fournisseurs », ajoutez le fournisseur et son solde puis enregistrez un « achat » (articles, quantités, prix unitaire, montant payé) : le stock augmente, le prix d’achat et le solde du fournisseur sont mis à jour. Vous pouvez enregistrer des paiements et consulter le « relevé » du fournisseur."}},{"id":"expenses","t":{"ar":"الأعباء والمصاريف","fr":"Charges et dépenses"},"k":["اعباء","عبء","مصاريف","مصروف","وقود","رواتب","ايجار","charges","charge","depenses","depense","carburant","salaires","loyer"],"a":{"ar":"من تبويب «الأعباء» أضف عبئًا بفئته (وقود، رواتب، إيجار، صيانة…) ونوعه (ثابت أو متغيّر) ومبلغه وتاريخه، ويمكن ربطه بموزع معيّن أو بالمؤسسة عامة. تدخل الأعباء في حساب صافي الربح في المحاسبة.","fr":"Dans « Charges », ajoutez une charge avec sa catégorie (carburant, salaires, loyer, entretien…), son type (fixe ou variable), montant et date, éventuellement rattachée à un distributeur ou à l’entreprise. Les charges entrent dans le calcul du bénéfice net en comptabilité."}},{"id":"rank","t":{"ar":"الأداء والترتيب","fr":"Performance et classement"},"k":["اداء","ترتيب","افضل موزع","كبار الزبائن","هدف","performance","classement","meilleur","gros clients","objectif"],"a":{"ar":"تبويب «الأداء» يرتّب الموزعين الأكثر توزيعًا وكبار الزبائن لفترة تختارها، ويقارن المبيعات بالهدف الشهري الذي حدده المدير لكل موزع.","fr":"L’onglet « Performance » classe les distributeurs les plus actifs et les plus gros clients sur la période choisie, et compare les ventes à l’objectif mensuel fixé par le gérant."}},{"id":"invoice","t":{"ar":"الفواتير والوصولات والطباعة","fr":"Factures, reçus et impression"},"k":["فاتورة","فواتير","وصل","وصولات","طباعة","اطبع","حراري","a4","مشاركة","واتساب","رقم الفاتورة","facture","factures","recu","recus","imprimer","impression","thermique","partager","whatsapp","numero de facture"],"a":{"ar":"بعد كل عملية تظهر فاتورة أو وصل برقم تسلسلي مثل F-261215-A1B2 (F بيع، R مرتجع، C تحصيل). منها يمكنك الطباعة بحجم A4 أو وصل حراري 80mm (اختيار أسفل الفاتورة)، أو المشاركة عبر واتساب. لإعادة فتح أي فاتورة ابحث عنها في «العمليات» باسم الزبون أو رقمها واضغط «الوصل».","fr":"Après chaque opération, une facture ou un reçu avec numéro séquentiel (ex. F-261215-A1B2 ; F vente, R retour, C encaissement) s’affiche. Vous pouvez l’imprimer en A4 ou en ticket thermique 80 mm (choix sous la facture) ou la partager par WhatsApp. Pour rouvrir une facture, cherchez-la dans « Opérations » par client ou numéro puis « Reçu »."}},{"id":"export","t":{"ar":"تصدير البيانات (Excel) ونسخة احتياطية","fr":"Export (Excel) et sauvegarde"},"k":["تصدير","اصدر","excel","اكسل","csv","نسخة احتياطية","نسخ احتياطي","حفظ البيانات","backup","export","exporter","sauvegarde","sauvegarder"],"a":{"ar":"للمدير: الإعدادات ← «البيانات». «تصدير جداول (Excel)» ينتج ملف CSV للمنتجات أو الزبائن أو الفواتير (بفترة تختارها) أو تفاصيل الأصناف، ويفتح في Excel. «نسخة احتياطية كاملة» تنتج ملف JSON بكل بياناتك؛ احتفظ به في مكان آمن ودوريًا.","fr":"Pour le gérant : Réglages → « Données ». « Export de tableaux (Excel) » produit un CSV des produits, clients, factures (période au choix) ou du détail des articles, ouvrable dans Excel. « Sauvegarde complète » produit un fichier JSON de toutes vos données ; conservez-le en lieu sûr et régulièrement."}},{"id":"import","t":{"ar":"استيراد البيانات","fr":"Importer des données"},"k":["استيراد","استعادة","رفع ملف","نموذج","import","importer","restaurer","restauration","modele","fichier"],"a":{"ar":"للمدير: الإعدادات ← «استيراد بيانات». يمكنك استعادة نسخة احتياطية JSON (اختر ما تريد استعادته) أو استيراد منتجات أو زبائن من ملف CSV (حمّل النموذج أولًا). تظهر معاينة بعدد الجديد والمحدَّث قبل الحفظ. الاستعادة تستبدل السجلات المطابقة بكمياتها وأرصدتها كما في الملف.","fr":"Pour le gérant : Réglages → « Importer des données ». Vous pouvez restaurer une sauvegarde JSON (choix des éléments) ou importer produits/clients depuis un CSV (téléchargez d’abord le modèle). Un aperçu indique nouveaux et mises à jour avant l’enregistrement. La restauration remplace les enregistrements correspondants avec leurs quantités et soldes du fichier."}},{"id":"pin","t":{"ar":"كلمة سر الحذف والتعديل","fr":"Mot de passe de suppression/modification"},"k":["كلمة سر الحذف","رمز","pin","حماية الحذف","قفل","mot de passe de suppression","protection","verrouiller"],"a":{"ar":"المدير يضبطها من الإعدادات ← «كلمة سر الحذف والتعديل»: تُطلب عند الحذف و/أو التعديل (الإضافة لا تطلبها)، ويُؤكَّد ضبطها بكلمة سر حسابك. يمكن إزالتها من الشاشة نفسها.","fr":"Le gérant la définit dans Réglages → « Mot de passe de suppression et modification » : elle est demandée lors des suppressions et/ou modifications (pas pour les ajouts) et sa création est confirmée par le mot de passe de votre compte. Elle peut être retirée depuis le même écran."}},{"id":"license","t":{"ar":"الاشتراك وكود التفعيل","fr":"Abonnement et code d’activation"},"k":["اشتراك","تفعيل","كود","غير مفعل","انتهى الاشتراك","تجديد","معرف النسخة","abonnement","activation","code","non active","expire","renouveler","identifiant"],"a":{"ar":"التطبيق يعمل بكود اشتراك (WS-…) لمدة 3 أشهر أو 6 أشهر أو سنة. إن ظهرت «التطبيق غير مفعّل» أو «انتهى الاشتراك» فأرسل «معرّف النسخة» الظاهر في الشاشة إلى المزوّد، ثم الصق الكود الذي يرسله لك في خانة التفعيل. وتجد تاريخ الانتهاء وتجديده في الإعدادات ← «الاشتراك». التفعيل بيد المدير فقط.","fr":"L’application fonctionne avec un code d’abonnement (WS-…) de 3 mois, 6 mois ou 1 an. Si « Application non activée » ou « Abonnement expiré » s’affiche, envoyez l’« identifiant » affiché au fournisseur puis collez le code reçu dans le champ d’activation. La date d’expiration et le renouvellement sont dans Réglages → « Abonnement ». Seul le gérant peut activer."}},{"id":"install","t":{"ar":"تثبيت التطبيق والعمل بدون إنترنت","fr":"Installer l’application et mode hors ligne"},"k":["تثبيت","شاشة رئيسية","بدون انترنت","انقطاع","اوفلاين","تطبيق الهاتف","installer","ecran d accueil","hors ligne","offline","sans internet","coupure","connexion"],"a":{"ar":"من الإعدادات ← «تثبيت التطبيق» لإضافته إلى الشاشة الرئيسية. يفتح التطبيق حتى عند انقطاع الإنترنت، وتُحفظ العمليات وتُرسل عند عودة الاتصال؛ لكن بعض الشاشات (مثل المحاسبة والتصدير) تحتاج اتصالًا لتحميل البيانات.","fr":"Depuis Réglages → « Installer l’application » pour l’ajouter à l’écran d’accueil. L’application s’ouvre même sans Internet et les opérations sont enregistrées puis envoyées au retour de la connexion ; certains écrans (comptabilité, export) nécessitent toutefois une connexion pour charger les données."}},{"id":"account","t":{"ar":"الحساب وكلمة السر واللغة والمظهر","fr":"Compte, mot de passe, langue et thème"},"k":["حسابي","تغيير كلمة السر","نسيت كلمة السر","البريد","لغة","فرنسي","عربي","مظهر","داكن","تسجيل الخروج","compte","mot de passe","oublie","email","langue","francais","arabe","theme","sombre","deconnexion"],"a":{"ar":"من أيقونة الإعدادات: «الحساب والأمان» لتغيير البريد أو كلمة السر، «المظهر» (تلقائي/فاتح/داكن)، «اللغة» (العربية/Français)، و«تسجيل الخروج». زر اللغة موجود أيضًا في أعلى الشاشة. إن نسيت كلمة السر فاطلب إعادة تعيينها من شاشة الدخول أو من المدير.","fr":"Depuis l’icône Réglages : « Compte et sécurité » pour changer e-mail ou mot de passe, « Thème » (auto/clair/sombre), « Langue » (العربية/Français) et « Déconnexion ». Le bouton de langue est aussi en haut de l’écran. Mot de passe oublié : demandez la réinitialisation depuis l’écran de connexion ou au gérant."}}];
-const T=(a,f)=>window.LANG==='fr'?f:a;
-const LG=()=>window.LANG==='fr'?'fr':'ar';
-const nrm=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[’'`\-_]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
-KB.forEach(e=>{e.kn=e.k.map(nrm).filter(Boolean);e.tn={ar:nrm(e.t.ar),fr:nrm(e.t.fr)}});
-const MGR_ONLY=['export','import','pin','license','accounting','expenses','rank','distributors','routes','suppliers','track'];
-const fm=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
-let hist=[],aiDown=false,aiOk=false,built=false,busy=false;
-
-function rank(q){
-  q=nrm(q);if(!q)return[];
-  const words=q.split(' ').filter(w=>w.length>=3);
-  return KB.map(e=>{let s=0;
-    for(const kw of e.kn)if(q.includes(kw))s+=kw.length>=5?3:kw.length>=3?2:1;
-    const tt=e.tn[LG()];for(const w of words)if(tt.includes(w))s+=1;
-    return{e,s}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
-}
-function topicAnswer(e){
-  let a=e.a[LG()];
-  if(MGR_ONLY.includes(e.id)&&!isMgr)a+='\n\n'+T('ℹ️ هذه الميزة متاحة للمدير فقط.','ℹ️ Cette fonction est réservée au gérant.');
-  return a;
-}
-function localReply(q){
-  if(/^\s*(سلام|السلام|مرحبا|اهلا|أهلا|hello|hi|salut|bonjour|bonsoir)\b/i.test(q))return{t:T('أهلًا بك! اسألني عن أي شيء في استعمال التطبيق، أو اختر موضوعًا:','Bonjour ! Posez-moi une question sur l’utilisation de l’application, ou choisissez un sujet :'),chips:chipsFor()};
-  const r=rank(q);
-  if(!r.length||r[0].s<2)return{t:T('لم أجد جوابًا دقيقًا لسؤالك. جرّب كلمات أبسط (مثل: بيع، مرتجع، غلق اليوم، تصدير) أو اختر موضوعًا:','Je n’ai pas trouvé de réponse précise. Essayez des mots plus simples (ex. : vente, retour, clôture, export) ou choisissez un sujet :'),chips:chipsFor()};
-  return{t:topicAnswer(r[0].e),chips:r.slice(1,3).filter(x=>x.s>=2).map(x=>x.e.id)};
-}
-function chipsFor(){
-  const ids=isMgr?['stock','distributors','invoice','export','accounting','license']:['sell','pay','return','closeday','invoice','orders'];
-  return ids.filter(i=>KB.some(e=>e.id===i));
-}
-async function askAI(){
-  const u=window.FB&&FB.auth&&FB.auth.currentUser;if(!u)throw new Error('auth');
-  const token=await u.getIdToken(),ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);
-  try{
-    const r=await fetch(window.AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({token,lang:LG(),role:(typeof roleKey==='function'&&roleKey(profile))||'',messages:hist.slice(-10)})});
-    if(!r.ok)throw new Error('http '+r.status);
-    const j=await r.json();if(!j.reply)throw new Error('empty');return j.reply;
-  }finally{clearTimeout(tm)}
-}
-const $m=()=>document.getElementById('hcm');
-function add(role,html,chips){
-  const d=document.createElement('div');d.className='hm '+role;d.innerHTML=html;
-  if(chips&&chips.length){const c=document.createElement('div');c.className='hcc';chips.forEach(id=>{const e=KB.find(x=>x.id===id);if(!e)return;const b=document.createElement('button');b.type='button';b.textContent=e.t[LG()];b.onclick=()=>topic(id);c.appendChild(b)});d.appendChild(c)}
-  $m().appendChild(d);$m().scrollTop=$m().scrollHeight;return d;
-}
-function topic(id){
-  const e=KB.find(x=>x.id===id);if(!e)return;
-  const t=e.t[LG()],a=topicAnswer(e);
-  add('u',fm(t));add('b',fm(a));hist.push({role:'user',content:t},{role:'assistant',content:a});
-}
-async function send(text){
-  text=String(text||'').trim().slice(0,500);if(!text||busy)return;
-  busy=true;add('u',fm(text));hist.push({role:'user',content:text});
-  const wait=add('b','<span class="hdots"><i></i><i></i><i></i></span>');
-  let out=null,viaAI=false;
-  if(window.AI_ENDPOINT&&!aiDown&&navigator.onLine){
-    try{out={t:await askAI()};viaAI=true;aiOk=true}catch(e){aiDown=true}
-  }
-  if(!out)out=localReply(text);
-  wait.remove();add('b',fm(out.t),out.chips);
-  hist.push({role:'assistant',content:out.t});if(hist.length>20)hist=hist.slice(-20);
-  const s=document.getElementById('hcs');if(s)s.textContent=aiOk&&!aiDown?T('ذكاء اصطناعي','IA'):T('أجوبة سريعة','Réponses rapides');
-  busy=false;
-}
-function build(){
-  if(built)return;built=true;
-  const p=document.createElement('div');p.id='hc';p.className='hc';p.hidden=true;p.setAttribute('role','dialog');
-  p.innerHTML=`<div class="hch"><b>${T('مساعد Wadiestock','Assistant Wadiestock')}</b><span class="hcs" id="hcs">${T('أجوبة سريعة','Réponses rapides')}</span><button type="button" id="hcc" aria-label="${T('مسح المحادثة','Effacer')}" title="${T('مسح المحادثة','Effacer')}">↺</button><button type="button" id="hcx" aria-label="${T('إغلاق','Fermer')}">×</button></div><div class="hcm" id="hcm"></div><div class="hcin"><input id="hci" type="text" maxlength="500" autocomplete="off" placeholder="${T('اكتب سؤالك عن التطبيق…','Votre question sur l’application…')}" aria-label="${T('سؤال','Question')}"><button type="button" class="b" id="hcsend">${T('إرسال','Envoyer')}</button></div>`;
-  document.body.appendChild(p);
-  document.getElementById('hcx').onclick=close;
-  document.getElementById('hcc').onclick=()=>{hist=[];$m().innerHTML='';welcome()};
-  const go=()=>{const i=document.getElementById('hci');const v=i.value;i.value='';send(v)};
-  document.getElementById('hcsend').onclick=go;
-  document.getElementById('hci').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go()}});
-  welcome();
-}
-function welcome(){add('b',fm(T('مرحبًا! أنا مساعد التطبيق. اسألني كيف تبيع، تحصّل، تغلق اليوم، تصدّر بياناتك… أو اختر موضوعًا:','Bonjour ! Je suis l’assistant de l’application. Demandez-moi comment vendre, encaisser, clôturer la journée, exporter vos données… ou choisissez un sujet :')),chipsFor())}
-function open(){build();document.getElementById('hc').hidden=false;document.body.classList.add('hc-open');setTimeout(()=>{try{document.getElementById('hci').focus()}catch(e){}},80)}
-function close(){const p=document.getElementById('hc');if(p)p.hidden=true;document.body.classList.remove('hc-open')}
-/* الزر العائم */
-const fab=document.createElement('button');fab.type='button';fab.className='hcb';fab.style.display='none';fab.setAttribute('aria-label',T('مساعد التطبيق','Assistant'));fab.title=T('مساعد التطبيق','Assistant');
-fab.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M9.5 10a2.5 2.5 0 114 2c-.8.5-1.5 1-1.5 2M12 17v.1"/></svg>';
-fab.onclick=()=>{const p=document.getElementById('hc');p&&!p.hidden?close():open()};
-document.body.appendChild(fab);
-function sync(){
-  const g=document.getElementById('gear'),on=!!(g&&g.style.display!=='none'&&window.FB&&FB.auth&&FB.auth.currentUser);
-  fab.style.display=on?'':'none';if(!on)close();
-}
-const _r=window.render;
-if(typeof _r==='function')window.render=function(){const r=_r.apply(this,arguments);try{sync()}catch(e){}return r};
-setInterval(sync,2000);sync();
-window.hcOpen=open;
-})();
-</script>
 <script>try{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js')}catch(e){}</script>
 <style id="v49">
 .pc{display:none}
@@ -3585,5 +3462,39 @@ V.dash=function(){
 wide.addEventListener('change',()=>render());
 })();
 </script>
+<style id="v52">
+/* v52: زر المسح في المنتصف تمامًا */
+nav .nfab::before{left:50%;inset-inline-start:auto;margin:0;transform:translateX(-50%)}
+nav .nfab:active::before{transform:translateX(-50%) scale(.93)}
+nav .nfab svg{margin-inline:auto}
+/* v52: أزرار بطاقة الزبون بدون قصّ للنص */
+.wd-a{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}
+.wd-a .b{flex:none;flex-direction:column;gap:3px;min-height:54px;padding:6px 2px;font-size:11.5px;line-height:1.25;white-space:normal;text-align:center;overflow-wrap:anywhere;min-width:0}
+.wd-a .b span{display:block;max-width:100%}
+.wd-a .b svg{width:19px;height:19px;flex:none}
+/* v54: خانات الأسعار منسّقة */
+.pf.big{width:auto!important;height:auto!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+.p2{grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:start}
+.p2 .pf{margin-top:12px}
+.pin .suf{inset-inline-start:auto!important;inset-inline-end:14px!important}
+.pin:has(.suf) input{padding-inline-start:12px!important;padding-inline-end:36px!important}
+.pin input{width:100%;box-sizing:border-box}
+/* v55: شريط سفلي احترافي (الجوال) */
+@media screen and (max-width:899px){
+nav{left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;max-width:520px;margin:0 auto!important;padding:8px 6px!important;gap:2px!important;align-items:center;border-radius:26px!important;border:1px solid color-mix(in srgb,var(--bd) 80%,transparent)!important;background:color-mix(in srgb,var(--card) 92%,transparent)!important;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 16px 36px #0b1f3630,0 2px 8px #0b1f361a!important;overflow:visible!important}
+nav button{position:relative;flex:1 1 0;min-width:0;min-height:52px!important;padding:7px 2px 6px!important;gap:4px!important;border-radius:18px!important;font-size:11px!important;font-weight:600!important;line-height:1.2!important;color:var(--mut)!important;background:none!important;box-shadow:none!important;transition:background .2s,color .2s,transform .12s}
+nav button svg{width:23px!important;height:23px!important;stroke-width:1.8;transform:none!important}
+nav button.on{color:var(--acc)!important;font-weight:700!important;background:color-mix(in srgb,var(--acc) 13%,transparent)!important;box-shadow:none!important}
+nav button.on svg{stroke:var(--acc)!important;transform:none!important}
+nav button.on::after{content:"";position:absolute;bottom:3px;left:50%;width:16px;height:3px;margin-left:-8px;border-radius:3px;background:var(--acc)}
+nav button:active{transform:scale(.94)}
+nav .nfab{flex:0 0 68px!important;min-height:52px!important;height:52px!important;padding:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+nav .nfab::after{display:none!important}
+nav .nfab::before{content:"";position:absolute;left:50%;top:-30px;width:62px;height:62px;margin:0!important;transform:translateX(-50%);border-radius:50%;border:5px solid var(--card);background:linear-gradient(145deg,#0e86a8,#2563eb);box-shadow:0 10px 22px #2563eb55,inset 0 1px 0 #ffffff55;transition:transform .12s}
+nav .nfab:active::before{transform:translateX(-50%) scale(.92)}
+nav .nfab svg{position:absolute!important;left:50%;top:0;width:27px!important;height:27px!important;margin:0!important;transform:translate(-50%,-50%)!important;stroke:#fff!important;stroke-width:2;z-index:1}
+main{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+}
+</style>
 </body>
 </html>
