@@ -5,9 +5,10 @@ service cloud.firestore {
       && (request.auth.token.email_verified == true || request.auth.token.email.matches('.*@distrib[.]local'))
       && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('active', true) == true; }
     function mgr() { return signed() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'manager'; }
+    function store() { return signed() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'storekeeper'; }
     function perm(k, d) { return signed() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('perms', {}).get(k, d) == true; }
     match /users/{u} {
-      allow read: if request.auth != null && (request.auth.uid == u || mgr());
+      allow read: if request.auth != null && (request.auth.uid == u || mgr() || (store() && resource.data.role == 'distributor'));
       allow create: if request.auth != null && ((request.auth.uid == u && request.resource.data.role == 'manager' && !exists(/databases/$(database)/documents/meta/setup)) || mgr());
       allow update, delete: if mgr();
       allow update: if request.auth != null && request.auth.uid == u && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['email']) && request.resource.data.email == request.auth.token.email;
@@ -18,18 +19,31 @@ service cloud.firestore {
     }
     match /products/{p} {
       allow read: if signed();
-      allow create, delete: if mgr();
-      allow update: if mgr();
+      allow create, update: if mgr() || store();
+      allow delete: if mgr();
     }
     match /loads/{d} {
-      allow read: if mgr() || (signed() && resource.data.dist == request.auth.uid);
-      allow write: if mgr();
+      allow read: if mgr() || store() || (signed() && resource.data.dist == request.auth.uid);
+      allow write: if mgr() || store();
+      // الموزع: يزيد حمولته فقط عند تسجيل مرتجع زبون (يجب أن توجد عملية مرتجع بنفس الدفعة)
+      allow create: if perm('return', true) && request.resource.data.dist == request.auth.uid
+        && getAfter(/databases/$(database)/documents/ops/$(request.resource.data.ret)).data.type == 'return'
+        && getAfter(/databases/$(database)/documents/ops/$(request.resource.data.ret)).data.dist == request.auth.uid;
+      allow update: if perm('return', true) && resource.data.dist == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['qty','ret'])
+        && request.resource.data.qty > resource.data.qty
+        && getAfter(/databases/$(database)/documents/ops/$(request.resource.data.ret)).data.type == 'return'
+        && getAfter(/databases/$(database)/documents/ops/$(request.resource.data.ret)).data.dist == request.auth.uid;
       // الموزع: يُنقص كمية حمولته فقط، ولا يزيدها ولا تنزل تحت الصفر
       allow update: if perm('sell', true) && resource.data.dist == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['qty'])
         && request.resource.data.qty < resource.data.qty && request.resource.data.qty >= 0;
     }
     match /costs/{p} { allow read, write: if mgr(); }
+    match /suppliers/{d} { allow read, write: if mgr(); }
+    match /recurring/{d} { allow read, write: if mgr(); }
+    match /purchases/{d} { allow read, write: if mgr(); }
+    match /expenses/{d} { allow read, write: if mgr(); }
     match /customers/{c} {
       allow read: if signed();
       allow create: if mgr() || (perm('addCustomer', false) && request.resource.data.balance == 0 && get(/databases/$(database)/documents/routes/$(request.resource.data.route)).data.dist == request.auth.uid);
@@ -43,9 +57,35 @@ service cloud.firestore {
       allow create: if signed() && request.resource.data.dist == request.auth.uid && c == request.auth.uid + '_' + request.resource.data.day;
       allow delete: if mgr();
     }
+    match /orders/{o} {
+      allow read: if mgr() || store() || (signed() && (resource.data.dist == request.auth.uid || resource.data.deliv == request.auth.uid));
+      allow create: if mgr() || (perm('order', true) && request.resource.data.dist == request.auth.uid && request.resource.data.status == 'pending');
+      // المسلِّم يسجّل التسليم فقط، والمندوب يلغي طلبيته المعلّقة فقط
+      allow update: if mgr() || (signed() && resource.data.status == 'pending' && (
+        (resource.data.deliv == request.auth.uid && request.resource.data.status == 'delivered'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','opId','delivTs','delivTotal']))
+        || (resource.data.dist == request.auth.uid && request.resource.data.status == 'cancelled'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']))));
+      allow delete: if mgr();
+    }
+    match /tracks/{t} {
+      allow read: if mgr() || (signed() && resource.data.dist == request.auth.uid);
+      allow create, update: if signed() && perm('track', true) && request.resource.data.dist == request.auth.uid && t.matches(request.auth.uid + '_.*');
+      allow delete: if mgr();
+    }
+    match /visits/{v} {
+      allow read: if mgr() || (signed() && resource.data.dist == request.auth.uid);
+      allow create, update: if signed() && perm('track', true) && request.resource.data.dist == request.auth.uid && v.matches(request.auth.uid + '_.*');
+      allow delete: if mgr();
+    }
+    match /loadlog/{l} {
+      allow read: if mgr() || store() || (signed() && resource.data.dist == request.auth.uid);
+      allow create: if mgr() || store();
+      allow delete: if mgr();
+    }
     match /ops/{o} {
       allow read: if mgr() || (signed() && resource.data.dist == request.auth.uid);
-      allow create: if mgr() || (request.resource.data.dist == request.auth.uid && !exists(/databases/$(database)/documents/closings/$(request.auth.uid + '_' + request.resource.data.day)) && ((request.resource.data.type == 'sale' && perm('sell', true)) || (request.resource.data.type == 'payment' && perm('pay', true))));
+      allow create: if mgr() || (request.resource.data.dist == request.auth.uid && !exists(/databases/$(database)/documents/closings/$(request.auth.uid + '_' + request.resource.data.day)) && ((request.resource.data.type == 'sale' && perm('sell', true)) || (request.resource.data.type == 'payment' && perm('pay', true)) || (request.resource.data.type == 'return' && perm('return', true))));
       allow update, delete: if mgr();
     }
   }
