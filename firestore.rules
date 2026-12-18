@@ -78,6 +78,10 @@ service cloud.firestore {
       allow create, update: if signed() && perm('track', true) && request.resource.data.dist == request.auth.uid && v.matches(request.auth.uid + '_.*');
       allow delete: if mgr();
     }
+    match /stocklog/{l} {
+      allow read, create: if mgr() || store();
+      allow delete: if mgr();
+    }
     match /loadlog/{l} {
       allow read: if mgr() || store() || (signed() && resource.data.dist == request.auth.uid);
       allow create: if mgr() || store();
