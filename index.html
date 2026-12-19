@@ -170,6 +170,12 @@ input,select,textarea{font-size:16px}
 @media(min-width:900px){#toast{bottom:28px}}
 @media print{#toast{display:none}}
 
+
+/* ===== سحب للأسفل للتحديث ===== */
+html,body{overscroll-behavior-y:contain}
+#ptr{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));width:42px;height:42px;margin-left:-21px;border-radius:50%;background:var(--card,#fff);box-shadow:var(--sh2,0 6px 20px #0b1f3622);display:grid;place-items:center;z-index:45;opacity:0;pointer-events:none;color:var(--acc2,#14a8c6);transition:opacity .15s}
+#ptr svg{width:20px;height:20px;display:block}
+#ptr.go svg{animation:sp .7s linear infinite}
 /* ===== v21: هوية بصرية جديدة ===== */
 :root{--r-lg:22px;--r-md:14px}
 html{-webkit-text-size-adjust:100%}
@@ -2074,7 +2080,7 @@ const upd=(c,id,d)=>FB.updateDoc(FB.doc(FB.db,c,id),d);
 const del=(c,id)=>FB.deleteDoc(FB.doc(FB.db,c,id));
 function boot(){booted=true;const k=(window.FIREBASE_CONFIG||{}).apiKey;if(!k||k.startsWith('PASTE')){needConfig=true;render();return}if(typeof FB==='undefined'){$('main').innerHTML='<div class="empty">تعذّر تحميل Firebase. تحقق من الإنترنت ثم أعد فتح الصفحة.</div>';return}FB.onAuthStateChanged(FB.auth,onUser)}
 setTimeout(()=>{if(!booted)$('main').innerHTML='<div class="empty">تعذّر تحميل Firebase. تحقق من اتصال الإنترنت ثم أعد فتح الصفحة.</div>'},8000);
-async function onUser(u){if(window.trkStop)trkStop();unsubs.forEach(f=>f());unsubs=[];user=u;profile=null;isMgr=false;me=null;COLS.forEach(c=>S[c]=[]);if(u)await loadProfile();render()}
+async function onUser(u){if(window.trkStop)trkStop();unsubs.forEach(f=>f());unsubs=[];user=u;profile=null;isMgr=false;me=null;tab=null;COLS.forEach(c=>S[c]=[]);if(u)await loadProfile();render()}
 const COLS=['products','routes','distributors','customers','ops','closings','costs','removed','loads','orders','loadlog','tracks','visits','suppliers','purchases','expenses','recurring','staff','webOrders','portalc'];
 async function loadProfile(){
   unsubs.forEach(f=>f());unsubs=[];
@@ -2083,7 +2089,7 @@ async function loadProfile(){
   if(!snap||!snap.exists){profile=null;render();return}
   profile=snap.data();
   if(profile.email&&user.email&&profile.email!==user.email&&!user.email.endsWith('@distrib.local')){try{await upd('users',user.uid,{email:user.email});profile.email=user.email}catch(e){}}
-  isMgr=profile.role==='manager';isStore=profile.role==='storekeeper';me=user.uid;tab=isMgr?'dash':isStore?'stock':'mine';
+  isMgr=profile.role==='manager';isStore=profile.role==='storekeeper';me=user.uid;if(!tab)tab=isMgr?'dash':isStore?'stock':'mine';navBase();
   if(!verified()||profile.active===false){render();return}
   const sub=(c,extra,map)=>unsubs.push(FB.onSnapshot(FB.query(FB.collection(FB.db,c),...extra),s=>{S[map||c]=s.docs.map(d=>({id:d.id,...d.data()}));if(c==='users'){const all=S.distributors;S.removed=all.filter(x=>x.deleted);S.staff=all.filter(x=>!x.deleted&&x.id!==me&&(x.role==='storekeeper'||x.role==='manager'));S.distributors=all.filter(x=>x.role==='distributor'&&!x.deleted)}render()},e=>toast('تعذّر تحميل '+c)));
   ['products','routes','customers'].forEach(c=>sub(c,[]));
@@ -2097,6 +2103,33 @@ async function loadProfile(){
     sub('ops',[FB.where('dist','==',me),FB.where('day','in',lastDays(30))]);sub('closings',[FB.where('dist','==',me)]);unsubs.push(FB.onSnapshot(FB.doc(FB.db,'users',me),d=>{if(d.exists){profile=d.data();S.distributors=[{id:me,name:profile.name}];render()}},()=>{}))}
   if(window.trkInit)trkInit();render();
 }
+
+(function(){
+  const pt=document.createElement('div');pt.id='ptr';pt.setAttribute('aria-hidden','true');
+  pt.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
+  document.body.appendChild(pt);
+  let busy=false,y0=0,dy=0,on=false;
+  async function refresh(){
+    if(busy)return;busy=true;pt.classList.add('go');pt.style.opacity=1;pt.style.transform='translateY(40px)';
+    try{if('serviceWorker' in navigator){const r=await navigator.serviceWorker.getRegistration();if(r)r.update().catch(()=>{})}}catch(e){}
+    try{await Promise.all([loadProfile(),new Promise(r=>setTimeout(r,700))])}catch(e){}
+    pt.classList.remove('go');pt.style.opacity=0;pt.style.transform='';busy=false;
+    try{toast(navigator.onLine?'تم تحديث البيانات':'لا يوجد اتصال بالإنترنت')}catch(e){}
+  }
+  const blocked=t=>{
+    if(!t||!t.closest)return true;
+    if(t.closest('input,select,textarea,#modal,.tm,.mp-m,.leaflet-container,.chips,.pk-l,#scan,.scan'))return true;
+    for(let e=t;e&&e!==document.body;e=e.parentElement){const o=getComputedStyle(e).overflowY;if((o==='auto'||o==='scroll')&&e.scrollTop>0)return true}
+    return false};
+  document.addEventListener('touchstart',e=>{on=false;
+    if(busy||!profile||mh||(typeof scan!=='undefined'&&scan)||window.scrollY>0||e.touches.length!==1||blocked(e.target))return;
+    y0=e.touches[0].clientY;dy=0;on=true},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!on)return;
+    if(window.scrollY>0){on=false;pt.style.opacity=0;pt.style.transform='';return}
+    const d=e.touches[0].clientY-y0;if(d<=0){dy=0;pt.style.opacity=0;return}
+    dy=Math.min(d,150);pt.style.opacity=Math.min(1,dy/90);pt.style.transform='translateY('+(dy*.45)+'px) rotate('+(dy*3)+'deg)'},{passive:true});
+  document.addEventListener('touchend',()=>{if(!on)return;on=false;if(dy>=95)refresh();else{pt.style.opacity=0;pt.style.transform=''}});
+})();
 const LIC_PUB={"key_ops": ["verify"], "ext": true, "kty": "EC", "x": "rs5BrUgf6f4B7PbjJFpSrM9xplDUZO_ov1jwnLBIviA", "y": "B7QnKm8FMS9m5uu7XTngxWRjjTJseha2guxVXhZfgHk", "crv": "P-256"};
 let lic=null;
 const projectId=()=>(window.FIREBASE_CONFIG||{}).projectId||'';
@@ -2206,11 +2239,11 @@ function applyTheme(t){if(t==='light'||t==='dark')document.documentElement.datas
 applyTheme(lsGet('theme'));
 const srow=(i,l,sub,f)=>`<button class="srow" onclick="${f}"><i>${ic(i)}</i><span class="n"><b>${l}</b><small class="mut">${sub}</small></span><span class="chev"></span></button>`;
 const seg=(cur,opts,f)=>`<div class="seg">${opts.map(o=>`<button class="${cur===o[0]?'on':''}" onclick="${f}('${o[0]}')">${o[1]}</button>`).join('')}</div>`;
-const backBtn='<button class="b s sm backb" onclick="settingsM()">رجوع</button>';
+const backBtn='<button class="b s sm backb" onclick="backM()">رجوع</button>';
 const setLang=l=>{if(l!==window.LANG)toggleLang()};
 function settingsM(){const c=S.cfg||{},n=(profile&&profile.name)||'';
   openM(`<h2>الإعدادات</h2><div class="pcard"><span class="pav">${esc(n.slice(0,1))}</span><div class="n"><b>${esc(n)}</b><small>${roleName(profile)}</small><small dir="ltr">${esc(user.email)}</small></div></div>
-  <h4>عام</h4><div class="sgroup">${srow('more','رقم الإصدار','v91','')}${isMgr?srow('cust','معلومات الشركة',esc(c.name||'Wadiestock'),'companyM()'):''}${isMgr?srow('globe','طلبات الزبائن من الموقع',portalSub(),'portalM()'):''}${srow('print',L2('الطابعة','Imprimante'),({a4:'A4',th:'80mm',th58:'58mm'})[lsGet('pf')]||'A4','printerM()')}${srow('user','الحساب والأمان','البريد وكلمة السر','accountM()')}${isMgr?srow('lock','كلمة سر الحذف والتعديل',S.pin?'مفعّلة':'غير مفعّلة','pinM()'):''}${ip?srow('stock','تثبيت التطبيق','أضفه إلى الشاشة الرئيسية','installApp()'):''}${isMgr&&lic&&lic.exp?srow('money','الاشتراك',`<span>صالح إلى غاية</span> ${esc(lic.exp)}`,'renewM()'):''}</div>
+  <h4>عام</h4><div class="sgroup">${srow('more','رقم الإصدار','v92','')}${isMgr?srow('cust','معلومات الشركة',esc(c.name||'Wadiestock'),'companyM()'):''}${isMgr?srow('globe','طلبات الزبائن من الموقع',portalSub(),'portalM()'):''}${srow('print',L2('الطابعة','Imprimante'),({a4:'A4',th:'80mm',th58:'58mm'})[lsGet('pf')]||'A4','printerM()')}${srow('user','الحساب والأمان','البريد وكلمة السر','accountM()')}${isMgr?srow('lock','كلمة سر الحذف والتعديل',S.pin?'مفعّلة':'غير مفعّلة','pinM()'):''}${ip?srow('stock','تثبيت التطبيق','أضفه إلى الشاشة الرئيسية','installApp()'):''}${isMgr&&lic&&lic.exp?srow('money','الاشتراك',`<span>صالح إلى غاية</span> ${esc(lic.exp)}`,'renewM()'):''}</div>
   ${isMgr?`<h4>${L2('البيانات','Données')}</h4><div class="sgroup">${srow('share',L2('نسخة احتياطية كاملة','Sauvegarde complète'),bkLast(),'exportBackup()')}${srow('ops',L2('تصدير جداول (Excel)','Export de tableaux (Excel)'),L2('المنتجات والزبائن والفواتير','Produits, clients et factures'),'exportM()')}${srow('plus',L2('استيراد بيانات','Importer des données'),L2('استعادة نسخة أو منتجات وزبائن من CSV','Restaurer une sauvegarde ou importer produits et clients (CSV)'),'importM()')}</div>`:''}
   <h4>المظهر</h4>${seg(lsGet('theme')||'auto',[['auto','تلقائي'],['light','فاتح'],['dark','داكن']],'setTheme')}
   <h4>اللغة</h4>${seg(window.LANG,[['ar','العربية'],['fr','Français']],'setLang')}
@@ -2251,15 +2284,27 @@ function companyM(){if(!isMgr)return;const c=S.cfg||{};openM(`${backBtn}<h2>مع
 async function saveSettings(){try{const d={name:g('sn'),phone:g('sp'),address:g('sa'),footer:g('sf')};await put('settings','main',d);S.cfg=d;toast('تم الحفظ');settingsM()}catch(e){toast('تعذّر الحفظ')}}
 function logout(){openM(`<div class="dlg"><span class="dic">${ic('warn')}</span><h2>تأكيد الخروج</h2><p><b>هل تريد تسجيل الخروج؟</b></p><p>ستحتاج إلى البريد وكلمة السر للدخول من جديد.</p></div><p class="row acts"><button class="b r" onclick="doLogout()">نعم، خروج</button><button class="b s" onclick="closeM()">إلغاء</button></p>`)}
 function doLogout(){closeM();if(typeof FB!=='undefined')FB.signOut()}
-function go(t){tab=t;render();window.scrollTo(0,0)}
+let ms=[];
+function navBase(){if(mh)return;try{history.replaceState({t:tab},'')}catch(e){}}
+const hq=[];function hpush(st){if(skip>0){hq.push(st);return}try{history.pushState(st,'')}catch(e){}}
+function navPush(){if(mh)return;hpush({t:tab})}
+function go(t){const ch=t!==tab;tab=t;render();window.scrollTo(0,0);if(ch)navPush()}
 function pickMe(){const v=$('pick').value;if(!v)return;me=v;lsSet('did',v);render()}
 let mh=false,skip=0,mt=0;
-function openM(h){mt++;$('modal').classList.remove('out');$('box').className='';$('box').style.transform='';$('box').innerHTML='<button class="x" aria-label="إغلاق" onclick="closeM()">×</button>'+h;$('modal').classList.add('open');
-  if(!mh){mh=true;try{history.pushState({m:1},'')}catch(e){mh=false}}
+const mTitle=h=>{const d=document.createElement('div');d.innerHTML=h;const e=d.querySelector('h2');return e?e.textContent:''};
+function openM(h){mt++;const was=mh&&$('modal').classList.contains('open')&&!$('modal').classList.contains('out');
+  if(was){const cur=$('box').querySelector('h2');if(cur&&mTitle(h)!==cur.textContent){ms.push({h:$('box').innerHTML,c:$('box').className});hpush({m:ms.length+1})}}
+  $('modal').classList.remove('out');$('box').className='';$('box').style.transform='';$('box').innerHTML='<button class="x" aria-label="إغلاق" onclick="closeM()">×</button>'+h;$('modal').classList.add('open');
+  if(!mh){ms=[];mh=true;hpush({m:1})}
   const ins=[...$('box').querySelectorAll('input:not([type=file]):not([type=checkbox]):not([type=search]):not([hidden])')];if(ins.length&&ins.length<=2)setTimeout(()=>{try{ins[0].focus()}catch(e){}},60)}
 function hideM(){scanClose();if(!$('modal').classList.contains('open'))return;const t=++mt;$('modal').classList.add('out');setTimeout(()=>{if(t===mt){$('modal').classList.remove('open','out');$('box').innerHTML=''}},170)}
-function closeM(){hideM();if(mh){mh=false;skip++;try{history.back()}catch(e){skip=0}}}
-addEventListener('popstate',()=>{if(skip>0){skip--;return}if(mh){mh=false;hideM()}});
+function closeM(){hideM();if(mh){const n=1+ms.length;mh=false;ms=[];skip++;try{history.go(-n)}catch(e){skip=0}}}
+function backM(){if(ms.length)history.back();else settingsM()}
+addEventListener('popstate',e=>{
+  if(skip>0){skip--;if(skip===0)while(hq.length){try{history.pushState(hq.shift(),'')}catch(x){}}return}
+  if(scan&&scan.h){scan.h=false;scanClose();return}
+  if(mh){if(ms.length){const p=ms.pop();$('box').innerHTML=p.h;$('box').className=p.c;$('box').style.transform='';return}mh=false;hideM();return}
+  const st=e.state;if(st&&st.t&&st.t!==tab&&profile&&V[st.t]){tab=st.t;render();window.scrollTo(0,0)}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;const t=e.target;if(!t||t.tagName!=='INPUT'||['search','file','checkbox'].includes(t.type))return;
   if(t.closest('#box')){const b=[...$('box').querySelectorAll('.acts .b:not(.s):not(.r)')].find(x=>!x.disabled&&x.offsetParent);if(b){e.preventDefault();b.click()}}
   else if(t.id==='lu'||t.id==='lp'){e.preventDefault();doLogin()}});
@@ -2589,7 +2634,7 @@ function scanStock(){scanOpen(c=>{const p=byCode(c);p?recvM(p.id):prodM('',c)})}
 function scanSale(c){const p=sp(byCode(c));if(!p)return 'منتج غير معروف: '+c;
   const i=[...document.querySelectorAll('[data-p]')].find(x=>x.dataset.p===p.id);if(!i)return 'نفد المخزون: '+p.name;
   if(num(i.value)>=num(p.qty))return 'الكمية أكبر من المخزون';i.value=num(i.value)+1;calc();return '✓ '+p.name+' × '+i.value}
-function scanClose(){if(!scan)return;if(scan.stream)scan.stream.getTracks().forEach(t=>t.stop());scan.el.remove();scan=null}
+function scanClose(){if(!scan)return;if(scan.stream)scan.stream.getTracks().forEach(t=>t.stop());const h=scan.h;scan.el.remove();scan=null;if(h){skip++;try{history.back()}catch(e){skip--}}}
 /* v80: قارئ باركود بديل (ZXing) للأجهزة/WebView التي لا تدعم BarcodeDetector */
 async function zxDet(){
   if(!window.ZXing)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';e.onload=ok;e.onerror=()=>no(new Error('zx'));document.head.appendChild(e)});
@@ -2601,7 +2646,7 @@ async function zxDet(){
 async function scanOpen(onCode,many){scanClose();if(await nativeScan(onCode,many))return;
   const el=document.createElement('div');el.id='scan';el.className='noprint';
   el.innerHTML=`<video playsinline muted></video><p id="smsg">وجّه الكاميرا نحو الباركود</p><label class="b pick" id="sshot" hidden>التقط صورة للباركود<input type="file" accept="image/*" capture="environment" hidden></label><button class="b s" id="sre" hidden>إعادة المحاولة</button><div class="row"><input id="sman" inputmode="numeric" placeholder="أو اكتب الرقم"><button class="b" id="sok">إضافة</button></div><button class="b s" id="sx">${many?'تم':'إلغاء'}</button>`;
-  document.body.appendChild(el);const me_=scan={el,seen:{}};
+  document.body.appendChild(el);const me_=scan={el,seen:{}};me_.h=true;hpush({s:1});
   const hit=c=>{if(!many){scanClose();onCode(c);return}const m=onCode(c);if(m)$('smsg').textContent=m;if(navigator.vibrate)navigator.vibrate(80)};
   $('sx').onclick=scanClose;$('sok').onclick=()=>{const c=g('sman');if(c){$('sman').value='';hit(c)}};
   let DET=null;const getDet=async()=>DET||(DET='BarcodeDetector' in window?new BarcodeDetector():await zxDet());
@@ -3223,14 +3268,35 @@ window.trkDay=v=>{if(!v)return;filt.td=v;TRK.hi=-1;TM.refit();trkSub(v);render()
 
 /* ---------- تسجيل المسار (الموزع) ---------- */
 function trkKm(){return tdist(ptsOf(me))}
+/* موقع جغرافي: داخل APK نستعمل إضافة Capacitor Geolocation (تطلب الإذن تلقائيًا)، وفي المتصفح navigator.geolocation */
+const GEO={
+  P(){try{const C=window.Capacitor;return (C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Geolocation)||null}catch(e){return null}},
+  /* تتبع في الخلفية (خدمة أمامية بإشعار دائم): إضافة @capacitor-community/background-geolocation */
+  BG(){try{const C=window.Capacitor;return (C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.BackgroundGeolocation)||null}catch(e){return null}},
+  async perm(){const g=this.P();if(!g)return true;
+    try{let s=await g.checkPermissions();if(s.location!=='granted'&&s.coarseLocation!=='granted')s=await g.requestPermissions({permissions:['location']});return s.location==='granted'||s.coarseLocation==='granted'}catch(e){return true}},
+  async watch(ok,bad){const g=this.P(),o={enableHighAccuracy:true,maximumAge:5000,timeout:40000},bg=this.BG();
+    if(bg){try{const id=await bg.addWatcher({backgroundTitle:'Wadiestock',backgroundMessage:'تتبع المسار قيد التشغيل',requestPermissions:true,stale:false,distanceFilter:10},(l,err)=>{
+        if(err){bad(err.code==='NOT_AUTHORIZED'||/denied|authori[sz]/i.test(String(err.message||''))?{code:1}:err);return}
+        if(l)ok({coords:{latitude:l.latitude,longitude:l.longitude,accuracy:l.accuracy}})});return {bg:id}}
+      catch(e){console.error(e)}}
+    if(!g)return navigator.geolocation.watchPosition(ok,bad,o);
+    if(!await this.perm()){bad({code:1});return null}
+    try{const id=await g.watchPosition(o,(pos,err)=>{if(err){bad(/denied|permission/i.test(String(err.message||err))?{code:1}:err);return}if(pos)ok(pos)});return {cap:id}}
+    catch(e){bad(/denied|permission/i.test(String(e&&e.message||e))?{code:1}:e);return null}},
+  clear(w){if(w==null)return;try{if(typeof w==='object'){if(w.bg!=null){const b=this.BG();b&&b.removeWatcher({id:w.bg})}else{const g=this.P();g&&g.clearWatch({id:w.cap})}}else navigator.geolocation.clearWatch(w)}catch(e){}},
+  async get(ok,bad,o){const g=this.P();if(!g)return navigator.geolocation.getCurrentPosition(ok,bad,o);
+    try{ok(await g.getCurrentPosition(o))}catch(e){bad(e)}}
+};
+window.GEO=GEO;
 window.trkStart=function(){if(TK.on||isMgr||!can('track'))return;
-  if(!navigator.geolocation){toast('الجهاز لا يدعم تحديد الموقع');return}
+  if(!navigator.geolocation&&!GEO.P()){toast('الجهاز لا يدعم تحديد الموقع');return}
   TK.on=true;TK.err='';TK.pts=[];TK.id=null;TK.last=null;TK.cand=null;TK.vid=null;TK.day=today();TK.saved=0;TK.dirty=false;TK.fix=0;
   lsSet('trk_'+me,'1');trkSub(TK.day);
-  TK.wid=navigator.geolocation.watchPosition(trkFix,trkErr,{enableHighAccuracy:true,maximumAge:5000,timeout:40000});
-  TK.timer=setInterval(()=>{if(Date.now()-(TK.saved||0)>60000)trkFlush();if(TK.on&&Date.now()-TK.fix>90000)navigator.geolocation.getCurrentPosition(trkFix,()=>{},{enableHighAccuracy:true,timeout:20000,maximumAge:0})},30000);
+  TK.wid=null;GEO.watch(trkFix,trkErr).then(w=>{if(TK.on&&TK.wid==null)TK.wid=w;else GEO.clear(w)});
+  TK.timer=setInterval(()=>{if(Date.now()-(TK.saved||0)>60000)trkFlush();if(TK.on&&Date.now()-TK.fix>90000)GEO.get(trkFix,()=>{},{enableHighAccuracy:true,timeout:20000,maximumAge:0})},30000);
   wl();render()};
-window.trkStop=function(manual){if(TK.wid!=null)try{navigator.geolocation.clearWatch(TK.wid)}catch(e){}TK.wid=null;clearInterval(TK.timer);
+window.trkStop=function(manual){GEO.clear(TK.wid);TK.wid=null;clearInterval(TK.timer);
   if(TK.on){vend();trkFlush()}TK.on=false;TK.cand=null;TK.vid=null;
   if(TK.wl){try{TK.wl.release()}catch(e){}TK.wl=null}
   if(manual&&me){lsSet('trk_'+me,'0');render()}};
@@ -3239,8 +3305,9 @@ try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).the
 /* تتبع تلقائي: يبدأ عند فتح التطبيق دون تدخل الموزع، ويتوقف فقط عند غلق اليوم */
 function trkAuto(){if(TK.on||isMgr||!me||!user||!can('track'))return;if(closing(me,today()))return;trkStart()}
 window.trkWl=v=>{lsSet('trk_wl',v?'1':'0');if(v)wl();else if(TK.wl){try{TK.wl.release()}catch(e){}TK.wl=null}};
-async function wl(){try{if(TK.on&&lsGet('trk_wl')!=='0'&&navigator.wakeLock&&!TK.wl){TK.wl=await navigator.wakeLock.request('screen');TK.wl.addEventListener('release',()=>{TK.wl=null})}}catch(e){}}
+async function wl(){try{if(TK.on&&lsGet('trk_wl')!=='0'&&!(GEO.BG()&&lsGet('trk_wl')!=='1')&&navigator.wakeLock&&!TK.wl){TK.wl=await navigator.wakeLock.request('screen');TK.wl.addEventListener('release',()=>{TK.wl=null})}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){wl();trkAuto()}else if(TK.on)trkFlush()});
+try{const A=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(A&&A.addListener)A.addListener('resume',()=>{wl();trkAuto()})}catch(e){}
 window.addEventListener('pagehide',()=>{if(TK.on){vend();trkFlush()}});
 function trkErr(e){if(e&&e.code===1){TK.err='رُفض إذن الموقع. اسمح للتطبيق بالوصول إلى الموقع';trkStop();render()}}
 function trkFix(p){const c=p.coords,now=Date.now();
@@ -4604,6 +4671,14 @@ window.loadLast=function(){
 .pt-ln .n small{display:block;color:var(--mut)}
 .pt-ln input{width:84px;text-align:center}
 .pt-ln.x{opacity:.55}
+
+/* ===== v92: تنسيق موحّد لأزرار صفحة الزبائن المسموح لهم ===== */
+.pt-r{display:block;padding:14px 0}
+.pt-r .n{min-width:0;margin-bottom:10px}
+.pt-r .n b[dir=ltr]{display:inline-block;unicode-bidi:isolate}
+.pt-r .bs{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.pt-r .bs .b{width:100%;min-height:44px;margin:0;padding:6px 10px;font-size:14px;white-space:normal;text-align:center;line-height:1.25}
+.pt-r .bs .b:first-child:not(:nth-last-child(2)){grid-column:1/-1}
 </style>
 <script>
 /* v82: طلبات الزبائن من الموقع (بوابة الطلب) */
@@ -4626,6 +4701,7 @@ window.siteBase=function(){let u=String(cfgW().url||'').trim().replace(/[?#].*$/
 const linkOf=code=>{const b=siteBase();return b?b+'order.html?k='+code:''};
 const genCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>A[x%32]).join('')};
 const fc=c=>String(c).length===8?c.slice(0,4)+'-'+c.slice(4):c;
+window.linkOf=linkOf;window.fc=fc;
 
 /* ---- الكتالوج العام ---- */
 const catItems=()=>S.products.filter(p=>p&&p.name).map(p=>({id:p.id,n:String(p.name).slice(0,80),p:num(p.price),u:String(p.unit||'').slice(0,20),c:String(p.cat||'').slice(0,40),a:num(p.qty)>0?1:0,...(p.img?{i:p.img}:{})}));

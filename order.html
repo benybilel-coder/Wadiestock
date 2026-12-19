@@ -243,6 +243,10 @@ body.off #net{display:block}
 .ft{max-width:var(--mw);margin:34px auto 0;padding:22px 14px 8px;border-top:1px solid var(--bd);display:flex;align-items:center;gap:12px;color:var(--mut);font-size:12.5px;flex-wrap:wrap}
 .ft img{width:34px;height:34px;border-radius:10px;background:#fff;padding:4px;border:1px solid var(--bd)}
 .ft div{flex:1;min-width:0}.ft b{display:block;color:var(--tx);font-size:13.5px}
+#app{min-height:calc(100vh - 112px - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - 112px - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+#app>.wrap{flex:1;width:100%;box-sizing:border-box;display:flex;flex-direction:column}
+.ftl{max-width:var(--mw);width:100%;margin:34px auto 0;border-top:1px solid var(--bd)}
+.cp{margin-top:auto;padding:26px 0 10px;text-align:center;color:var(--mut);font-size:12.5px;letter-spacing:.2px}
 #ptr{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));width:42px;height:42px;margin-left:-21px;border-radius:50%;background:var(--card);box-shadow:var(--sh2);display:grid;place-items:center;z-index:45;opacity:0;pointer-events:none;color:var(--acc2)}
 #ptr .i{width:20px;height:20px}
 #ptr.go .i{animation:sp .7s linear infinite}
@@ -337,7 +341,7 @@ function paint(){
   if(view==='done')return done();
   dir();document.title=BRAND+(cfg.name?' · '+cfg.name:'');
   const n=lines().length;
-  $('app').innerHTML=head()+`<div class="wrap">${instBanner()}<div class="srch"><div class="sr"><div class="sf">${svg('search')}<input id="q" type="search" placeholder="${t('search')}" value="${esc(q)}" autocomplete="off" enterkeyhint="search">${q?`<button class="cl" data-a="qc" aria-label="${t('clear')}">${svg('x')}</button>`:''}</div><button class="sq${lay==='l'?' on':''}" data-a="lay" aria-label="Layout">${svg(lay==='l'?'list':'grid')}</button></div><div class="chips" id="chips">${chipsH()}</div><div class="rs"><span id="rc"></span><select id="sort" aria-label="${t('sort')}"><option value="n"${srt==='n'?' selected':''}>${t('sort')}: ${t('sn')}</option><option value="pa"${srt==='pa'?' selected':''}>${t('sa')}</option><option value="pd"${srt==='pd'?' selected':''}>${t('sd')}</option></select></div></div><div id="rows" class="${lay}">${rows()}</div><footer class="ft"><img src="icons/logo-mark.png" alt=""><div><b>${BRAND}</b>${cfg.name?brandName()+' · ':''}© ${new Date().getFullYear()}</div></footer></div><div class="bar${n?'':' e'}" id="bar">${barH()}</div>`;
+  $('app').innerHTML=head()+`<div class="wrap">${instBanner()}<div class="srch"><div class="sr"><div class="sf">${svg('search')}<input id="q" type="search" placeholder="${t('search')}" value="${esc(q)}" autocomplete="off" enterkeyhint="search">${q?`<button class="cl" data-a="qc" aria-label="${t('clear')}">${svg('x')}</button>`:''}</div><button class="sq${lay==='l'?' on':''}" data-a="lay" aria-label="Layout">${svg(lay==='l'?'list':'grid')}</button></div><div class="chips" id="chips">${chipsH()}</div><div class="rs"><span id="rc"></span><select id="sort" aria-label="${t('sort')}"><option value="n"${srt==='n'?' selected':''}>${t('sort')}: ${t('sn')}</option><option value="pa"${srt==='pa'?' selected':''}>${t('sa')}</option><option value="pd"${srt==='pd'?' selected':''}>${t('sd')}</option></select></div></div><div id="rows" class="${lay}">${rows()}</div><div class="ftl"></div><div class="cp" dir="ltr">${cfg.name?brandName()+' · ':''}© ${new Date().getFullYear()}</div></div><div class="bar${n?'':' e'}" id="bar">${barH()}</div>`;
   $('rc').textContent=list().length+' '+t('res');
   $('q').oninput=e=>{q=e.target.value;$('rows').innerHTML=rows();$('rc').textContent=list().length+' '+t('res');const w=e.target.parentNode,b=w.querySelector('.cl');if(q&&!b)w.insertAdjacentHTML('beforeend',`<button class="cl" data-a="qc" aria-label="${t('clear')}">${svg('x')}</button>`);else if(!q&&b)b.remove()};
   $('sort').onchange=e=>{srt=e.target.value;ls.s('wo_sort',srt);$('rows').innerHTML=rows()}}
