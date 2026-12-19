@@ -92,5 +92,32 @@ service cloud.firestore {
       allow create: if mgr() || (request.resource.data.dist == request.auth.uid && !exists(/databases/$(database)/documents/closings/$(request.auth.uid + '_' + request.resource.data.day)) && ((request.resource.data.type == 'sale' && perm('sell', true)) || (request.resource.data.type == 'payment' && perm('pay', true)) || (request.resource.data.type == 'return' && perm('return', true))));
       allow update, delete: if mgr();
     }
+    // ===== بوابة طلبات الزبائن من الموقع =====
+    // الكتالوج والإعدادات العامة: قراءة مباشرة للجميع (بدون قائمة)، والكتابة للمدير فقط
+    match /portal/{d} {
+      allow get: if true;
+      allow write: if mgr();
+    }
+    // إذن الزبون: رابط سري لكل زبون. يُقرأ بالمعرّف السري فقط (لا يمكن سرد الأكواد)
+    match /portalc/{k} {
+      allow get: if true;
+      allow list, write: if mgr();
+    }
+    // طلبات الموقع: الزبون يُنشئ فقط (برمز سري صالح ومفعّل)، والمدير يقرأ ويعالج
+    match /webOrders/{o} {
+      allow read, update, delete: if mgr();
+      allow create: if request.resource.data.keys().hasOnly(['cid','code','shop','items','note','phone','status','ts','day'])
+        && request.resource.data.status == 'new'
+        && request.resource.data.code is string && request.resource.data.cid is string
+        && request.resource.data.items is list && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 60
+        && request.resource.data.note is string && request.resource.data.note.size() <= 300
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
+        && request.resource.data.shop is string && request.resource.data.shop.size() <= 80
+        && request.resource.data.ts is number
+        && exists(/databases/$(database)/documents/portalc/$(request.resource.data.code))
+        && get(/databases/$(database)/documents/portalc/$(request.resource.data.code)).data.cid == request.resource.data.cid
+        && get(/databases/$(database)/documents/portalc/$(request.resource.data.code)).data.get('on', false) == true
+        && get(/databases/$(database)/documents/portal/cfg).data.get('on', false) == true;
+    }
   }
 }

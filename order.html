@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1f36">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="order.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="طلب جديد">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>طلب جديد</title>
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f8;--card:#fff;--tx:#0f2b46;--mut:#66728a;--bd:#dde3ee;--pri:#0f2b46;--on:#fff;--acc:#0ea5c6;--accbg:#e3f6fb;--red:#c0392b;--redbg:#fdecea;--ok:#15803d;--okbg:#e3f6e9;--sh:0 1px 2px #0f2b460f,0 8px 24px #0f2b460d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1624;--card:#12233a;--tx:#e8eef7;--mut:#93a3bb;--bd:#223652;--pri:#0ea5c6;--on:#04202a;--accbg:#0f3341;--red:#f08a7e;--redbg:#3a1b1b;--ok:#6ee7a0;--okbg:#10341f;--sh:none;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body.fr{direction:ltr}
+button,input,textarea{font:inherit;color:inherit}
+.top{background:linear-gradient(135deg,#0b1f36,#14456b);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 22px;border-radius:0 0 22px 22px}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{margin:0;font-size:19px}
+.top p{margin:4px 0 0;opacity:.85;font-size:13px}
+.lang{background:#ffffff22;border:0;color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.hi{margin-top:14px;background:#ffffff1a;border-radius:14px;padding:10px 14px;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.inst{margin-top:10px;background:#fff;color:#0b1f36;font-weight:700;padding:9px 16px}
+.lg{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;margin-top:18px;box-shadow:var(--sh)}
+.lg label{margin:0 0 6px}
+.lg input{width:100%;border:1px solid var(--bd);background:var(--bg);border-radius:14px;padding:12px;min-height:54px;font-size:22px;letter-spacing:3px;text-align:center;font-weight:700}
+.lg .er{color:var(--red);min-height:22px;margin:8px 0;font-size:13px;text-align:center}
+.hi b{font-size:16px}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 0}
+.srch{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
+.srch input{width:100%;border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:12px 14px;min-height:46px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px}
+.chips button.on{background:var(--pri);color:var(--on);border-color:var(--pri)}
+.it{display:flex;flex-direction:column;gap:6px;padding:9px;border-radius:20px;border:2px solid var(--bd);background:var(--card);box-shadow:var(--sh);min-width:0;transition:border-color .15s,box-shadow .15s}
+.it.sel{border-color:var(--acc);box-shadow:0 6px 18px #0ea5c633}
+.it.off{opacity:.6}
+#rows{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding-top:6px}
+#rows>.no{grid-column:1/-1}
+@media(min-width:700px){#rows{grid-template-columns:repeat(3,1fr)}}
+.im{position:relative;aspect-ratio:1/.82;border-radius:14px;background:var(--accbg);overflow:hidden;display:grid;place-items:center}
+.im.zm{cursor:zoom-in}
+.im img{width:100%;height:100%;object-fit:cover;display:block}
+.im svg{width:44px;height:44px;color:var(--acc);opacity:.6}
+.bdg{position:absolute;top:7px;inset-inline-start:7px;border-radius:99px;padding:4px 11px;background:var(--acc);color:#fff;font-size:13px;font-weight:700;box-shadow:0 4px 10px #0ea5c655}
+.ovl{position:absolute;inset:auto 0 0 0;text-align:center;background:#0b1f36b3;color:#fff;font-size:12px;font-weight:700;padding:3px}
+.nm{font-size:14.5px;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.pr{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-height:22px}
+.pr b{font-size:15px;color:var(--acc)}
+.pr span{font-size:12px;color:var(--mut)}
+.add{width:100%;min-height:40px;border-radius:12px;border:1px solid var(--acc);background:var(--accbg);color:var(--acc);font-weight:700;cursor:pointer}
+.add:active{transform:scale(.98)}
+.step{display:flex;align-items:center;gap:6px;direction:ltr;width:100%}
+.step button{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--bd);background:var(--card);font-size:20px;line-height:1;cursor:pointer}
+.step button:active{background:var(--accbg)}
+.step input{flex:1;min-width:0;width:100%;height:38px;text-align:center;border:1px solid var(--acc);border-radius:12px;background:var(--card);font-weight:700}
+.sub{display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid var(--bd);padding-top:6px;font-size:12px;color:var(--mut)}
+.sub b{font-size:14px;color:var(--tx)}
+.zoom{position:fixed;inset:0;z-index:30;background:#06131fd9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;color:#fff;text-align:center}
+.zoom img{max-width:100%;max-height:70vh;border-radius:18px}
+.tag{display:inline-block;background:var(--redbg);color:var(--red);border-radius:999px;padding:2px 10px;font-size:12px}
+.bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--bd);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));z-index:10}
+.bar .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .s{flex:1;min-width:0}
+.bar .s small{display:block;color:var(--mut)}
+.bar .s b{font-size:18px}
+.btn{border:0;border-radius:14px;background:var(--pri);color:var(--on);padding:0 22px;min-height:48px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.s{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.mask{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet h2{margin:0 0 10px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--bd)}
+.ln small{color:var(--mut)}
+label{display:block;margin:12px 0 4px;color:var(--mut);font-size:13px}
+.sheet input,.sheet textarea{width:100%;border:1px solid var(--bd);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:44px}
+.acts{display:flex;gap:10px;margin-top:16px}
+.acts .btn{flex:1}
+.msg{max-width:460px;margin:60px auto;text-align:center;padding:0 22px}
+.msg .ic{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:38px;background:var(--okbg);color:var(--ok)}
+.msg .ic.e{background:var(--redbg);color:var(--red)}
+.msg h2{margin:6px 0}
+.msg p{color:var(--mut)}
+.no{text-align:center;color:var(--mut);padding:30px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:#0f2b46;color:#fff;padding:10px 18px;border-radius:12px;z-index:40;font-size:14px}
+</style>
+</head>
+<body>
+<div id="app"><div class="msg"><p>…</p></div></div>
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+const D={
+ ar:{title:'طلب جديد',hello:'مرحبًا',sub:'اختر المنتجات والكميات ثم أرسل طلبك',search:'ابحث عن منتج',all:'الكل',add:'إضافة',off:'غير متوفر',unit:'',total:'الإجمالي التقريبي',items:'منتجات',none:'لم تختر أي منتج',review:'مراجعة الطلب',send:'إرسال الطلب',back:'رجوع',note:'ملاحظة (اختياري)',phone:'هاتف للتواصل (اختياري)',sending:'جارٍ الإرسال…',ok:'تم إرسال طلبك',okp:'سيصلك الرد من المورّد قريبًا. رقم طلبك:',again:'طلب جديد',bad:'الرابط غير صالح',badp:'تأكد من الرابط الذي أرسله لك المورّد أو اطلب منه رابطًا جديدًا.',closed:'الطلب من الموقع متوقف حاليًا',closedp:'تواصل مع المورّد مباشرة.',paused:'تم إيقاف الطلب لهذا الحساب',pausedp:'تواصل مع المورّد لإعادة تفعيله.',noCat:'الكتالوج غير جاهز بعد',noCatp:'يرجى المحاولة لاحقًا.',err:'تعذّر الإرسال، تحقق من الاتصال وأعد المحاولة',price:'دج',est:'الأسعار تقريبية وتؤكَّد عند التسليم',nores:'لا نتائج',load:'جارٍ التحميل…',code:'رمز الدخول',codeh:'أدخل الرمز الذي أعطاك إياه المورّد',enter:'دخول',wrong:'الرمز غير صحيح أو متوقف',out:'تغيير الحساب',inst:'تثبيت التطبيق',iosh:'للتثبيت على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»',retry:'إعادة المحاولة',ltr:'Français'},
+ fr:{title:'Nouvelle commande',hello:'Bonjour',sub:'Choisissez les produits et quantités puis envoyez votre commande',search:'Rechercher un produit',all:'Tout',add:'Ajouter',off:'Indisponible',unit:'',total:'Total estimé',items:'produits',none:'Aucun produit choisi',review:'Vérifier la commande',send:'Envoyer la commande',back:'Retour',note:'Remarque (facultatif)',phone:'Téléphone (facultatif)',sending:'Envoi…',ok:'Votre commande est envoyée',okp:'Le fournisseur vous répondra bientôt. N° de commande :',again:'Nouvelle commande',bad:'Lien invalide',badp:'Vérifiez le lien reçu ou demandez-en un nouveau au fournisseur.',closed:'Les commandes en ligne sont suspendues',closedp:'Contactez directement le fournisseur.',paused:'Commandes suspendues pour ce compte',pausedp:'Contactez le fournisseur pour la réactiver.',noCat:'Catalogue pas encore prêt',noCatp:'Réessayez plus tard.',err:'Échec de l’envoi, vérifiez la connexion et réessayez',price:'DA',est:'Prix indicatifs, confirmés à la livraison',nores:'Aucun résultat',load:'Chargement…',code:'Code d’accès',codeh:'Saisissez le code donné par le fournisseur',enter:'Entrer',wrong:'Code incorrect ou suspendu',out:'Changer de compte',inst:'Installer l’application',iosh:'Sur iPhone : touchez Partager puis « Sur l’écran d’accueil »',retry:'Réessayer',ltr:'العربية'}
+};
+let LANG='ar';try{LANG=localStorage.getItem('wo_lang')||((navigator.language||'').startsWith('fr')?'fr':'ar')}catch(e){}
+const t=k=>D[LANG][k];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{v=Number(String(v).replace(',','.'));return isFinite(v)?v:0};
+const fmt=v=>{const n=Math.round(num(v)*100)/100,[i,d]=Math.abs(n).toFixed(2).split('.');return i.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(d==='00'?'':','+d)};
+let K='';const clean=s=>String(s||'').replace(/[^A-Za-z0-9]/g,'');
+let ent=null,cfg={},cat=[],cart={},q='',cc='',view='list',sending=false,lastId='',db=null;
+const ck=()=>'wc_'+K;
+function saveCart(){try{localStorage.setItem(ck(),JSON.stringify(cart))}catch(e){}}
+function loadCart(){try{const c=JSON.parse(localStorage.getItem(ck())||'{}');if(c&&typeof c==='object')Object.keys(c).forEach(k=>{if(cat.some(x=>x.id===k)&&num(c[k])>0)cart[k]=num(c[k])})}catch(e){}}
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
+function setLang(l){LANG=l;try{localStorage.setItem('wo_lang',l)}catch(e){}view==='login'?loginView(''):paint()}
+function msg(icon,h,p,err){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='fr'?'ltr':'rtl';document.body.className=LANG==='fr'?'fr':'';
+  $('app').innerHTML=`<div class="msg"><div class="ic${err?' e':''}">${icon}</div><h2>${esc(h)}</h2><p>${p}</p></div>`}
+const showP=()=>cfg.showPrice!==false;
+const lines=()=>cat.filter(p=>num(cart[p.id])>0&&p.a).map(p=>({p,q:num(cart[p.id])}));
+const total=()=>lines().reduce((a,x)=>a+x.q*num(x.p.p),0);
+let dip=null;const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function inst(){if(sa)return '';if(dip)return `<button class="lang inst" data-a="inst">⬇ ${t('inst')}</button>`;if(ios)return `<div class="hi" style="font-size:12.5px">${t('iosh')}</div>`;return ''}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;const a=document.activeElement;if((view==='list'||view==='login')&&!(a&&a.tagName==='INPUT'))view==='login'?loginView(''):paint()});
+function head(){return `<div class="top"><div class="row"><div><h1>${esc(cfg.name||t('title'))}</h1><p>${t('sub')}</p></div><button class="lang" data-a="lang">${t('ltr')}</button></div><div class="hi"><span>${t('hello')} <b>${esc(ent.shop)}</b></span><button class="lang" data-a="out">${t('out')}</button></div>${inst()}</div>`}
+function cats(){return [...new Set(cat.map(p=>(p.c||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,LANG))}
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></svg>';
+function card(p){const n=num(cart[p.id]),off=!p.a,sel=n>0&&!off;
+  return `<div class="it${sel?' sel':''}${off?' off':''}" data-i="${esc(p.id)}"><div class="im${p.i?' zm':''}"${p.i?' data-a="zoom"':''}>${p.i?`<img src="${esc(p.i)}" alt="" loading="lazy">`:ICON}${sel?`<span class="bdg">${fmt(n)}×</span>`:''}${off?`<span class="ovl">${t('off')}</span>`:''}</div><b class="nm">${esc(p.n)}</b><div class="pr">${showP()?`<b>${fmt(p.p)} ${t('price')}</b>`:'<b></b>'}<span>${esc(p.u||'')}</span></div>${off?'':sel?`<div class="step"><button type="button" data-a="m" aria-label="-">−</button><input type="text" inputmode="decimal" value="${n}" aria-label="${esc(p.n)}" data-a="q"><button type="button" data-a="p" aria-label="+">+</button></div>${showP()?`<div class="sub"><span>${fmt(n)} × ${fmt(p.p)}</span><b>${fmt(n*num(p.p))}</b></div>`:''}`:`<button type="button" class="add" data-a="p">+ ${t('add')}</button>`}</div>`}
+function rows(){const s=q.toLowerCase().trim();
+  const l=cat.filter(p=>(!cc||(p.c||'').trim()===cc)&&(!s||String(p.n).toLowerCase().includes(s))&&!(cfg.hideOut&&!p.a));
+  return l.map(card).join('')||`<div class="no">${t('nores')}</div>`}
+function paint(){
+  if(view==='done')return done();
+  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='fr'?'ltr':'rtl';document.body.className=LANG==='fr'?'fr':'';document.title=(cfg.name||'')+' · '+t('title');
+  const cl=cats(),n=lines().length;
+  $('app').innerHTML=head()+`<div class="wrap"><div class="srch"><input id="q" type="search" placeholder="${t('search')}" value="${esc(q)}" autocomplete="off">${cl.length?`<div class="chips"><button data-a="c" data-c="" class="${cc?'':'on'}">${t('all')}</button>${cl.map(c=>`<button data-a="c" data-c="${esc(c)}" class="${cc===c?'on':''}">${esc(c)}</button>`).join('')}</div>`:''}</div><div id="rows">${rows()}</div></div>
+  <div class="bar"><div class="in"><div class="s"><small id="cnt">${n?n+' '+t('items'):t('none')}</small>${showP()?`<b id="tot">${fmt(total())} ${t('price')}</b>`:'<b>&nbsp;</b>'}</div><button class="btn" id="go" data-a="rev" ${n?'':'disabled'}>${t('review')}</button></div></div>`;
+  $('q').oninput=e=>{q=e.target.value;$('rows').innerHTML=rows()}}
+function refresh(){const n=lines().length;if($('cnt'))$('cnt').textContent=n?n+' '+t('items'):t('none');if($('tot'))$('tot').textContent=fmt(total())+' '+t('price');if($('go'))$('go').disabled=!n}
+function setQ(id,v,el){v=Math.max(0,Math.min(9999,Math.round(num(v)*1000)/1000));if(v>0)cart[id]=v;else delete cart[id];saveCart();
+  const p=cat.find(x=>x.id===id),row=el.closest('.it');if(p&&row&&row.isConnected){const t=document.createElement('template');t.innerHTML=card(p);const n=t.content.firstElementChild;try{row.replaceWith(n)}catch(e){paint()}}refresh()}
+function zoomImg(p){const m=document.createElement('div');m.className='zoom';m.innerHTML=`<img src="${esc(p.i)}" alt=""><b>${esc(p.n)}</b>`;m.onclick=()=>m.remove();document.body.appendChild(m)}
+function sheet(h){const m=document.createElement('div');m.className='mask';m.id='mask';m.innerHTML=`<div class="sheet">${h}</div>`;m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m)}
+function review(){const l=lines();if(!l.length)return;
+  sheet(`<h2>${t('review')}</h2>${l.map(x=>`<div class="ln"><span>${esc(x.p.n)}<br><small>${fmt(x.q)}${x.p.u?' '+esc(x.p.u):''}${showP()?' × '+fmt(x.p.p):''}</small></span>${showP()?`<b>${fmt(x.q*num(x.p.p))}</b>`:''}</div>`).join('')}${showP()?`<div class="ln"><b>${t('total')}</b><b>${fmt(total())} ${t('price')}</b></div><small style="color:var(--mut)">${t('est')}</small>`:''}<label>${t('phone')}</label><input id="ph" type="tel" inputmode="tel" maxlength="30"><label>${t('note')}</label><textarea id="nt" rows="2" maxlength="300"></textarea><div class="acts"><button class="btn s" data-a="close">${t('back')}</button><button class="btn" id="snd" data-a="send">${t('send')}</button></div>`)}
+async function send(){if(sending)return;const l=lines();if(!l.length)return;sending=true;const b=$('snd');b.disabled=true;b.textContent=t('sending');
+  const id=Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>(x%36).toString(36)).join('');
+  const d={cid:ent.cid,code:K,shop:String(ent.shop||'').slice(0,80),items:l.map(x=>({pid:x.p.id,n:String(x.p.n).slice(0,80),q:x.q})),note:($('nt').value||'').trim().slice(0,300),phone:($('ph').value||'').trim().slice(0,30),status:'new',ts:Date.now(),day:new Date().toLocaleDateString('en-CA')};
+  try{await Promise.race([db.collection('webOrders').doc(id).set(d),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),20000))]);
+    lastId=id;cart={};saveCart();view='done';const m=$('mask');if(m)m.remove();done()}
+  catch(e){b.disabled=false;b.textContent=t('send');toast(t('err'))}
+  sending=false}
+function done(){msg('✓',t('ok'),`${t('okp')} <b dir="ltr">${esc(lastId.toUpperCase())}</b><br><br><button class="btn" data-a="again">${t('again')}</button>`)}
+function loginView(err){view='login';document.documentElement.lang=LANG;document.documentElement.dir=LANG==='fr'?'ltr':'rtl';document.body.className=LANG==='fr'?'fr':'';
+  $('app').innerHTML=`<div class="top"><div class="row"><div><h1>${t('title')}</h1><p>${t('codeh')}</p></div><button class="lang" data-a="lang">${t('ltr')}</button></div>${inst()}</div><div class="wrap"><div class="lg"><label for="cd">${t('code')}</label><input id="cd" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX"><div class="er" role="alert">${esc(err||'')}</div><button class="btn" data-a="login" style="width:100%">${t('enter')}</button></div></div>`;
+  const i=$('cd');i.oninput=e=>{let v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length===8)v=v.slice(0,4)+'-'+v.slice(4);e.target.value=v};i.onkeydown=e=>{if(e.key==='Enter')doLogin()}}
+function doLogin(){const v=clean($('cd').value);if(v.length<6){loginView(t('wrong'));return}enter(v)}
+function logout(){try{localStorage.removeItem('wo_code')}catch(e){}K='';cart={};ent=null;loginView('')}
+async function enter(raw){
+  msg('…',t('load'),'');
+  try{
+    let e=null,id='';
+    for(const c of [...new Set([raw,raw.toUpperCase(),raw.toLowerCase()])]){const d=await db.collection('portalc').doc(c).get();if(d.exists){e=d;id=c;break}}
+    if(!e){try{localStorage.removeItem('wo_code')}catch(x){}loginView(t('wrong'));return}
+    const [c,k]=await Promise.all([db.collection('portal').doc('cfg').get(),db.collection('portal').doc('cat').get()]);
+    cfg=c.exists?c.data():{};ent=e.data();K=id;
+    try{localStorage.setItem('wo_code',id)}catch(x){}
+    try{history.replaceState(null,'',location.pathname)}catch(x){}
+    const out=`<br><br><button class="btn s" data-a="out">${t('out')}</button>`;
+    if(!cfg.on){msg('!',t('closed'),t('closedp')+out,1);return}
+    if(ent.on===false){msg('!',t('paused'),t('pausedp')+out,1);return}
+    let items=[];const ci=k.exists?k.data():null;
+    if(ci&&Array.isArray(ci.items))items=ci.items;
+    else if(ci&&ci.parts){
+      try{const c=JSON.parse(localStorage.getItem('wcat')||'null');if(c&&c.h===ci.h&&Array.isArray(c.items))items=c.items}catch(e){}
+      if(!items.length){const ps=await Promise.all(Array.from({length:ci.parts},(_,j)=>db.collection('portal').doc('cat'+j).get()));
+        ps.forEach(d=>{if(d.exists&&Array.isArray(d.data().items))items=items.concat(d.data().items)});
+        try{localStorage.setItem('wcat',JSON.stringify({h:ci.h,items}))}catch(e){}}}
+    cat=items.filter(p=>p&&p.id&&p.n).sort((a,b)=>String(a.n).localeCompare(String(b.n),'ar'));
+    if(!cat.length){msg('!',t('noCat'),t('noCatp'),1);return}
+    view='list';cart={};loadCart();paint();
+  }catch(x){msg('!',t('err'),`<br><br><button class="btn" data-a="retry">${t('retry')}</button>`,1)}
+}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,row=el.closest('.it'),id=row&&row.dataset.i;
+  if(a==='lang')setLang(LANG==='ar'?'fr':'ar');
+  else if(a==='zoom'){const p=cat.find(x=>x.id===id);if(p&&p.i)zoomImg(p)}
+  else if(a==='m'||a==='p'){setQ(id,num(cart[id])+(a==='p'?1:-1),el)}
+  else if(a==='c'){cc=el.dataset.c;paint()}
+  else if(a==='rev')review();
+  else if(a==='close'){const m=$('mask');if(m)m.remove()}
+  else if(a==='send')send();
+  else if(a==='again'){view='list';paint()}
+  else if(a==='login')doLogin();
+  else if(a==='out')logout();
+  else if(a==='retry')init();
+  else if(a==='inst'&&dip){dip.prompt();dip=null}});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.a==='q'){const row=el.closest('.it');setQ(row.dataset.i,el.value,el)}});
+function init(){
+  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='fr'?'ltr':'rtl';
+  if(typeof firebase==='undefined'||!window.FIREBASE_CONFIG){msg('!',t('err'),'',1);return}
+  if(!firebase.apps.length)firebase.initializeApp(window.FIREBASE_CONFIG);db=firebase.firestore();
+  let raw=clean(new URLSearchParams(location.search).get('k'));
+  if(!raw){try{raw=clean(localStorage.getItem('wo_code'))}catch(e){}}
+  if(raw.length<6){loginView('');return}
+  enter(raw)}
+init();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

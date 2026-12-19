@@ -1677,7 +1677,7 @@ function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
 const IC={"gps": "M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z", "dash": "M4 20V10M10 20V4M16 20v-7M22 20H2", "stock": "M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8", "cust": "M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6", "routes": "M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14", "dist": "M2 6h12v10H2zM14 9h4l4 4v3h-8M6 19a2 2 0 100-.1M18 19a2 2 0 100-.1", "ops": "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6", "money": "M3 6h18v12H3zM12 9a3 3 0 100 6 3 3 0 100-6", "warn": "M12 3l10 18H2zM12 10v5M12 18v.1", "gear": "M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4", "out": "M10 4H4v16h6M15 8l4 4-4 4M19 12H9", "chk": "M5 12.5l4.5 4.5L19 7", "info": "M12 8v.1M12 11v5M12 3a9 9 0 100 18 9 9 0 000-18z", "pin": "M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 7.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z", "phone": "M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z", "share": "M4 12v8h16v-8M12 3v12M8 7l4-4 4 4", "scan": "M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 8v8M12 8v8M16 8v8", "user": "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0", "lock": "M6 11h12v9H6zM8 11V8a4 4 0 018 0v3", "trash": "M5 7h14M10 11v6M14 11v6M9 7V4h6v3M7 7l1 13h8l1-13", "plus": "M12 5v14M5 12h14", "edit": "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4", "print": "M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z", "x": "M6 6l12 12M18 6L6 18", "order": "M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M9 12h6M9 16h4"};
 const ic=n=>`<svg viewBox="0 0 24 24"><path d="${IC[n]}"/></svg>`;
-const MT=[['dash','المتابعة','dash'],['stock','المخزون','stock'],['cust','الزبائن','cust'],['orders','الطلبيات','order'],['routes','الطرق','routes','d'],['dist','الموزعون','dist','d'],['track','التتبع','gps','d'],['ops','العمليات','ops','s'],['sup','الموردون','sup','s'],['acc','المحاسبة','money','f'],['chg','الأعباء','warn','f'],['rank','الأداء','trophy','f']];
+const MT=[['dash','المتابعة','dash'],['stock','المخزون','stock'],['cust','الزبائن','cust'],['orders','الطلبيات','order'],['web','طلبات الموقع','globe'],['routes','الطرق','routes','d'],['dist','الموزعون','dist','d'],['track','التتبع','gps','d'],['ops','العمليات','ops','s'],['sup','الموردون','sup','s'],['acc','المحاسبة','money','f'],['chg','الأعباء','warn','f'],['rank','الأداء','trophy','f']];
 const NG={d:'التوزيع',s:'المبيعات والموردون',f:'المالية والأداء'};
 IC.more='M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z';
 IC.cart='M3 4h2l2.4 11h10.2L20 7H6.2M9 20.2a.6.6 0 100-.01M17 20.2a.6.6 0 100-.01';
@@ -1686,16 +1686,18 @@ IC.prep='M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 13l2.5 2.5L15.5 11';
 IC.orderadd='M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M12 10v6M9 13h6';
 IC.trophy='M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 13v4M8 20h8M10 17h4';
 const pendN=()=>isMgr?S.orders.filter(o=>o.status==='pending').length:0;
+const webN=()=>isMgr?(S.webOrders||[]).filter(o=>o.status==='new').length:0;
+const bdg=k=>{const n=k==='orders'?pendN():k==='web'?webN():0;return n?`<em class="nb">${n>99?'99+':n}</em>`:''};
 function navHtml(T){
   if(isMgr){
-    const g=k=>MT.find(t=>t[0]===k),b=(t,c)=>`<button class="${c}${tab===t[0]?' on':''}" onclick="go('${t[0]}')"${tab===t[0]?' aria-current="page"':''}>${ic(t[2])}${t[1]}${t[0]==='orders'&&pendN()?`<em class="nb">${pendN()>99?'99+':pendN()}</em>`:''}</button>`;
+    const g=k=>MT.find(t=>t[0]===k),b=(t,c)=>`<button class="${c}${tab===t[0]?' on':''}" onclick="go('${t[0]}')"${tab===t[0]?' aria-current="page"':''}>${ic(t[2])}${t[1]}${bdg(t[0])}</button>`;
     const prim=['dash','sell','stock'],act=!prim.includes(tab);
     let g2='',h='';MT.filter(t=>t[3]).forEach(t=>{if(t[3]!==g2){g2=t[3];h+=`<i class="ng">${NG[g2]}</i>`}h+=b(t,'nsec')});
     return b(['dash','الرئيسية','dash'],'')+b(['sell','البيع','cart'],'')
       +`<button type="button" class="nfab" style="--dl:-${(Date.now()/1000%4).toFixed(2)}s" onclick="scanSellFab()" aria-label="مسح منتج">${ic('scan')}</button>`
       +b(g('stock'),'')
-      +`<button class="nmore${act?' on':''}" onclick="moreM()" aria-haspopup="dialog">${ic('more')}المزيد${pendN()?`<em class="nb">${pendN()>99?'99+':pendN()}</em>`:''}</button>`
-      +b(g('cust'),'nsec')+b(g('orders'),'nsec')+h;
+      +`<button class="nmore${act?' on':''}" onclick="moreM()" aria-haspopup="dialog">${ic('more')}المزيد${bdg('orders')||bdg('web')?`<em class="nb">${(pendN()+webN())>99?'99+':(pendN()+webN())}</em>`:''}</button>`
+      +b(g('cust'),'nsec')+b(g('orders'),'nsec')+b(g('web'),'nsec')+h;
   }
   const P=T.filter(t=>!t[3]),X=T.filter(t=>t[3]);
   const bd=t=>t[0]==='orders'&&pendN()?`<em class="nb">${pendN()>99?'99+':pendN()}</em>`:'';
@@ -1710,8 +1712,8 @@ function navHtml(T){
 }
 window.moreM=function(){
   const X=MT.filter(t=>t[3]);let g='',h='';
-  const mi=t=>`<button class="mg-i${tab===t[0]?' on':''}" onclick="closeM();go('${t[0]}')"><span>${ic(t[2])}${t[0]==='orders'&&pendN()?`<em class="nb">${pendN()>99?'99+':pendN()}</em>`:''}</span>${t[1]}</button>`;
-  if(isMgr)h+=`<div class="mg">${MT.filter(t=>t[0]==='cust'||t[0]==='orders').map(mi).join('')}</div>`;
+  const mi=t=>`<button class="mg-i${tab===t[0]?' on':''}" onclick="closeM();go('${t[0]}')"><span>${ic(t[2])}${bdg(t[0])}</span>${t[1]}</button>`;
+  if(isMgr)h+=`<div class="mg">${MT.filter(t=>t[0]==='cust'||t[0]==='orders'||t[0]==='web').map(mi).join('')}</div>`;
   X.forEach(t=>{if(t[3]!==g){if(g)h+='</div>';g=t[3];h+=`<p class="mg-h">${NG[g]}</p><div class="mg">`}h+=mi(t)});
   openM(`<h2>المزيد</h2>${h}</div>`);
 };
@@ -1813,8 +1815,36 @@ service cloud.firestore {
       allow create: if mgr() || (request.resource.data.dist == request.auth.uid && !exists(/databases/$(database)/documents/closings/$(request.auth.uid + '_' + request.resource.data.day)) && ((request.resource.data.type == 'sale' && perm('sell', true)) || (request.resource.data.type == 'payment' && perm('pay', true)) || (request.resource.data.type == 'return' && perm('return', true))));
       allow update, delete: if mgr();
     }
+    // ===== بوابة طلبات الزبائن من الموقع =====
+    // الكتالوج والإعدادات العامة: قراءة مباشرة للجميع (بدون قائمة)، والكتابة للمدير فقط
+    match /portal/{d} {
+      allow get: if true;
+      allow write: if mgr();
+    }
+    // إذن الزبون: رابط سري لكل زبون. يُقرأ بالمعرّف السري فقط (لا يمكن سرد الأكواد)
+    match /portalc/{k} {
+      allow get: if true;
+      allow list, write: if mgr();
+    }
+    // طلبات الموقع: الزبون يُنشئ فقط (برمز سري صالح ومفعّل)، والمدير يقرأ ويعالج
+    match /webOrders/{o} {
+      allow read, update, delete: if mgr();
+      allow create: if request.resource.data.keys().hasOnly(['cid','code','shop','items','note','phone','status','ts','day'])
+        && request.resource.data.status == 'new'
+        && request.resource.data.code is string && request.resource.data.cid is string
+        && request.resource.data.items is list && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 60
+        && request.resource.data.note is string && request.resource.data.note.size() <= 300
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
+        && request.resource.data.shop is string && request.resource.data.shop.size() <= 80
+        && request.resource.data.ts is number
+        && exists(/databases/$(database)/documents/portalc/$(request.resource.data.code))
+        && get(/databases/$(database)/documents/portalc/$(request.resource.data.code)).data.cid == request.resource.data.cid
+        && get(/databases/$(database)/documents/portalc/$(request.resource.data.code)).data.get('on', false) == true
+        && get(/databases/$(database)/documents/portal/cfg).data.get('on', false) == true;
+    }
   }
-}`;
+}
+`;
 function toast(m,type){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.innerHTML='<i></i><span></span>';document.body.appendChild(t)}
   type=type||(/^(تم|أُرسلت)/.test(m)?'ok':/تعذّر|خاطئ|غير |لا تملك|أكبر|أغلق|حدّد|أدخل|اكتب|اختر|أكمل|كلمتا|قصيرة|لم يتم|انتظر|لا يوجد اتصال|محاولات|مستعمل/.test(m)?'err':'info');
   t.className='t-'+type;t.firstChild.innerHTML=ic(type==='ok'?'chk':type==='err'?'warn':'info');t.lastChild.textContent=m;void t.offsetWidth;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3800)}
@@ -1824,7 +1854,7 @@ const del=(c,id)=>FB.deleteDoc(FB.doc(FB.db,c,id));
 function boot(){booted=true;const k=(window.FIREBASE_CONFIG||{}).apiKey;if(!k||k.startsWith('PASTE')){needConfig=true;render();return}if(typeof FB==='undefined'){$('main').innerHTML='<div class="empty">تعذّر تحميل Firebase. تحقق من الإنترنت ثم أعد فتح الصفحة.</div>';return}FB.onAuthStateChanged(FB.auth,onUser)}
 setTimeout(()=>{if(!booted)$('main').innerHTML='<div class="empty">تعذّر تحميل Firebase. تحقق من اتصال الإنترنت ثم أعد فتح الصفحة.</div>'},8000);
 async function onUser(u){if(window.trkStop)trkStop();unsubs.forEach(f=>f());unsubs=[];user=u;profile=null;isMgr=false;me=null;COLS.forEach(c=>S[c]=[]);if(u)await loadProfile();render()}
-const COLS=['products','routes','distributors','customers','ops','closings','costs','removed','loads','orders','loadlog','tracks','visits','suppliers','purchases','expenses','recurring','staff'];
+const COLS=['products','routes','distributors','customers','ops','closings','costs','removed','loads','orders','loadlog','tracks','visits','suppliers','purchases','expenses','recurring','staff','webOrders','portalc'];
 async function loadProfile(){
   unsubs.forEach(f=>f());unsubs=[];
   let snap;try{snap=await FB.getDoc(FB.doc(FB.db,'users',user.uid));if(snap&&snap.exists)lsSet('prof_'+user.uid,JSON.stringify(snap.data()))}catch(e){snap=null}
@@ -1839,7 +1869,7 @@ async function loadProfile(){
   lic=null;unsubs.push(FB.onSnapshot(FB.doc(FB.db,'settings','license'),async d=>{lic={exp:d.exists?await readCode(d.data().code):null};render()},()=>{lic={exp:null};render()}));
   S.pin=null;unsubs.push(FB.onSnapshot(FB.doc(FB.db,'settings','pin'),d=>{S.pin=d.exists?d.data():null},()=>{}));
   unsubs.push(FB.onSnapshot(FB.doc(FB.db,'settings','main'),d=>{S.cfg=d.exists?d.data():{};render()},()=>{}));
-  if(isMgr){sub('costs',[]);sub('suppliers',[]);sub('recurring',[]);sub('purchases',[FB.orderBy('ts','desc'),FB.limit(1000)]);sub('expenses',[FB.orderBy('ts','desc'),FB.limit(1000)]);sub('loads',[]);sub('stocklog',[FB.orderBy('ts','desc'),FB.limit(500)]);sub('orders',[FB.orderBy('ts','desc'),FB.limit(500)]);sub('loadlog',[FB.orderBy('ts','desc'),FB.limit(200)]);sub('users',[],'distributors');sub('ops',[FB.orderBy('ts','desc'),FB.limit(500)]);sub('closings',[FB.orderBy('ts','desc'),FB.limit(600)])}
+  if(isMgr){let wFirst=true;unsubs.push(FB.onSnapshot(FB.query(FB.collection(FB.db,'webOrders'),FB.orderBy('ts','desc'),FB.limit(300)),s=>{const prev=new Set(S.webOrders.map(x=>x.id));S.webOrders=s.docs.map(d=>({id:d.id,...d.data()}));S.webErr=0;if(!wFirst&&!s.metadata.fromCache){const nw=S.webOrders.filter(x=>x.status==='new'&&!prev.has(x.id));if(nw.length&&window.webAlert)webAlert(nw)}wFirst=false;render()},e=>{S.webErr=1}));sub('portalc',[]);unsubs.push(FB.onSnapshot(FB.doc(FB.db,'portal','cfg'),d=>{S.pcfg=d.exists?d.data():{};render()},()=>{}));unsubs.push(FB.onSnapshot(FB.doc(FB.db,'portal','cat'),d=>{S.pcat=d.exists?d.data():null},()=>{}));sub('costs',[]);sub('suppliers',[]);sub('recurring',[]);sub('purchases',[FB.orderBy('ts','desc'),FB.limit(1000)]);sub('expenses',[FB.orderBy('ts','desc'),FB.limit(1000)]);sub('loads',[]);sub('stocklog',[FB.orderBy('ts','desc'),FB.limit(500)]);sub('orders',[FB.orderBy('ts','desc'),FB.limit(500)]);sub('loadlog',[FB.orderBy('ts','desc'),FB.limit(200)]);sub('users',[],'distributors');sub('ops',[FB.orderBy('ts','desc'),FB.limit(500)]);sub('closings',[FB.orderBy('ts','desc'),FB.limit(600)])}
   else if(isStore){S.distributors=[];sub('loads',[]);sub('stocklog',[FB.orderBy('ts','desc'),FB.limit(500)]);sub('loadlog',[FB.orderBy('ts','desc'),FB.limit(200)]);sub('users',[FB.where('role','==','distributor')],'distributors');sub('orders',[FB.orderBy('ts','desc'),FB.limit(500)])}
   else{S.distributors=[{id:me,name:profile.name}];sub('loads',[FB.where('dist','==',me)]);sub('loadlog',[FB.where('dist','==',me),FB.where('day','in',lastDays(30))]);
     ['dist','deliv'].forEach(f=>unsubs.push(FB.onSnapshot(FB.query(FB.collection(FB.db,'orders'),FB.where(f,'==',me),FB.where('day','in',lastDays(30))),s=>{S['o_'+f]=s.docs.map(d=>({id:d.id,...d.data()}));const m=new Map();[...(S.o_dist||[]),...(S.o_deliv||[])].forEach(o=>m.set(o.id,o));S.orders=[...m.values()];render()},e=>toast('تعذّر تحميل الطلبيات'))));
@@ -1959,7 +1989,7 @@ const backBtn='<button class="b s sm backb" onclick="settingsM()">رجوع</butt
 const setLang=l=>{if(l!==window.LANG)toggleLang()};
 function settingsM(){const c=S.cfg||{},n=(profile&&profile.name)||'';
   openM(`<h2>الإعدادات</h2><div class="pcard"><span class="pav">${esc(n.slice(0,1))}</span><div class="n"><b>${esc(n)}</b><small>${roleName(profile)}</small><small dir="ltr">${esc(user.email)}</small></div></div>
-  <h4>عام</h4><div class="sgroup">${srow('more','رقم الإصدار','v81','')}${isMgr?srow('cust','معلومات الشركة',esc(c.name||'Wadiestock'),'companyM()'):''}${srow('user','الحساب والأمان','البريد وكلمة السر','accountM()')}${isMgr?srow('lock','كلمة سر الحذف والتعديل',S.pin?'مفعّلة':'غير مفعّلة','pinM()'):''}${ip?srow('stock','تثبيت التطبيق','أضفه إلى الشاشة الرئيسية','installApp()'):''}${isMgr&&lic&&lic.exp?srow('money','الاشتراك',`<span>صالح إلى غاية</span> ${esc(lic.exp)}`,'renewM()'):''}</div>
+  <h4>عام</h4><div class="sgroup">${srow('more','رقم الإصدار','v85','')}${isMgr?srow('cust','معلومات الشركة',esc(c.name||'Wadiestock'),'companyM()'):''}${isMgr?srow('globe','طلبات الزبائن من الموقع',portalSub(),'portalM()'):''}${srow('user','الحساب والأمان','البريد وكلمة السر','accountM()')}${isMgr?srow('lock','كلمة سر الحذف والتعديل',S.pin?'مفعّلة':'غير مفعّلة','pinM()'):''}${ip?srow('stock','تثبيت التطبيق','أضفه إلى الشاشة الرئيسية','installApp()'):''}${isMgr&&lic&&lic.exp?srow('money','الاشتراك',`<span>صالح إلى غاية</span> ${esc(lic.exp)}`,'renewM()'):''}</div>
   ${isMgr?`<h4>${L2('البيانات','Données')}</h4><div class="sgroup">${srow('share',L2('نسخة احتياطية كاملة','Sauvegarde complète'),bkLast(),'exportBackup()')}${srow('ops',L2('تصدير جداول (Excel)','Export de tableaux (Excel)'),L2('المنتجات والزبائن والفواتير','Produits, clients et factures'),'exportM()')}${srow('plus',L2('استيراد بيانات','Importer des données'),L2('استعادة نسخة أو منتجات وزبائن من CSV','Restaurer une sauvegarde ou importer produits et clients (CSV)'),'importM()')}</div>`:''}
   <h4>المظهر</h4>${seg(lsGet('theme')||'auto',[['auto','تلقائي'],['light','فاتح'],['dark','داكن']],'setTheme')}
   <h4>اللغة</h4>${seg(window.LANG,[['ar','العربية'],['fr','Français']],'setLang')}
@@ -2044,8 +2074,8 @@ function custRows(){const f=filt.r||'',q=(filt.q||'').toLowerCase().trim(),dbt=f
   const l=S.customers.filter(c=>(!f||c.route===f)&&(!dbt||num(c.balance)>0)&&(!q||findC(c,q))).sort(byName('shop'));
   if(!l.length)return `<div class="card">${empty(q||f||dbt?'لا نتائج مطابقة':'لا زبائن بعد')}</div>`;
   return l.map(c=>{const nav=navUrl(c);return `<div class="wd-e"><div class="wd-h">${wdAv(c.shop)}<div class="wd-t"><b>${esc(c.shop)}</b><small>${esc(c.owner)}</small></div><div class="wd-debt ${num(c.balance)>0?'on':''}"><b>${fmt(c.balance)}</b><span>الدين</span></div></div>
-  <div class="wd-meta"><span class="wd-tag">${rname(c.route)}</span>${c.address?`<span>${esc(c.address)}</span>`:''}${c.phone?`<span dir="ltr">${esc(c.phone)}</span>`:''}</div>
-  <div class="wd-a">${c.phone?`<a class="b s sm" href="tel:${esc(c.phone)}">${ic('phone')}<span>اتصال</span></a>`:''}${nav?`<a class="b s sm" href="${esc(nav)}" target="_blank" rel="noopener">${ic('pin')}<span>الاتجاهات</span></a>`:''}<button class="b s sm" onclick="orderM('${c.id}')">${ic('order')}<span>طلبية</span></button><button class="b s sm" onclick="returnM('${c.id}')">${ic('trash')}<span>مرتجع</span></button><button class="b s sm" onclick="custM('${c.id}')">${ic('gear')}<span>تعديل</span></button></div></div>`}).join('')}
+  <div class="wd-meta"><span class="wd-tag">${rname(c.route)}</span>${isMgr&&window.portalChip?portalChip(c.id):''}${c.address?`<span>${esc(c.address)}</span>`:''}${c.phone?`<span dir="ltr">${esc(c.phone)}</span>`:''}</div>
+  <div class="wd-a">${c.phone?`<a class="b s sm" href="tel:${esc(c.phone)}">${ic('phone')}<span>اتصال</span></a>`:''}${nav?`<a class="b s sm" href="${esc(nav)}" target="_blank" rel="noopener">${ic('pin')}<span>الاتجاهات</span></a>`:''}<button class="b s sm" onclick="orderM('${c.id}')">${ic('order')}<span>طلبية</span></button><button class="b s sm" onclick="returnM('${c.id}')">${ic('trash')}<span>مرتجع</span></button>${isMgr?`<button class="b s sm" onclick="portalOne('${c.id}')">${ic('globe')}<span>طلب إلكتروني</span></button>`:''}<button class="b s sm" onclick="custM('${c.id}')">${ic('gear')}<span>تعديل</span></button></div></div>`}).join('')}
 function mineRows(){const q=(filt.m||'').toLowerCase().trim(),done=new Set(S.ops.filter(o=>o.dist===me&&o.day===today()).map(o=>o.cust));
   return S.routes.filter(r=>r.dist===me).map(r=>{const all=S.customers.filter(c=>c.route===r.id),l=all.filter(c=>!q||findC(c,q)).sort((a,b)=>(done.has(a.id)-done.has(b.id))||byName('shop')(a,b));
     if(q&&!l.length)return '';const v=all.filter(c=>done.has(c.id)).length;
@@ -2596,7 +2626,7 @@ V.dash=function(){setTimeout(recGen,0);
   const row=(i,c,n,sub,v,go)=>`<button class="hd-pr2" onclick="${go}"><span class="hd-pi ${"hd-"+c}">${ic(i)}</span><span class="hd-pn"><b>${n}</b>${sub?`<small>${sub}</small>`:''}</span>${v?`<span class="hd-pv ${"hd-"+c}">${v}</span>`:''}<span class="hd-pc2">${ic('chev')}</span></button>`;
   const kp=(i,c,l,v,sub,go)=>`<button class="hd-pk-i" onclick="${go}"><span class="hd-pi ${"hd-"+c}">${ic(i)}</span><small>${l}</small><b class="${"hd-"+c}">${v}</b><em>${sub||'&nbsp;'}</em></button>`;
   const qa=[['scan','مسح منتج','scanStock()'],['stock','منتج جديد','prodM()'],['cust','زبون جديد','custM()'],['order','طلبية','orderM()']];
-  const al=(late?row('order','r',late+' طلبيات متأخرة','','',"go('orders')"):'')
+  const al=(webN()?row('cust','o',webN()+' طلبات جديدة من الموقع','','',"go('web')"):'')+(late?row('order','r',late+' طلبيات متأخرة','','',"go('orders')"):'')
     +low.slice(0,4).map(p=>row('stock',num(p.qty)<=0?'r':'o',esc(p.name),num(p.qty)<=0?'نفد':'منخفض',fmt(p.qty)+' '+esc(p.unit),"filt.sf='low';go('stock')")).join('')
     +(low.length>4?`<button class="hd-pm" onclick="filt.sf='low';go('stock')">عرض الكل (${low.length})</button>`:'');
   const dl=[...S.customers].filter(c=>num(c.balance)>0).sort((a,b)=>num(b.balance)-num(a.balance)).slice(0,5);
@@ -3665,7 +3695,7 @@ V.dash=function(){
  const late=S.orders.filter(o=>o.status==='pending'&&o.delivDay<today()).length,pend=S.orders.filter(o=>o.status==='pending').length;
  const deb=[...S.customers].filter(c=>num(c.balance)>0).sort((x,z)=>num(z.balance)-num(x.balance)).slice(0,3);
  const al=(c,t,sb,f)=>`<button class="pd-a" style="--c:${c}" onclick="${f}"><s></s><span><b>${t}</b>${sb?`<small>${sb}</small>`:''}</span></button>`;
- const alerts=(late?al('#dc2626',late+' '+T('طلبيات متأخرة','commandes en retard'),'',"go('orders')"):'')+(pend&&!late?al('#0ea5c6',pend+' '+T('طلبيات معلّقة','commandes en attente'),'',"go('orders')"):'')
+ const alerts=(webN()?al('#0ea5c6',webN()+' '+T('طلبات جديدة من الموقع','nouvelles commandes du site'),'',"go('web')"):'')+(late?al('#dc2626',late+' '+T('طلبيات متأخرة','commandes en retard'),'',"go('orders')"):'')+(pend&&!late?al('#0ea5c6',pend+' '+T('طلبيات معلّقة','commandes en attente'),'',"go('orders')"):'')
   +low.slice(0,4).map(p=>al(num(p.qty)<=0?'#dc2626':'#f59e0b',esc(p.name),(num(p.qty)<=0?T('نفد','épuisé'):T('منخفض','faible'))+' · '+fmt(p.qty)+' '+esc(p.unit||''),"filt.sf='low';go('stock')")).join('')
   +deb.map(c=>al('#7c3aed',esc(c.shop||c.name),T('دين','dette')+' · '+fmt(c.balance),"go('cust')")).join('');
  return `<div class="pd"><div class="pd-hero"><div><small>${longDay()}</small><h2>${T('مرحبًا','Bonjour')}, ${esc(profile.name)} 👋</h2><span class="pd-chip">${n(td)} ${T('عملية بيع','vente(s)')}</span><span class="pd-chip">${fmt(rev(td))}</span>${dd?`<span class="pd-chip ${pc(rev(td),rev(yd))>=0?'up':'dn'}">${dd.replace(/<[^>]+>/g,'')} ${T('عن أمس','vs hier')}</span>`:''}</div>
@@ -3857,7 +3887,9 @@ th{background:var(--pri2)}
 .mp p{margin:0;padding:12px 14px;font-weight:700;text-align:center}
 .mp-m{position:relative;flex:1;overflow:hidden;touch-action:none;direction:ltr;background:#dfe6ec}
 .mp-m img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none;user-select:none}
-.mp-pin{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-36px 0 0 -18px;pointer-events:none;fill:#c0392b;stroke:#fff;stroke-width:1.5}
+.mp-pin{position:absolute;left:0;top:0;width:44px;height:52px;padding:6px 4px 0;box-sizing:border-box;fill:#c0392b;stroke:#fff;stroke-width:1.5;cursor:grab;touch-action:none;z-index:3;filter:drop-shadow(0 3px 3px #0006);transition:transform .12s}
+.mp-pin.drag{cursor:grabbing;transform:translateY(-8px) scale(1.12)}
+.mp-dot{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#0006;pointer-events:none;z-index:2}
 .mp-z{position:absolute;right:10px;top:10px;display:grid;gap:8px}
 .mp-z button{width:44px;height:44px;border-radius:12px;border:1px solid #0003;background:#fff;color:#0b2239;font-size:22px}
 .mp-c{position:absolute;right:0;bottom:0;background:#fffc;color:#333;font-size:10px;padding:2px 6px}
@@ -3867,29 +3899,40 @@ th{background:var(--pri2)}
 function mapPick(){
   const rd=v=>{const m=String(v||'').match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);return m?[+m[1],+m[2]]:null};
   const own=rd($('cl').value),near=(S.customers||[]).map(c=>rd(c.loc)).find(Boolean);
-  let [la,ln]=own||near||[34,3],z=own?17:near?14:5,moved=false,last=null,gap=0;
+  let [la,ln]=own||near||[34,3],z=own?17:near?14:5,last=null,gap=0,tot=0,ox=0,oy=0;
+  let pla=la,pln=ln; /* موقع الدبوس (مستقل عن مركز الخريطة) */
   const o=document.createElement('div');o.className='mp';
-  o.innerHTML='<p>حرّك الخريطة حتى يصبح الدبوس فوق المحل</p><div class="mp-m"><div></div><svg class="mp-pin" viewBox="0 0 24 24"><path d="M12 23S4 14.500 4 9a8 8 0 0116 0c0 5.500-8 14-8 14z"/></svg><div class="mp-z"><button type="button">+</button><button type="button">−</button><button type="button">◎</button></div><span class="mp-c">© OpenStreetMap</span></div><div class="mp-a"><button type="button" class="b">تأكيد الموقع</button><button type="button" class="b s">إلغاء</button></div>';
+  o.innerHTML='<p>اسحب الدبوس الأحمر إلى مكان المحل (أو المس الخريطة لوضعه)</p><div class="mp-m"><div></div><span class="mp-dot"></span><svg class="mp-pin" viewBox="0 0 24 24"><path d="M12 23S4 14.500 4 9a8 8 0 0116 0c0 5.500-8 14-8 14z"/><circle cx="12" cy="9" r="3" fill="#fff" stroke="none"/></svg><div class="mp-z"><button type="button">+</button><button type="button">−</button><button type="button">◎</button></div><span class="mp-c">© OpenStreetMap</span></div><div class="mp-a"><button type="button" class="b">تأكيد الموقع</button><button type="button" class="b s">إلغاء</button></div>';
   document.body.appendChild(o);
-  const m=o.querySelector('.mp-m'),t=m.firstChild,P=new Map();
+  const m=o.querySelector('.mp-m'),t=m.firstChild,pin=o.querySelector('.mp-pin'),dot=o.querySelector('.mp-dot'),P=new Map();
   const size=()=>256*2**z,X=v=>(v+180)/360*size(),Y=v=>{const r=v*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*size()};
-  function draw(){const W=m.clientWidth,H=m.clientHeight,x0=X(ln)-W/2,y0=Y(la)-H/2,n=2**z,keep=new Set();
+  const lnOf=x=>((x/size()*360)%360+360)%360-180,laOf=y=>{const s=size();y=Math.min(s*.999,Math.max(s*.001,y));return Math.atan(Math.sinh(Math.PI*(1-2*y/s)))*180/Math.PI};
+  function draw(){const W=m.clientWidth,H=m.clientHeight,x0=X(ln)-W/2,y0=Y(la)-H/2,n=2**z,keep=new Set();ox=x0;oy=y0;
     for(let x=Math.floor(x0/256);x*256<x0+W;x++)for(let y=Math.floor(y0/256);y*256<y0+H;y++){if(y<0||y>=n)continue;
       const key=z+'/'+((x%n+n)%n)+'/'+y,id=z+'_'+x+'_'+y;keep.add(id);
       let im=t.querySelector('[data-k="'+id+'"]');if(!im){im=new Image();im.dataset.k=id;im.alt='';im.src='https://tile.openstreetmap.org/'+key+'.png';t.appendChild(im)}
       im.style.left=(x*256-x0)+'px';im.style.top=(y*256-y0)+'px'}
-    [...t.children].forEach(c=>{if(!keep.has(c.dataset.k))c.remove()})}
-  function pan(dx,dy){const s=size(),x=X(ln)-dx,y=Math.min(s*.98,Math.max(s*.02,Y(la)-dy));ln=((x/s*360)%360+360)%360-180;la=Math.atan(Math.sinh(Math.PI*(1-2*y/s)))*180/Math.PI;moved=true;draw()}
+    [...t.children].forEach(c=>{if(!keep.has(c.dataset.k))c.remove()});place()}
+  function place(){const px=X(pln)-ox,py=Y(pla)-oy;pin.style.left=(px-22)+'px';pin.style.top=(py-48)+'px';dot.style.left=px+'px';dot.style.top=py+'px'}
+  function pan(dx,dy){const s=size(),x=X(ln)-dx,y=Math.min(s*.98,Math.max(s*.02,Y(la)-dy));ln=lnOf(x);la=laOf(y);draw()}
   const zoom=d=>{z=Math.min(19,Math.max(3,z+d));draw()};
-  const here=()=>navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{if(!o.isConnected)return;la=p.coords.latitude;ln=p.coords.longitude;z=17;draw()},()=>{},{enableHighAccuracy:true,timeout:15000});
-  m.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;m.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];gap=0};
+  const put_=(cx,cy)=>{const r=m.getBoundingClientRect();pln=lnOf(ox+cx-r.left);pla=laOf(oy+cy-r.top);place()};
+  const here=()=>navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{if(!o.isConnected)return;la=pla=p.coords.latitude;ln=pln=p.coords.longitude;z=17;draw()},()=>{},{enableHighAccuracy:true,timeout:15000});
+  /* سحب الدبوس نفسه */
+  pin.onpointerdown=e=>{e.stopPropagation();e.preventDefault();pin.setPointerCapture(e.pointerId);pin.classList.add('drag');
+    const r=m.getBoundingClientRect(),tx=X(pln)-ox+r.left,ty=Y(pla)-oy+r.top;pin._g=[e.clientX-tx,e.clientY-ty]};
+  pin.onpointermove=e=>{if(!pin._g)return;put_(e.clientX-pin._g[0],e.clientY-pin._g[1])};
+  pin.onpointerup=pin.onpointercancel=e=>{pin._g=null;pin.classList.remove('drag')};
+  /* سحب الخريطة / لمسها لوضع الدبوس */
+  m.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;m.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];gap=0;tot=0};
   m.onpointermove=e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);
-    if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(!gap)gap=d;else if(d>gap*1.4){zoom(1);gap=d}else if(d<gap/1.4){zoom(-1);gap=d}return}
-    pan(e.clientX-last[0],e.clientY-last[1]);last=[e.clientX,e.clientY]};
-  m.onpointerup=m.onpointercancel=e=>{P.delete(e.pointerId);const r=[...P.values()][0];if(r)last=r};
+    if(P.size===2){tot=99;const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(!gap)gap=d;else if(d>gap*1.4){zoom(1);gap=d}else if(d<gap/1.4){zoom(-1);gap=d}return}
+    tot+=Math.abs(e.clientX-last[0])+Math.abs(e.clientY-last[1]);pan(e.clientX-last[0],e.clientY-last[1]);last=[e.clientX,e.clientY]};
+  m.onpointerup=e=>{if(P.size===1&&tot<8&&e.target.tagName!=='BUTTON')put_(e.clientX,e.clientY);P.delete(e.pointerId);const r=[...P.values()][0];if(r)last=r};
+  m.onpointercancel=e=>{P.delete(e.pointerId);const r=[...P.values()][0];if(r)last=r};
   const [zi,zo,me_]=o.querySelectorAll('.mp-z button');zi.onclick=()=>zoom(1);zo.onclick=()=>zoom(-1);me_.onclick=here;
   const [ok,no]=o.querySelectorAll('.mp-a button');no.onclick=()=>o.remove();
-  ok.onclick=()=>{const f=$('cl');if(f)f.value=la.toFixed(6)+','+ln.toFixed(6);o.remove()};
+  ok.onclick=()=>{const f=$('cl');if(f)f.value=pla.toFixed(6)+','+pln.toFixed(6);o.remove()};
   draw();if(!own)here();
 }
 </script>
@@ -4277,6 +4320,168 @@ window.loadLast=function(){
   (last.items||[]).forEach(i=>{const inp=document.querySelector('[data-l="'+i.pid+'"]'),p=by('products',i.pid);if(!inp||!p)return;const q=Math.min(num(i.qty),num(p.qty));if(q<num(i.qty))cut++;inp.value=q||''});
   if(cut)toast('بعض الكميات خُفّضت لأن المستودع لا يكفي');
 };
+})();
+</script>
+<style id="v82">
+.pt-card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:12px 0;box-shadow:var(--sh)}
+.pt-sw{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pt-sw b{display:block}
+.pt-sw small{color:var(--mut)}
+.pt-tg{flex:none;width:54px;height:32px;border-radius:999px;border:0;background:var(--bd);position:relative;cursor:pointer;transition:background .2s}
+.pt-tg::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:inset-inline-start .2s}
+.pt-tg.on{background:var(--ok)}
+.pt-tg.on::after{inset-inline-start:26px}
+.pt-r{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--bd);flex-wrap:wrap}
+.pt-r:first-child{border-top:0}
+.pt-r .n{flex:1;min-width:140px}
+.pt-r .n small{display:block;color:var(--mut)}
+.pt-r .bs{display:flex;gap:6px;flex-wrap:wrap}
+.pt-st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;background:var(--okbg);color:var(--ok)}
+.pt-st.p{background:var(--redbg);color:var(--red)}
+.pt-w{background:var(--redbg);color:var(--red);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px}
+.pt-ln{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--bd)}
+.pt-ln:first-of-type{border-top:0}
+.pt-ln .n{flex:1;min-width:0}
+.pt-ln .n small{display:block;color:var(--mut)}
+.pt-ln input{width:84px;text-align:center}
+.pt-ln.x{opacity:.55}
+</style>
+<script>
+/* v82: طلبات الزبائن من الموقع (بوابة الطلب) */
+(function(){
+S.webOrders=S.webOrders||[];S.portalc=S.portalc||[];S.pcfg=S.pcfg||{};S.pcat=S.pcat||null;
+IC.globe='M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z';
+let pq='',_sc=0,_sb=false;
+const WST={new:['جديدة','low'],accepted:['مقبولة','ok'],rejected:['مرفوضة','']};
+const cfgW=()=>S.pcfg||{};
+const entOf=cid=>S.portalc.find(x=>x.cid===cid);
+const hashS=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)+s.length};
+const wtime=o=>{const d=new Date(o.ts||Date.now()),p=n=>String(n).padStart(2,'0');return (o.day||d.toLocaleDateString('en-CA'))+' '+p(d.getHours())+':'+p(d.getMinutes())};
+const wEst=o=>(o.items||[]).reduce((a,i)=>{const p=by('products',i.pid);return a+(p?num(i.q)*num(p.price):0)},0);
+
+/* ---- رابط الموقع ---- */
+window.siteBase=function(){let u=String(cfgW().url||'').trim().replace(/[?#].*$/,'');
+  if(!u){const l=location;if(/^https?:$/.test(l.protocol)&&!/^(localhost$|127\.|10\.|192\.168\.)/.test(l.hostname))u=l.href.replace(/[?#].*$/,'');else return ''}
+  if(/\.[a-z0-9]+$/i.test(u.split('/').pop()))u=u.replace(/[^/]*$/,'');
+  return u.endsWith('/')?u:u+'/'};
+const linkOf=code=>{const b=siteBase();return b?b+'order.html?k='+code:''};
+const genCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>A[x%32]).join('')};
+const fc=c=>String(c).length===8?c.slice(0,4)+'-'+c.slice(4):c;
+
+/* ---- الكتالوج العام ---- */
+const catItems=()=>S.products.filter(p=>p&&p.name).map(p=>({id:p.id,n:String(p.name).slice(0,80),p:num(p.price),u:String(p.unit||'').slice(0,20),c:String(p.cat||'').slice(0,40),a:num(p.qty)>0?1:0,...(p.img?{i:p.img}:{})}));
+window.syncCat=async function(force){
+  if(!isMgr||!cfgW().on||_sb||!S.products.length)return false;
+  const it=catItems(),h=hashS(JSON.stringify(it));
+  if(!force&&((S.pcat&&S.pcat.h===h)||Date.now()-_sc<12000))return false;
+  _sb=true;_sc=Date.now();
+  try{
+    /* الكتالوج مع الصور يُقسَّم إلى أجزاء (cat0, cat1…) كل جزء أقل من ~600 ك.ب، والمستند cat فهرس صغير */
+    const enc=new TextEncoder(),parts=[];let cur=[],sz=0;
+    it.forEach(x=>{const n=enc.encode(JSON.stringify(x)).length;if(cur.length&&sz+n>600000){parts.push(cur);cur=[];sz=0}cur.push(x);sz+=n});
+    if(cur.length||!parts.length)parts.push(cur);
+    const old=(S.pcat&&S.pcat.parts)||0,b=FB.writeBatch(FB.db);
+    parts.forEach((p,j)=>b.set(FB.doc(FB.db,'portal','cat'+j),{items:p}));
+    for(let j=parts.length;j<old;j++)b.delete(FB.doc(FB.db,'portal','cat'+j));
+    const d={h,ts:Date.now(),n:it.length,parts:parts.length};
+    b.set(FB.doc(FB.db,'portal','cat'),d);
+    await b.commit();S.pcat=d;_sb=false;return true}
+  catch(e){_sb=false;return false}};
+setInterval(()=>{try{syncCat()}catch(e){}},15000);
+
+async function savePcfg(patch){const c=S.cfg||{},d={...cfgW(),...patch,name:c.name||'Wadiestock',phone:c.phone||''};
+  await put('portal','cfg',d);S.pcfg=d;return d}
+
+/* ---- إشعار الطلب الجديد ---- */
+window.webAlert=function(l){try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}
+  toast(l.length===1?'طلب جديد من الموقع: '+l[0].shop:l.length+' طلبات جديدة من الموقع')};
+
+/* ---- إدارة الوصول ---- */
+window.portalSub=function(){const n=S.portalc.filter(x=>x.on!==false).length;return cfgW().on?('مفعّل · '+n+' زبون مسموح'):'متوقف'};
+window.portalChip=function(cid){const e=entOf(cid);if(!e)return '';return `<span class="wd-tag">${e.on===false?'🌐 موقوف':'🌐 يطلب من الموقع'}</span>`};
+function portalList(){const q=pq.toLowerCase().trim();
+  const l=[...S.customers].filter(c=>!q||String(c.shop||'').toLowerCase().includes(q)||String(c.owner||'').toLowerCase().includes(q)||String(c.phone||'').includes(q)).sort((a,b)=>{const ea=entOf(a.id)?0:1,eb=entOf(b.id)?0:1;return ea-eb||byName('shop')(a,b)}).slice(0,120);
+  if(!l.length)return empty('لا نتائج');
+  return l.map(c=>{const e=entOf(c.id);
+    const st=e?`<span class="pt-st${e.on===false?' p':''}">${e.on===false?'موقوف':'مسموح'}</span>`:'';
+    const bt=!e?`<button class="b sm" onclick="portalGrant('${c.id}')">منح الإذن</button>`
+      :e.on===false?`<button class="b sm" onclick="portalSet('${e.id}',true)">تفعيل</button><button class="b s sm" onclick="portalRevoke('${e.id}')">حذف الرمز</button>`
+      :`<button class="b sm" onclick="portalCopy('${e.id}')">نسخ الرابط</button><button class="b s sm" onclick="portalShare('${e.id}')">${ic('share')}<span>واتساب</span></button><button class="b s sm" onclick="portalRegenM('${e.id}')">تغيير الرمز</button><button class="b s sm" onclick="portalSet('${e.id}',false)">إيقاف</button>`;
+    const cd=e?`<small>رمز الدخول: <b dir="ltr" style="cursor:pointer;letter-spacing:1px" onclick="portalCode('${e.id}')">${esc(fc(e.id))}</b> · اضغط للنسخ</small>`:'';
+    return `<div class="pt-r"><div class="n"><b>${esc(c.shop)}</b> ${st}<small>${esc(c.owner||'')} ${esc(c.phone||'')}</small>${cd}</div><div class="bs">${bt}</div></div>`}).join('')}
+window.portalM=function(q){if(!isMgr)return;if(typeof q==='string')pq=q;else if(q===undefined&&!document.getElementById('pq'))pq='';
+  const c=cfgW(),on=!!c.on,base=siteBase(),cat=S.pcat,n=S.portalc.filter(x=>x.on!==false).length;
+  openM(`${backBtn}<h2>طلبات الزبائن من الموقع</h2>
+  ${S.webErr?'<div class="pt-w">تعذّر الاتصال بالبوابة. انشر قواعد Firestore الجديدة (ملف firestore.rules) ثم أعد فتح التطبيق.</div>':''}
+  <div class="pt-card"><div class="pt-sw"><div><b>تفعيل الطلب من الموقع</b><small>${on?'الزبائن المسموح لهم يستطيعون إرسال الطلبات':'متوقف: لن تعمل أي روابط'}</small></div><button class="pt-tg${on?' on':''}" role="switch" aria-checked="${on}" aria-label="تفعيل الطلب من الموقع" onclick="portalToggle()"></button></div>
+  <label class="chk" style="margin-top:12px"><input type="checkbox" ${c.showPrice!==false?'checked':''} onchange="portalOpt('showPrice',this.checked)">إظهار الأسعار للزبون</label>
+  <label class="chk"><input type="checkbox" ${c.hideOut?'checked':''} onchange="portalOpt('hideOut',this.checked)">إخفاء المنتجات غير المتوفرة (بدل إظهارها «غير متوفر»)</label></div>
+  <div class="pt-card"><b>رابط موقعك</b><small class="mut" style="display:block;margin-bottom:6px">${base?'يُستعمل لبناء روابط الزبائن. عدّله إن كان مختلفًا.':'اكتب رابط موقعك المنشور (مثال: https://اسمك.web.app) لأن التطبيق لا يعرفه تلقائيًا.'}</small><input id="pu" type="url" dir="ltr" placeholder="https://example.web.app" value="${esc(c.url||base)}" onchange="portalUrl(this.value)"></div>
+  <div class="pt-card"><div class="pt-sw"><div><b>كتالوج الزبائن</b><small>${cat?cat.n+' منتج · آخر نشر '+esc(wtime({ts:cat.ts})):'لم يُنشر بعد'}</small></div><button class="b s sm" onclick="portalPub()">نشر الآن</button></div><small class="mut" style="display:block;margin-top:8px">يتحدّث الكتالوج تلقائيًا (الأسماء والأسعار والتوفر) كلما كان التطبيق مفتوحًا عندك.</small></div>
+  <h3>الزبائن المسموح لهم <span class="tag">${n}</span></h3>
+  <small class="mut" style="display:block;margin-bottom:8px">لكل زبون رمز دخول من 8 خانات يكتبه مرة واحدة في صفحة الطلب (أو يفتح رابطه مباشرة)، ثم تُحفظ جلسته على هاتفه.</small>
+  <input id="pq" type="search" placeholder="ابحث عن زبون" aria-label="بحث" value="${esc(pq)}" oninput="pq_(this.value)">
+  <div class="pt-card" id="pl">${portalList()}</div>`);$('box').className='full';try{document.activeElement.blur()}catch(e){}};
+window.pq_=v=>{pq=v;const e=$('pl');if(e)e.innerHTML=portalList()};
+window.portalToggle=async function(){const on=!cfgW().on;try{await savePcfg({on});if(on)syncCat(true);toast(on?'تم تفعيل الطلب من الموقع':'تم إيقاف الطلب من الموقع');portalM()}catch(e){S.webErr=1;toast('تعذّر الحفظ، انشر قواعد Firestore الجديدة');portalM()}};
+window.portalOpt=async function(k,v){try{await savePcfg({[k]:v})}catch(e){toast('تعذّر الحفظ')}};
+window.portalUrl=async function(v){try{await savePcfg({url:String(v||'').trim()});toast('تم الحفظ');portalM()}catch(e){toast('تعذّر الحفظ')}};
+window.portalPub=async function(){if(!cfgW().on){toast('فعّل الطلب من الموقع أولًا');return}const ok=await syncCat(true);toast(ok?'تم نشر الكتالوج':'تعذّر النشر');portalM()};
+window.portalGrant=async function(cid){const c=by('customers',cid);if(!c)return;const code=genCode(),d={cid,shop:c.shop,on:true,ts:Date.now()};
+  try{await put('portalc',code,d);S.portalc=[...S.portalc.filter(x=>x.id!==code),{id:code,...d}];toast('تم منح الإذن');portalM()}catch(e){S.webErr=1;toast('تعذّر الحفظ، انشر قواعد Firestore الجديدة');portalM()}};
+window.portalSet=async function(code,on){try{await upd('portalc',code,{on});const e=S.portalc.find(x=>x.id===code);if(e)e.on=on;portalM()}catch(e){toast('تعذّر الحفظ')}};
+window.portalRevoke=async function(code){try{await del('portalc',code);S.portalc=S.portalc.filter(x=>x.id!==code);portalM()}catch(e){toast('تعذّر الحذف')}};
+window.portalCopy=async function(code){const l=linkOf(code);if(!l){toast('اكتب رابط موقعك أولًا');return}
+  try{await navigator.clipboard.writeText(l);toast('تم نسخ الرابط')}catch(e){prompt('انسخ الرابط',l)}};
+window.portalShare=function(code){const l=linkOf(code),e=S.portalc.find(x=>x.id===code);if(!l){toast('اكتب رابط موقعك أولًا');return}
+  const c=e&&by('customers',e.cid),cn=(S.cfg&&S.cfg.name)||'Wadiestock';
+  const t=cn+'\nاطلب بضاعتك مباشرة من هنا:\n'+l+'\nرمز الدخول الخاص بك: '+fc(code)+'\n(يمكنك تثبيته على هاتفك من زر «تثبيت التطبيق» في الصفحة)';let ph=String((c&&c.phone)||'').replace(/\D/g,'');if(ph.startsWith('0'))ph='213'+ph.slice(1);
+  window.open('https://wa.me/'+(ph||'')+'?text='+encodeURIComponent(t),'_blank')};
+window.portalCode=async function(code){try{await navigator.clipboard.writeText(fc(code));toast('تم نسخ الرمز')}catch(e){prompt('الرمز',fc(code))}};
+window.portalRegenM=function(code){const e=S.portalc.find(x=>x.id===code);if(!e)return;
+  openM(`<div class="dlg"><span class="dic">${ic('warn')}</span><h2>تغيير الرمز</h2><p><b>${esc(e.shop||'')}</b></p><p>سيتوقف الرمز الحالي والرابط القديم فورًا، وسيحتاج الزبون إلى الرمز الجديد.</p></div><p class="row acts"><button class="b" onclick="portalRegen('${code}')">نعم، غيّر الرمز</button><button class="b s" onclick="closeM()">رجوع</button></p>`)};
+window.portalRegen=async function(code){const e=S.portalc.find(x=>x.id===code);if(!e)return;closeM();const nc=genCode(),d={cid:e.cid,shop:e.shop,on:e.on!==false,ts:Date.now()};
+  try{await put('portalc',nc,d);await del('portalc',code);S.portalc=[...S.portalc.filter(x=>x.id!==code&&x.id!==nc),{id:nc,...d}];toast('تم تغيير الرمز: '+fc(nc));portalM()}catch(x){toast('تعذّر الحفظ')}};
+
+/* ---- تبويب طلبات الموقع ---- */
+V.web=function(){const st=filt.ws||'new',all=S.webOrders,n=all.filter(o=>o.status==='new').length;
+  const l=all.filter(o=>st==='all'||o.status===st).sort((a,b)=>st==='new'?a.ts-b.ts:b.ts-a.ts);
+  const card=o=>{const nw=o.status==='new',est=wEst(o),c=by('customers',o.cid);
+    return `<div class="wd-e"><div class="wd-h">${wdAv(o.shop)}<div class="wd-t"><b>${esc(o.shop)}</b><small>${esc(wtime(o))} · ${fmt(est)}</small></div><span class="chip ${WST[o.status]?WST[o.status][1]:''}">${WST[o.status]?WST[o.status][0]:esc(o.status)}</span></div>
+    <div class="wd-meta">${(o.items||[]).map(i=>`<span class="wd-tag">${esc(i.n)} × ${fmt(i.q)}</span>`).join('')}</div>
+    ${o.note?`<small class="mut">${esc(o.note)}</small>`:''}${o.phone?`<small class="mut" dir="ltr"> ${esc(o.phone)}</small>`:''}
+    <div class="wd-a">${nw?`<button class="b sm wd-main" onclick="acceptM('${o.id}')">${ic('chk')}<span>قبول وتحويل لطلبية</span></button><button class="b s sm" onclick="rejectM('${o.id}')">${ic('x')}<span>رفض</span></button>`:''}${o.orderId&&by('orders',o.orderId)?`<button class="b s sm" onclick="orderSlipM('${o.orderId}')">${ic('order')}<span>الطلبية</span></button>`:''}${(o.phone||(c&&c.phone))?`<a class="b s sm" href="tel:${esc(o.phone||c.phone)}">${ic('phone')}<span>اتصال</span></a>`:''}</div></div>`};
+  return wdHead('طلبات الموقع',n,'إدارة الوصول','portalM()')
+   +(S.webErr?'<div class="pt-w">تعذّر تحميل الطلبات. انشر قواعد Firestore الجديدة (ملف firestore.rules).</div>':'')
+   +(!cfgW().on&&!S.webErr?`<div class="pt-w" style="background:var(--pri2);color:var(--tx)">الطلب من الموقع متوقف. <button class="b sm" onclick="portalM()">إدارة الوصول</button></div>`:'')
+   +wdStats([['جديدة',n,n?'low':''],['مقبولة',all.filter(o=>o.status==='accepted').length],['مرفوضة',all.filter(o=>o.status==='rejected').length]])
+   +`<div class="wd-f"><div class="chips">${[['new','جديدة'],['accepted','مقبولة'],['rejected','مرفوضة'],['all','الكل']].map(c=>`<button class="${st===c[0]?'on':''}" onclick="filt.ws='${c[0]}';render()">${c[1]}</button>`).join('')}</div></div>`
+   +(l.slice(0,100).map(card).join('')||`<div class="card">${empty(st==='new'?'لا طلبات جديدة':'لا طلبات')}</div>`)};
+
+window.acceptM=function(id){const o=by('webOrders',id);if(!o||o.status!=='new'){toast('تمت معالجة هذا الطلب');return}
+  const c=by('customers',o.cid);if(!c){toast('الزبون محذوف من التطبيق');return}
+  const rows=(o.items||[]).map(i=>{const p=by('products',i.pid);
+    return p?`<div class="pt-ln"><div class="n"><b>${esc(p.name)}</b><small>${fmt(p.price)} دج · في المستودع ${fmt(p.qty)} ${esc(p.unit||'')}${num(i.q)>num(p.qty)?' <span class="low">· الكمية أكبر من المخزون</span>':''}</small></div><input type="number" inputmode="decimal" min="0" value="${num(i.q)}" data-w="${esc(i.pid)}" aria-label="${esc(p.name)}" oninput="acalc()"></div>`
+      :`<div class="pt-ln x"><div class="n"><b>${esc(i.n)}</b><small>منتج غير موجود (سيُتجاهل)</small></div></div>`}).join('');
+  openM(`<h2>قبول الطلب</h2><p><b>${esc(o.shop)}</b><br><small class="mut">${esc(wtime(o))}</small></p>${rows}${o.note?`<p class="mut">${esc(o.note)}</p>`:''}${fld('wdl','تاريخ التسليم',tomorrow(),'date')}<div class="sumline" style="margin:10px 0"><span>الإجمالي</span><b id="wtot">0</b></div><p class="row acts"><button class="b" id="wok" onclick="doAccept('${id}')">${ic('chk')}تأكيد وإنشاء الطلبية</button><button class="b s" onclick="closeM()">رجوع</button></p>`);
+  $('box').className='full';acalc()};
+window.acalc=function(){let t=0;document.querySelectorAll('[data-w]').forEach(i=>{const p=by('products',i.dataset.w);if(p)t+=Math.max(0,num(i.value))*num(p.price)});if($('wtot'))$('wtot').textContent=fmt(t)+' دج'};
+window.doAccept=async function(id){if(saving)return;const w=by('webOrders',id),c=w&&by('customers',w.cid);if(!w||!c||w.status!=='new')return;
+  const d=g('wdl');if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d<today()){toast('اختر تاريخ تسليم صحيحًا');return}
+  const items=[...document.querySelectorAll('[data-w]')].map(i=>({p:by('products',i.dataset.w),q:Math.max(0,num(i.value))})).filter(x=>x.p&&x.q>0).map(x=>({pid:x.p.id,name:x.p.name,qty:x.q,price:num(x.p.price)}));
+  if(!items.length){toast('لا توجد كميات صالحة');return}
+  saving=true;const b0=$('wok');b0.disabled=true;b0.classList.add('ld');
+  const total=items.reduce((a,x)=>a+x.qty*x.price,0),rd=(by('routes',c.route)||{}).dist||'',deliv=rd&&dmode(by('distributors',rd))!=='pre'?rd:'';
+  const oid=uid(),o={dist:rd,deliv,cust:c.id,custName:c.shop,route:c.route||'',items,total,day:today(),delivDay:d,status:'pending',ts:Date.now(),note:['طلب من الموقع',w.note,w.phone].filter(Boolean).join(' · '),src:'web',web:id};
+  try{const b=FB.writeBatch(FB.db);b.set(FB.doc(FB.db,'orders',oid),o);b.update(FB.doc(FB.db,'webOrders',id),{status:'accepted',orderId:oid,acTs:Date.now()});await commit(b);
+    const x=S.webOrders.find(y=>y.id===id);if(x){x.status='accepted';x.orderId=oid}closeM();toast('تم تحويل الطلب إلى طلبية');render()}
+  catch(e){toast('تعذّر الحفظ، انشر قواعد Firestore الجديدة');if($('wok')){$('wok').disabled=false;$('wok').classList.remove('ld')}}
+  saving=false};
+window.rejectM=function(id){const o=by('webOrders',id);if(!o)return;
+  openM(`<div class="dlg"><span class="dic">${ic('warn')}</span><h2>رفض الطلب</h2><p><b>${esc(o.shop)}</b></p><p>سيُوسَم الطلب «مرفوض» ولن تُنشأ طلبية.</p></div><p class="row acts"><button class="b r" onclick="doReject('${id}')">نعم، ارفض</button><button class="b s" onclick="closeM()">رجوع</button></p>`)};
+window.doReject=async function(id){closeM();try{await upd('webOrders',id,{status:'rejected',acTs:Date.now()});const x=S.webOrders.find(y=>y.id===id);if(x)x.status='rejected';toast('تم رفض الطلب');render()}catch(e){toast('تعذّر الحفظ')}};
+
+window.portalOne=function(cid){const c=by('customers',cid);portalM(c?c.shop:'')};
 })();
 </script>
 </body>
