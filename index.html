@@ -235,6 +235,7 @@ select{-webkit-appearance:none;appearance:none;padding-inline-end:38px;backgroun
 @media print{#splash{display:none!important}}
 .kr{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}.kr>div{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:4px;border-inline-start:4px solid var(--acc)}.kr>div.low{border-inline-start-color:var(--red)}.kr>div.ok{border-inline-start-color:var(--ok)}.kr span{font-size:12px;color:var(--mut)}.kr b{font-size:18px}.kr b.low{color:var(--red)}.kr b.ok{color:var(--ok)}.cb{margin:10px 0}.cb .t{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;gap:8px}.cb small{color:var(--mut);font-weight:400}.card>select{width:100%;margin:6px 0}
 .rk{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}.rk:last-child{border-bottom:0}.rk .no{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pri2);font-weight:700;flex:none}.rk .g1{background:#f5c542;color:#4a3500}.rk .g2{background:#cfd6df;color:#2b3440}.rk .g3{background:#e0a878;color:#4a2a10}.rk .n{flex:1;min-width:0}.rk .n small{color:var(--mut);display:block}.rk>b{white-space:nowrap}
+header .ic.lo{background:#dc2626;border-color:#dc2626;color:#fff}header .ic.lo:active{background:#b91c1c}
 </style>
 <script>try{var c=window.Capacitor;if((c&&c.isNativePlatform&&c.isNativePlatform())||/; wv\)/.test(navigator.userAgent))document.documentElement.classList.add("native");if(document.documentElement.classList.contains("native")||(/Android/.test(navigator.userAgent)&&innerHeight>=screen.height-4))document.documentElement.classList.add("e2e")}catch(e){}</script>
 <style>
@@ -751,7 +752,7 @@ nav .ng{font-style:normal;font-size:11.5px;font-weight:700;color:var(--mut);lett
 </head>
 <body>
 <div id="splash" aria-hidden="true"><img src="icons/icon-512.png" alt=""><b>Wadiestock</b><small>تسيير المخزون والتوزيع</small><i></i></div>
-<header><img src="icons/icon-192.png" class="logo" alt=""><div class="ht"><h1 id="hname" dir="auto">Wadiestock</h1><span id="who"></span></div><button id="lang" class="ic" onclick="toggleLang()" aria-label="Langue"></button><button id="gear" class="ic" onclick="settingsM()" style="display:none" title="الإعدادات" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/></svg></button><button class="ic" onclick="logout()" title="خروج" aria-label="خروج"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9"/></svg></button></header>
+<header><img src="icons/icon-192.png" class="logo" alt=""><div class="ht"><h1 id="hname" dir="auto">Wadiestock</h1><span id="who"></span></div><button id="lang" class="ic" onclick="toggleLang()" aria-label="Langue"></button><button id="gear" class="ic" onclick="settingsM()" style="display:none" title="الإعدادات" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/></svg></button><button class="ic lo" onclick="logout()" title="خروج" aria-label="خروج"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9"/></svg></button></header>
 <div id="net" role="status">لا يوجد اتصال — ستُحفظ عملياتك وتُرسل تلقائيًا عند عودة الإنترنت</div>
 <nav id="nav"></nav>
 <main id="main"><div class="empty"><span class="spin"></span><br>جارٍ التحميل…</div></main>
@@ -1643,7 +1644,227 @@ Firestore Database ← أنشئ قاعدة، ثم Rules والصق القواع�
 لا نشاط بعد|Aucune activité
 المسلَّم {} · الفارق {}|Remis {} · Écart {}
 نفس حمولة آخر تحميل|Même chargement que le dernier
-بعض الكميات خُفّضت لأن المستودع لا يكفي|Certaines quantités ont été réduites : stock insuffisant`.split('\n').map(l=>l.split('|'));
+بعض الكميات خُفّضت لأن المستودع لا يكفي|Certaines quantités ont été réduites : stock insuffisant
+الرئيسية|Accueil
+البيع|Vente
+عن أمس|vs hier
+عن اليوم السابق|vs jour précédent
+عن الأسبوع السابق|vs semaine précédente
++ ابدأ بإضافة موزع|+ Ajouter un distributeur
+مرحبًا بك في Wadiestock|Bienvenue dans Wadiestock
+طلبات جديدة من الموقع|Nouvelles commandes du site
+عرض الكل ({})|Voir tout ({})
+طلبيات معلّقة ({} متأخرة)|Commandes en attente ({} en retard)
+طلبيات معلّقة|Commandes en attente
+طلبات الموقع|Commandes du site
+إضافة طلبية|Ajouter une commande
+تجهيز طلبية|Préparer une commande
+تجهيز الطلبيات|Préparation des commandes
+الكميات المطلوبة|Quantités demandées
+لا توجد طلبيات للتسليم|Aucune commande à livrer
+رقم الإصدار|Numéro de version
+طلبات الزبائن من الموقع|Commandes clients depuis le site
+البيانات|Données
+نسخة احتياطية كاملة|Sauvegarde complète
+تصدير جداول (Excel)|Exporter des tableaux (Excel)
+المنتجات والزبائن والفواتير|Produits, clients et factures
+استيراد بيانات|Importer des données
+استعادة نسخة أو منتجات وزبائن من CSV|Restaurer une sauvegarde ou importer produits et clients depuis un CSV
+مفعّل · {} زبون مسموح|Activé · {} client(s) autorisé(s)
+متوقف|Désactivé
+ينتهي اشتراكك خلال {} يومًا.|Votre abonnement expire dans {} jour(s).
+(بقي {} يومًا)|({} jour(s) restant(s))
+تمت زيارة {} من {}|{} visité(s) sur {}
+{} أصناف · {}|{} article(s) · {}
+{} فاتورة · {} زبون · {} وحدة · {}% من المبيعات|{} facture(s) · {} client(s) · {} unité(s) · {}% des ventes
+{} فاتورة · {} وحدة · آخر شراء {}|{} facture(s) · {} unité(s) · dernier achat {}
+{} قطعة · {} منتج|{} pièce(s) · {} produit(s)
+{} دج|{} DA
+دج|DA
+الحد الأدنى {}|Minimum {}
+الحد الأدنى|Minimum
+الشراء {} · الهامش {}% · الربح {}|Achat {} · Marge {}% · Bénéfice {}
+الشراء|Achat
+الربح|Bénéfice
+الهامش|Marge
+يوم الزيارة: {}|Jour de visite : {}
+مرتجع من {}|Retour de {}
+تسليم طلبية إلى {}|Livraison de commande à {}
+بيع إلى {}|Vente à {}
+تحصيل من {}|Encaissement de {}
+متوفر: {}|Disponible : {}
+القطعة|Pièce
+لا منتجات بعد|Aucun produit pour l’instant
++ إضافة للسلة|+ Ajouter au panier
+اختيار الزبون|Choisir le client
+اختيار زبون|Choisir un client
+تغيير الزبون|Changer le client
+بيع نقدي|Vente comptant
+بيع جديد|Nouvelle vente
+تفريغ|Vider
+دين|Dette
+المتبقي|Reste
+المدفوع:|Payé :
+المبلغ المدفوع|Montant payé
+الدين الإجمالي|Dette totale
+محاسبة|Comptabilité
+المُسترجع نقدًا:|Remboursé en espèces :
+قيمة المرتجع:|Valeur du retour :
+الدين بعد التحصيل:|Dette après encaissement :
+تسديد كامل الدين ({})|Régler toute la dette ({})
+آخر ظهور {}|Dernière position à {}
+جاري تشغيل التتبع…|Démarrage du suivi…
+جاري تجهيز القارئ…|Préparation du lecteur…
+الموقع|Position
+المحل|Magasin
+المالك|Propriétaire
+الرمز|Code
+اسحب الدبوس الأحمر إلى مكان المحل (أو المس الخريطة لوضعه)|Faites glisser l’épingle rouge sur l’emplacement du magasin (ou touchez la carte pour la placer)
+جديدة|Nouvelles
+مقبولة|Acceptées
+مرفوضة|Refusées
+🌐 موقوف|🌐 Suspendu
+🌐 يطلب من الموقع|🌐 Commande depuis le site
+لا نتائج|Aucun résultat
+مسموح|Autorisé
+منح الإذن|Autoriser
+حذف الرمز|Supprimer le code
+نسخ الرابط|Copier le lien
+انسخ الرابط|Copier le lien
+واتساب|WhatsApp
+تغيير الرمز|Changer le code
+رمز الدخول:|Code d’accès :
+· اضغط للنسخ|· Appuyez pour copier
+تعذّر الاتصال بالبوابة. انشر قواعد Firestore الجديدة (ملف firestore.rules) ثم أعد فتح التطبيق.|Connexion au portail impossible. Publiez les nouvelles règles Firestore (fichier firestore.rules) puis rouvrez l’application.
+تفعيل الطلب من الموقع|Activer la commande depuis le site
+الزبائن المسموح لهم يستطيعون إرسال الطلبات|Les clients autorisés peuvent envoyer des commandes
+متوقف: لن تعمل أي روابط|Désactivé : aucun lien ne fonctionnera
+إظهار الأسعار للزبون|Afficher les prix au client
+إخفاء المنتجات غير المتوفرة (بدل إظهارها «غير متوفر»)|Masquer les produits indisponibles (au lieu d’afficher « indisponible »)
+رابط موقعك|Lien de votre site
+يُستعمل لبناء روابط الزبائن. عدّله إن كان مختلفًا.|Sert à construire les liens clients. Modifiez-le s’il est différent.
+اكتب رابط موقعك المنشور (مثال: https://اسمك.web.app) لأن التطبيق لا يعرفه تلقائيًا.|Saisissez l’adresse de votre site publié (ex. https://votrenom.web.app) : l’application ne la connaît pas automatiquement.
+كتالوج الزبائن|Catalogue clients
+{} منتج · آخر نشر {}|{} produit(s) · dernière publication {}
+لم يُنشر بعد|Pas encore publié
+نشر الآن|Publier maintenant
+يتحدّث الكتالوج تلقائيًا (الأسماء والأسعار والتوفر) كلما كان التطبيق مفتوحًا عندك.|Le catalogue se met à jour automatiquement (noms, prix, disponibilité) tant que l’application est ouverte chez vous.
+الزبائن المسموح لهم|Clients autorisés
+لكل زبون رمز دخول من 8 خانات يكتبه مرة واحدة في صفحة الطلب (أو يفتح رابطه مباشرة)، ثم تُحفظ جلسته على هاتفه.|Chaque client a un code d’accès à 8 caractères à saisir une seule fois sur la page de commande (ou il ouvre directement son lien) ; sa session est ensuite conservée sur son téléphone.
+تم تفعيل الطلب من الموقع|Commande depuis le site activée
+تم إيقاف الطلب من الموقع|Commande depuis le site désactivée
+تعذّر الحفظ، انشر قواعد Firestore الجديدة|Échec de l’enregistrement, publiez les nouvelles règles Firestore
+فعّل الطلب من الموقع أولًا|Activez d’abord la commande depuis le site
+تم نشر الكتالوج|Catalogue publié
+تعذّر النشر|Échec de la publication
+تم منح الإذن|Autorisation accordée
+اكتب رابط موقعك أولًا|Saisissez d’abord le lien de votre site
+تم نسخ الرابط|Lien copié
+اطلب بضاعتك مباشرة من هنا:|Commandez votre marchandise directement ici :
+رمز الدخول الخاص بك:|Votre code d’accès :
+(يمكنك تثبيته على هاتفك من زر «تثبيت التطبيق» في الصفحة)|(vous pouvez l’installer sur votre téléphone avec le bouton « Installer l’application » de la page)
+تم نسخ الرمز|Code copié
+سيتوقف الرمز الحالي والرابط القديم فورًا، وسيحتاج الزبون إلى الرمز الجديد.|Le code actuel et l’ancien lien cesseront de fonctionner immédiatement ; le client aura besoin du nouveau code.
+نعم، غيّر الرمز|Oui, changer le code
+تم تغيير الرمز:|Code changé :
+قبول وتحويل لطلبية|Accepter et convertir en commande
+رفض|Refuser
+الطلبية|Commande
+إدارة الوصول|Gestion des accès
+الطلب من الموقع متوقف.|La commande depuis le site est désactivée.
+لا طلبات جديدة|Aucune nouvelle commande
+لا طلبات|Aucune commande
+تمت معالجة هذا الطلب|Cette commande a déjà été traitée
+الزبون محذوف من التطبيق|Client supprimé de l’application
+منتج غير موجود (سيُتجاهل)|Produit introuvable (ignoré)
+قبول الطلب|Accepter la commande
+تأكيد وإنشاء الطلبية|Confirmer et créer la commande
+لا توجد كميات صالحة|Aucune quantité valide
+طلب من الموقع|Commande du site
+تم تحويل الطلب إلى طلبية|Commande convertie
+رفض الطلب|Refuser la commande
+سيُوسَم الطلب «مرفوض» ولن تُنشأ طلبية.|La demande sera marquée « refusée » et aucune commande ne sera créée.
+نعم، ارفض|Oui, refuser
+تم رفض الطلب|Commande refusée
+طلب جديد من الموقع:|Nouvelle commande du site :
+· الكمية أكبر من المخزون|· Quantité supérieure au stock
+طلب إلكتروني|Commande en ligne
+المورد|Fournisseur
+— بدون مورد —|— Sans fournisseur —
+بدون مورد|Sans fournisseur
+مورد|Fournisseur
+تاريخ الصلاحية (اختياري)|Date de péremption (facultatif)
+تاريخ صلاحية الدفعة (اختياري)|Date de péremption du lot (facultatif)
+أقرب دفعة تنتهي صلاحيتها|Prochain lot à expirer
+الصلاحية|Péremption
+الصلاحية:|Péremption :
+منتجات منتهية أو تنتهي خلال 30 يومًا (الموجودة في المستودع)|Produits périmés ou expirant sous 30 jours (en dépôt)
+قيمة المنتهية (بسعر الشراء)|Valeur des produits périmés (prix d’achat)
+لا منتجات قريبة الانتهاء|Aucun produit proche de la péremption
+لتسجيل الصلاحية: عدّل المنتج، أو سجّل «+ وارد» مع تاريخ صلاحية الدفعة.|Pour saisir la péremption : modifiez le produit, ou enregistrez une « + Entrée » avec la date de péremption du lot.
+تحميل للموزع|Chargement pour le distributeur
+إرجاع من الموزع|Retour du distributeur
+سجل حركات المخزون|Journal des mouvements de stock
+كل المنتجات|Tous les produits
+دخل|Entrée
+خرج|Sortie
+لا حركات في هذه المدة|Aucun mouvement sur cette période
+يشمل: الشراء، التحميل والإرجاع للموزعين، الوارد والجرد والتعديل اليدوي (المسجّلة ابتداءً من هذا الإصدار).|Comprend : achats, chargements et retours des distributeurs, entrées, inventaires et ajustements manuels (enregistrés à partir de cette version).
+أدوات المخزون|Outils de stock
+قيمة المخزون (شراء)|Valeur du stock (achat)
+قيمة المخزون (بيع)|Valeur du stock (vente)
+تحتاج إعادة شراء|À racheter
+قريبة الانتهاء|Proches de la péremption
+اقتراح الشراء|Suggestion d’achat
+الجرد الفعلي|Inventaire physique
+سجل الحركات|Journal des mouvements
+كل المنتجات فوق حد التنبيه|Tous les produits sont au-dessus du seuil d’alerte
+الكمية المقترحة تُرجع المخزون إلى ضعف حد التنبيه. عدّلها قبل المشاركة.|La quantité suggérée ramène le stock au double du seuil d’alerte. Ajustez-la avant de partager.
+الحالي|Actuel
+· الحد {}|· Seuil {}
+مشاركة القائمة|Partager la liste
+طلب شراء —|Bon d’achat —
+تم نسخ القائمة|Liste copiée
+أدخل الكمية الفعلية للمنتجات التي عددتها فقط؛ الحقول الفارغة لا تتغيّر.|Saisissez la quantité réelle uniquement pour les produits comptés ; les champs vides restent inchangés.
+في النظام|En système
+تسوية الفروقات|Régulariser les écarts
+لا فروقات لتسويتها|Aucun écart à régulariser
+جرد|Inventaire
+حمولة|Chargement
+في المستودع|En dépôt
+مع الموزع|Chez le distributeur
+المرتجعات|Retours
+جارٍ الحساب…|Calcul en cours…
+صافي المبيعات:|Ventes nettes :
+تكلفة البضاعة:|Coût des marchandises :
+هامش الربح:|Marge bénéficiaire :
+المصاريف:|Charges :
+صافي الربح:|Bénéfice net :
+محصَّل:|Encaissé :
+مدفوع للموردين:|Payé aux fournisseurs :
+ديون الزبائن:|Dettes clients :
+ديون الموردين:|Dettes fournisseurs :
+(دوري)|(récurrent)
+· موقوفة|· suspendue
+تعذّر تحميل|Échec du chargement
+غلق يوم {}|Clôture du {}
+وصل غلق يوم {}|Bon de clôture du {}
+غير مغلق|Non clôturé
+الآن|Maintenant
+سجل حمولة|Historique des chargements
+الوصل|Reçu
+عرض الوصل|Voir le reçu
+نعم، احذف|Oui, supprimer
+نفد المخزون:|Rupture de stock :
+هذا الباركود مستعمل للمنتج:|Ce code-barres est déjà utilisé par le produit :
+عجز في البضاعة:|Manque de marchandise :
+زيادة في البضاعة:|Surplus de marchandise :
+حُمّل اليوم:|Chargé aujourd’hui :
+أُرجع اليوم:|Retourné aujourd’hui :
+المبيعات:|Ventes :
+الواجب تسليمه:|À remettre :
+في الشاحنة:|Dans le camion :
+سير عمل اليوم|Déroulement du jour`.split('\n').map(l=>l.split('|'));
 const AR=/[\u0621-\u064A]/,norm=s=>s.replace(/\s+/g,' ').trim(),exact=new Map(),pats=[];
 for(const [a,f] of D){if(a.includes('{}'))pats.push([new RegExp('^'+a.split('{}').map(x=>x.replace(/[.*+?^$()[\]\\|]/g,'\\$&')).join('(.*?)')+'$'),f,a.replace(/\{\}/g,'').length]);else exact.set(a,f)}
 pats.sort((x,y)=>y[2]-x[2]);
@@ -1989,7 +2210,7 @@ const backBtn='<button class="b s sm backb" onclick="settingsM()">رجوع</butt
 const setLang=l=>{if(l!==window.LANG)toggleLang()};
 function settingsM(){const c=S.cfg||{},n=(profile&&profile.name)||'';
   openM(`<h2>الإعدادات</h2><div class="pcard"><span class="pav">${esc(n.slice(0,1))}</span><div class="n"><b>${esc(n)}</b><small>${roleName(profile)}</small><small dir="ltr">${esc(user.email)}</small></div></div>
-  <h4>عام</h4><div class="sgroup">${srow('more','رقم الإصدار','v85','')}${isMgr?srow('cust','معلومات الشركة',esc(c.name||'Wadiestock'),'companyM()'):''}${isMgr?srow('globe','طلبات الزبائن من الموقع',portalSub(),'portalM()'):''}${srow('user','الحساب والأمان','البريد وكلمة السر','accountM()')}${isMgr?srow('lock','كلمة سر الحذف والتعديل',S.pin?'مفعّلة':'غير مفعّلة','pinM()'):''}${ip?srow('stock','تثبيت التطبيق','أضفه إلى الشاشة الرئيسية','installApp()'):''}${isMgr&&lic&&lic.exp?srow('money','الاشتراك',`<span>صالح إلى غاية</span> ${esc(lic.exp)}`,'renewM()'):''}</div>
+  <h4>عام</h4><div class="sgroup">${srow('more','رقم الإصدار','v89','')}${isMgr?srow('cust','معلومات الشركة',esc(c.name||'Wadiestock'),'companyM()'):''}${isMgr?srow('globe','طلبات الزبائن من الموقع',portalSub(),'portalM()'):''}${srow('print',L2('الطابعة','Imprimante'),({a4:'A4',th:'80mm',th58:'58mm'})[lsGet('pf')]||'A4','printerM()')}${srow('user','الحساب والأمان','البريد وكلمة السر','accountM()')}${isMgr?srow('lock','كلمة سر الحذف والتعديل',S.pin?'مفعّلة':'غير مفعّلة','pinM()'):''}${ip?srow('stock','تثبيت التطبيق','أضفه إلى الشاشة الرئيسية','installApp()'):''}${isMgr&&lic&&lic.exp?srow('money','الاشتراك',`<span>صالح إلى غاية</span> ${esc(lic.exp)}`,'renewM()'):''}</div>
   ${isMgr?`<h4>${L2('البيانات','Données')}</h4><div class="sgroup">${srow('share',L2('نسخة احتياطية كاملة','Sauvegarde complète'),bkLast(),'exportBackup()')}${srow('ops',L2('تصدير جداول (Excel)','Export de tableaux (Excel)'),L2('المنتجات والزبائن والفواتير','Produits, clients et factures'),'exportM()')}${srow('plus',L2('استيراد بيانات','Importer des données'),L2('استعادة نسخة أو منتجات وزبائن من CSV','Restaurer une sauvegarde ou importer produits et clients (CSV)'),'importM()')}</div>`:''}
   <h4>المظهر</h4>${seg(lsGet('theme')||'auto',[['auto','تلقائي'],['light','فاتح'],['dark','داكن']],'setTheme')}
   <h4>اللغة</h4>${seg(window.LANG,[['ar','العربية'],['fr','Français']],'setLang')}
@@ -2012,6 +2233,20 @@ async function removePin(){if(!await pinAuth())return;try{await del('settings','
 /* أزرار التعديل تطلب كلمة السر (الإضافة لا تطلبها) */
 addEventListener('DOMContentLoaded',()=>{for(const [n,isEdit] of [['prodM',a=>a[0]],['custM',a=>a[0]],['routeM',a=>a[0]],['permsM',()=>1],['toggleDist',()=>1],['companyM',()=>1]]){const f=window[n];if(f)window[n]=(...a)=>isEdit(a)?needPin('edit',()=>f(...a)):f(...a)}});
 function changeDist(id,el){const v=el.value;el.value=(by('routes',id)||{}).dist||'';needPin('edit',()=>upd('routes',id,{dist:v}).catch(()=>toast('تعذّر الحفظ')))}
+function printerM(){const pf=lsGet('pf')==='th'||lsGet('pf')==='th58'?lsGet('pf'):'a4',ft=lsGet('pfont')==='lg'?'lg':'n',sg=lsGet('psig')||'auto';
+  openM(`${backBtn}<h2>${L2('إعدادات الطابعة','Paramètres d’impression')}</h2><div class="pcfg">
+  <h4>${L2('حجم الورق','Format du papier')}</h4>${seg(pf,[['a4','A4'],['th','80mm'],['th58','58mm']],'prPf')}
+  <p class="mut">${L2('A4: طابعة عادية · 80mm و 58mm: طابعة وصولات حرارية','A4 : imprimante classique · 80mm et 58mm : imprimante thermique de tickets')}</p>
+  <h4>${L2('حجم الخط (الوصل الحراري)','Taille du texte (ticket thermique)')}</h4>${seg(ft,[['n',L2('عادي','Normal')],['lg',L2('كبير','Grand')]],'prFont')}
+  <h4>${L2('خانة التوقيع','Zone de signature')}</h4>${seg(sg,[['auto',L2('تلقائي','Auto')],['1',L2('إظهار','Afficher')],['0',L2('إخفاء','Masquer')]],'prSig')}
+  <p class="mut">${L2('تلقائي: تظهر في A4 وتُخفى في الوصل الحراري.','Auto : visible en A4, masquée sur ticket thermique.')}</p>
+  <h4>${L2('رسالة أسفل الفاتورة','Message en bas de facture')}</h4><p class="mut">${isMgr?L2('تُعدَّل من «معلومات الشركة».','À modifier dans « Informations de l’entreprise ».'):L2('يحدّدها المدير.','Définie par le gérant.')}</p>
+  <p class="mut">${L2('هذه الإعدادات محفوظة على هذا الجهاز فقط.','Ces réglages sont enregistrés sur cet appareil uniquement.')}</p>
+  <button class="b" style="width:100%;margin-top:18px;min-height:48px" onclick="printTest()">${ic('print')} ${L2('معاينة وطباعة وصل تجريبي','Aperçu et ticket de test')}</button></div>`);$('box').className='full'}
+window.printerM=printerM;
+window.prPf=v=>prSet('pf',v);window.prFont=v=>prSet('pfont',v);window.prSig=v=>prSet('psig',v);
+window.prSet=(k,v)=>{lsSet(k,v==='auto'?'':v);if(window.applyPF)applyPF();printerM()};
+window.printTest=()=>{const d=new Date().toLocaleDateString('en-CA');invoiceM({type:'sale',id:'test0000',day:d,ts:Date.now(),custName:L2('زبون تجريبي','Client test'),dist:user.uid,items:[{name:L2('منتج تجريبي أ','Produit test A'),qty:2,price:150},{name:L2('منتج تجريبي ب','Produit test B'),qty:1,price:480}],total:780,paid:500,bal:280},0)};
 function companyM(){if(!isMgr)return;const c=S.cfg||{};openM(`${backBtn}<h2>معلومات الشركة</h2>${fld('sn','اسم الشركة',c.name)}${fld('sp','الهاتف',c.phone,'tel')}${fld('sa','العنوان',c.address)}${fld('sf','رسالة أسفل الفاتورة (اختياري)',c.footer)}${acts('saveSettings()')}`);$('box').className='full'}
 async function saveSettings(){try{const d={name:g('sn'),phone:g('sp'),address:g('sa'),footer:g('sf')};await put('settings','main',d);S.cfg=d;toast('تم الحفظ');settingsM()}catch(e){toast('تعذّر الحفظ')}}
 function logout(){openM(`<div class="dlg"><span class="dic">${ic('warn')}</span><h2>تأكيد الخروج</h2><p><b>هل تريد تسجيل الخروج؟</b></p><p>ستحتاج إلى البريد وكلمة السر للدخول من جديد.</p></div><p class="row acts"><button class="b r" onclick="doLogout()">نعم، خروج</button><button class="b s" onclick="closeM()">إلغاء</button></p>`)}
@@ -3118,7 +3353,17 @@ body.pf-th #box.rcpt{max-width:340px}
  body.pf-th .imeta{grid-template-columns:1fr;gap:3px}
  body.pf-th .imeta>div{flex-direction:row;justify-content:space-between;gap:8px}
  body.pf-th .isig{display:none}
+ body.pf-th.sig-show .isig{display:flex}
+ body.pf-th.sig-show .isig>div{min-height:34px}
+ body.sig-hide .isig{display:none!important}
+ body.pf-th.ps-lg #box.rcpt{font-size:13.5px}
+ body.pf-58 #box.rcpt{max-width:54mm!important;font-size:10px}
+ body.pf-58 #box.rcpt>h2{font-size:15px}
+ body.pf-58.ps-lg #box.rcpt{font-size:12px}
+ body.pf-58 .itab th,body.pf-58 .itab td{padding:3px 2px;font-size:inherit}
 }
+body.pf-58 #box.rcpt{max-width:260px}
+.pcfg{margin:6px 0 0}.pcfg h4{margin:16px 0 6px}.pcfg p.mut{font-size:12.5px;margin:6px 0 0}
 </style>
 <script>
 /* v44: تطوير الفواتير والوصولات + تصدير واستيراد البيانات */
@@ -3132,13 +3377,15 @@ const dn=id=>{const d=by('distributors',id)||by('removed',id);return d?d.name:''
 const rn=id=>{const r=by('routes',id);return r?r.name:''};
 
 /* ================= الفواتير والوصولات ================= */
-const PF=()=>lsGet('pf')==='th'?'th':'a4';
+const PF=()=>{const v=lsGet('pf');return v==='th'||v==='th58'?v:'a4'};window.PF=PF;
 function applyPF(){
-  document.body.classList.toggle('pf-th',PF()==='th');
+  document.body.classList.toggle('pf-th',PF()!=='a4');document.body.classList.toggle('pf-58',PF()==='th58');
+  document.body.classList.toggle('ps-lg',lsGet('pfont')==='lg');
+  document.body.classList.toggle('sig-show',lsGet('psig')==='1');document.body.classList.toggle('sig-hide',lsGet('psig')==='0');
   let s=document.getElementById('pfs');if(!s){s=document.createElement('style');s.id='pfs';document.head.appendChild(s)}
-  s.textContent=PF()==='th'?'@page{size:80mm auto;margin:3mm}':'@page{size:A4;margin:12mm}';
+  s.textContent=PF()==='th'?'@page{size:80mm auto;margin:3mm}':PF()==='th58'?'@page{size:58mm auto;margin:2mm}':'@page{size:A4;margin:12mm}';
 }
-window.setPF=v=>{lsSet('pf',v);applyPF();document.querySelectorAll('#pfseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
+window.applyPF=applyPF;window.setPF=v=>{lsSet('pf',v);applyPF();document.querySelectorAll('#pfseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
 /* رقم الفاتورة: حرف النوع + التاريخ + 4 أحرف من المعرّف (ثابت ويُحسب للفواتير القديمة أيضًا) */
 window.invNo=o=>(o.type==='return'?'R':o.type==='payment'?'C':'F')+'-'+E(o.day).replace(/-/g,'').slice(2)+'-'+E(o.id).slice(0,4).toUpperCase();
 
@@ -3160,7 +3407,7 @@ ${sale?`<div class="tw"><table class="itab"><tr><th>#</th><th>${T('المنتج'
 ${ret&&o.good===false?`<p class="mut">${T('بضاعة تالفة (لا تعود للمخزون)','Marchandise endommagée (non remise en stock)')}</p>`:''}${o.note?`<p class="mut">${esc(o.note)}</p>`:''}
 ${st?`<span class="istat ${st[0]}">${st[1]}</span>`:''}${cf.footer?`<p style="text-align:center">${esc(cf.footer)}</p>`:''}
 <div class="isig"><div>${T('توقيع البائع','Signature du vendeur')}</div><div>${T('توقيع الزبون','Signature du client')}</div></div>
-<div class="noprint"><div class="seg" id="pfseg"><button data-v="a4" class="${PF()==='a4'?'on':''}" onclick="setPF('a4')">A4</button><button data-v="th" class="${PF()==='th'?'on':''}" onclick="setPF('th')">${T('وصل حراري 80mm','Ticket thermique 80mm')}</button></div></div>
+<div class="noprint"><div class="seg" id="pfseg"><button data-v="a4" class="${PF()==='a4'?'on':''}" onclick="setPF('a4')">A4</button><button data-v="th" class="${PF()==='th'?'on':''}" onclick="setPF('th')">${T('حراري 80mm','Thermique 80mm')}</button><button data-v="th58" class="${PF()==='th58'?'on':''}" onclick="setPF('th58')">${T('حراري 58mm','Thermique 58mm')}</button></div></div>
 <p class="row noprint" style="flex-wrap:wrap"><button class="b" onclick="doPrint()">${ic('print')} ${T('طباعة','Imprimer')}</button><button class="b s" onclick="shareInv()">${ic('share')} ${T('مشاركة','Partager')}</button>${back?`<button class="b s" onclick="showAcc()">${T('رجوع','Retour')}</button>`:''}<button class="b s" onclick="closeM()">${T('إغلاق','Fermer')}</button></p>`);
   $('box').classList.add('rcpt');applyPF();
 };
@@ -4098,14 +4345,24 @@ async function pdfBlob(cv,thermal){
 }
 
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+/* مشاركة أصلية داخل تطبيق الأندرويد (Capacitor): تتطلب إضافتي Filesystem و Share */
+async function capShare(blob,name,title){
+  const C=window.Capacitor,P=C&&C.Plugins;if(!P||!P.Filesystem||!P.Share)return false;
+  const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+  const w=await P.Filesystem.writeFile({path:name,data:b64,directory:'CACHE'});
+  try{await P.Share.share({title:title||name,text:title||'',url:w.uri,dialogTitle:title||name})}catch(e){if(!/cancel/i.test(String(e&&(e.message||e))))throw e}
+  return true;
+}
 async function shareFile(blob,name,mime,cap){
   const f=new File([blob],name,{type:mime});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share(cap?{files:[f],title:cap,text:cap}:{files:[f],title:name});return 'shared'}}
   catch(e){if(e&&e.name==='AbortError')return 'abort'}
+  try{if(await capShare(blob,name,cap))return 'shared'}catch(e){console.error(e)}
   return 'unsupported';
 }
 
 /* ---------- مشاركة الوصل كصورة ---------- */
+const shareInvText=window.shareInv;
 window.shareInv=async function(){
   const o=window.lastInv||lastInv;if(!o)return;
   try{
@@ -4115,13 +4372,10 @@ window.shareInv=async function(){
     const cap=((S.cfg&&S.cfg.name)||'Wadiestock')+' · '+(sale?(ret?T('وصل مرتجع','Bon de retour'):T('فاتورة','Facture')):T('وصل تحصيل','Reçu'))+' '+no;
     const r=await shareFile(blob,no+'.png','image/png',cap);
     if(r!=='unsupported')return;
-    /* متصفح الحاسوب: انسخ الصورة وافتح محادثة واتساب */
-    let copied=false;try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);copied=true}catch(e){}
-    if(!copied)dl(blob,no+'.png');
-    const c=by('customers',o.cust);let ph=E(c&&c.phone).replace(/\D/g,'');if(ph.startsWith('0'))ph='213'+ph.slice(1);
-    window.open('https://wa.me/'+(ph||''),'_blank');
-    toast(copied?T('تم نسخ الوصل كصورة، الصقه في واتساب','Reçu copié en image, collez-le dans WhatsApp'):T('تم تنزيل صورة الوصل، أرفقها في واتساب','Image du reçu téléchargée, joignez-la dans WhatsApp'));
-  }catch(e){console.error(e);toast(T('تعذّر إنشاء صورة الوصل','Impossible de créer l’image du reçu'))}
+    /* لا مشاركة ملفات هنا (WebView بدون إضافات): نرسل الوصل كاملًا كنص منسّق إلى واتساب الزبون مباشرة */
+    shareInvText();
+    toast(T('تم فتح واتساب بنص الوصل الكامل','WhatsApp ouvert avec le reçu complet'));
+  }catch(e){console.error(e);try{shareInvText()}catch(_){toast(T('تعذّر إرسال الوصل','Impossible d’envoyer le reçu'))}}
 };
 
 /* ---------- لقطة لأي نافذة (احتياط للطباعة داخل التطبيق) ---------- */
@@ -4140,17 +4394,22 @@ async function boxCanvas(){
 const nativePrintOld=window.doPrint;
 window.doPrint=async function(){
   if(!(typeof isNativeApp==='function'&&isNativeApp())){return window.print()}
-  /* داخل تطبيق الأندرويد: window.print لا يعرض شيئًا، لذلك نُنشئ PDF للوصل ونفتح قائمة المشاركة (طباعة / حفظ / فتح) */
+  /* داخل تطبيق الأندرويد: 1) الطباعة الأصلية إن وُجدت  2) PDF عبر قائمة المشاركة (طباعة / حفظ / فتح)  3) نص الوصل */
   try{
+    const NP=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.NativePrint;
+    if(NP&&NP.print){try{await NP.print();return}catch(_){}}
     toast(T('جارٍ تجهيز الوصل للطباعة…','Préparation du reçu…'));
     const inv=document.querySelector('#box .imeta')&&(window.lastInv||lastInv);
     const cv=inv?await rcptCanvas(inv):await boxCanvas();
     const th=lsGet('pf')==='th',pdf=await pdfBlob(cv,th),name=(inv&&inv.id?invNo(inv):'wadiestock')+'.pdf';
     const r=await shareFile(pdf,name,'application/pdf');
-    if(r==='unsupported'){dl(pdf,name);toast(T('تم حفظ ملف PDF للطباعة','PDF enregistré pour impression'))}
+    if(r==='unsupported'){
+      /* ما من وسيلة لفتح الطباعة أو المشاركة: أخبر المستخدم بدل رسالة "تم الحفظ" الخاطئة */
+      toast(T('الطباعة تحتاج تحديث التطبيق (APK) بإضافة المشاركة. يمكنك إرسال الوصل عبر واتساب أو طباعته من المتصفح.','L’impression nécessite la mise à jour de l’APK (plugin de partage). Vous pouvez envoyer le reçu par WhatsApp ou l’imprimer depuis le navigateur.'));
+    }
   }catch(e){console.error(e);try{nativePrintOld()}catch(_){toast(T('تعذّرت الطباعة','Impression impossible'))}}
 };
-window.__rcpt={rcptCanvas,pdfBlob,boxCanvas};
+window.__rcpt={rcptCanvas,pdfBlob,boxCanvas,shareFile,toBlob};
 })();
 </script>
 <style>.dv-m{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px}.dv-m small{white-space:nowrap}</style>
@@ -4406,7 +4665,7 @@ function portalList(){const q=pq.toLowerCase().trim();
     const st=e?`<span class="pt-st${e.on===false?' p':''}">${e.on===false?'موقوف':'مسموح'}</span>`:'';
     const bt=!e?`<button class="b sm" onclick="portalGrant('${c.id}')">منح الإذن</button>`
       :e.on===false?`<button class="b sm" onclick="portalSet('${e.id}',true)">تفعيل</button><button class="b s sm" onclick="portalRevoke('${e.id}')">حذف الرمز</button>`
-      :`<button class="b sm" onclick="portalCopy('${e.id}')">نسخ الرابط</button><button class="b s sm" onclick="portalShare('${e.id}')">${ic('share')}<span>واتساب</span></button><button class="b s sm" onclick="portalRegenM('${e.id}')">تغيير الرمز</button><button class="b s sm" onclick="portalSet('${e.id}',false)">إيقاف</button>`;
+      :`<button class="b sm" onclick="portalCopy('${e.id}')">نسخ الرابط</button><button class="b s sm" onclick="portalShare('${e.id}')">${ic('share')}<span>واتساب</span></button><button class="b s sm" onclick="portalQR('${e.id}')">QR</button><button class="b s sm" onclick="portalRegenM('${e.id}')">تغيير الرمز</button><button class="b s sm" onclick="portalSet('${e.id}',false)">إيقاف</button>`;
     const cd=e?`<small>رمز الدخول: <b dir="ltr" style="cursor:pointer;letter-spacing:1px" onclick="portalCode('${e.id}')">${esc(fc(e.id))}</b> · اضغط للنسخ</small>`:'';
     return `<div class="pt-r"><div class="n"><b>${esc(c.shop)}</b> ${st}<small>${esc(c.owner||'')} ${esc(c.phone||'')}</small>${cd}</div><div class="bs">${bt}</div></div>`}).join('')}
 window.portalM=function(q){if(!isMgr)return;if(typeof q==='string')pq=q;else if(q===undefined&&!document.getElementById('pq'))pq='';
@@ -4483,6 +4742,84 @@ window.doReject=async function(id){closeM();try{await upd('webOrders',id,{status
 
 window.portalOne=function(cid){const c=by('customers',cid);portalM(c?c.shop:'')};
 })();
+</script>
+<script>
+/* ===== v86: QR لكل زبون (يفتح صفحة الطلب برمز دخوله، ومنها يثبّت التطبيق) ===== */
+window.QRGen=(function(){
+  const E=[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
+  const B=[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49];
+  const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const a=Math.floor(v/7)+2;r-=(25*a-10)*a-55;if(v>=7)r-=36}return r};
+  const dcw=v=>Math.floor(raw(v)/8)-E[v]*B[v];
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+  const rsDiv=d=>{const r=new Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r};
+  const rsRem=(data,div)=>{const r=new Array(div.length).fill(0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>{r[i]^=mul(c,f)})}return r};
+  function matrix(text){
+    const data=Array.from(new TextEncoder().encode(text));
+    let ver=1;for(;;ver++){const cc=ver<10?8:16;if(4+cc+data.length*8<=dcw(ver)*8)break;if(ver>=40)throw new Error('too long')}
+    const bits=[];const put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};
+    put(4,4);put(data.length,ver<10?8:16);data.forEach(b=>put(b,8));
+    const cap=dcw(ver)*8;put(0,Math.min(4,cap-bits.length));while(bits.length%8)bits.push(0);
+    const bytes=[];for(let i=0;i<bits.length;i+=8){let v=0;for(let j=0;j<8;j++)v=(v<<1)|bits[i+j];bytes.push(v)}
+    for(let p=0xEC;bytes.length<dcw(ver);p^=0xEC^0x11)bytes.push(p);
+    const nb=B[ver],eb=E[ver],rc=Math.floor(raw(ver)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),div=rsDiv(eb),blocks=[];
+    for(let i=0,k=0;i<nb;i++){const d=bytes.slice(k,k+sl-eb+(i<ns?0:1));k+=d.length;const e=rsRem(d,div);if(i<ns)d.push(0);blocks.push(d.concat(e))}
+    const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-eb||j>=ns)all.push(b[i])});
+    const size=ver*4+17,M=[],F=[];for(let i=0;i<size;i++){M.push(new Array(size).fill(false));F.push(new Array(size).fill(false))}
+    const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+    for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+    [[3,3],[size-4,3],[3,size-4]].forEach(([cx,cy])=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;if(x>=0&&x<size&&y>=0&&y<size)set(x,y,d!==2&&d!==4)}});
+    let ap=[];if(ver>1){const n=Math.floor(ver/7)+2,st=ver===32?26:Math.ceil((ver*4+4)/(n*2-2))*2;ap=[6];for(let p=size-7;ap.length<n;p-=st)ap.splice(1,0,p)}
+    ap.forEach((y,i)=>ap.forEach((x,j)=>{if((i===0&&j===0)||(i===0&&j===ap.length-1)||(i===ap.length-1&&j===0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(x+dx,y+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}));
+    const fmt=m=>{const d=m;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412,g=i=>((b>>>i)&1)!==0;
+      for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+      for(let i=0;i<8;i++)set(size-1-i,8,g(i));for(let i=8;i<15;i++)set(8,size-15+i,g(i));set(8,size-8,true)};
+    fmt(0);
+    if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(ver<<12)|r;for(let i=0;i<18;i++){const v=((b>>>i)&1)!==0,a=size-11+i%3,c=Math.floor(i/3);set(a,c,v);set(c,a,v)}}
+    let k=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;if(!F[y][x]&&k<all.length*8){M[y][x]=((all[k>>>3]>>>(7-(k&7)))&1)!==0;k++}}}
+    const mk=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const apply=m=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&mk[m](x,y))M[y][x]=!M[y][x]};
+    const pen=()=>{let p=0;for(let t=0;t<2;t++){for(let a=0;a<size;a++){let run=1;for(let b=1;b<size;b++){const c=t?M[b][a]:M[a][b],q=t?M[b-1][a]:M[a][b-1];if(c===q){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}}
+      for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}
+      let d=0;M.forEach(r=>r.forEach(c=>{if(c)d++}));p+=Math.floor(Math.abs(d*20-size*size*10)/(size*size))*10;return p};
+    let best=0,bp=1e9;for(let m=0;m<8;m++){apply(m);fmt(m);const p=pen();if(p<bp){bp=p;best=m}apply(m)}
+    apply(best);fmt(best);return M;
+  }
+  /* يرسم بطاقة QR كاملة على canvas ويعيده */
+  function card(link,title,sub){
+    const M=matrix(link),n=M.length,q=4,cell=Math.max(4,Math.floor(480/(n+q*2))),qs=(n+q*2)*cell,W=560,H=qs+250;
+    const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),ff=getComputedStyle(document.body).fontFamily;
+    x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textAlign='center';x.fillStyle='#0f2b46';
+    x.font='700 34px '+ff;x.fillText(title,W/2,56,W-40);
+    if(sub){x.fillStyle='#64748b';x.font='400 22px '+ff;x.fillText(sub,W/2,92,W-40)}
+    const ox=(W-qs)/2,oy=110;x.fillStyle='#fff';x.fillRect(ox,oy,qs,qs);x.fillStyle='#000';
+    for(let y=0;y<n;y++)for(let z=0;z<n;z++)if(M[y][z])x.fillRect(ox+(z+q)*cell,oy+(y+q)*cell,cell,cell);
+    return {cv,bottom:oy+qs};
+  }
+  return {matrix,card};
+})();
+(function(){
+  const _t=(a,f)=>window.LANG==='fr'?f:a;
+  window.portalQR=async function(code){
+    const l=linkOf(code),e=S.portalc.find(x=>x.id===code);
+    if(!l){toast(_t('اكتب رابط موقعك أولًا','Saisissez d’abord le lien de votre site'));return}
+    const cn=(S.cfg&&S.cfg.name)||'Wadiestock',shop=(e&&e.shop)||'';
+    let r;try{r=QRGen.card(l,shop||cn,cn)}catch(err){console.error(err);toast(_t('تعذّر إنشاء QR','Impossible de créer le QR'));return}
+    const cv=r.cv,x=cv.getContext('2d'),ff=getComputedStyle(document.body).fontFamily;
+    x.textAlign='center';x.fillStyle='#0f2b46';x.font='700 30px '+ff;x.fillText(fc(code),cv.width/2,r.bottom+40);
+    x.fillStyle='#64748b';x.font='400 21px '+ff;x.fillText(_t('امسح الرمز لفتح صفحة الطلب وتثبيت التطبيق','Scannez pour ouvrir la page de commande et installer l’application'),cv.width/2,r.bottom+78,cv.width-30);
+    window._qrCv=cv;window._qrName='QR-'+(shop||code).replace(/[^\w\u0600-\u06FF-]+/g,'_');
+    openM(`<h2>QR · ${esc(shop)}</h2><p class="mut" style="text-align:center">${_t('يفتح هذا الرمز صفحة طلب الزبون برمز دخوله، ومنها يثبّت التطبيق على هاتفه.','Ce code ouvre la page de commande du client avec son code d’accès, d’où il installe l’application.')}</p><div style="text-align:center"><img id="qrimg" alt="QR" style="max-width:100%;border-radius:12px;border:1px solid var(--bd)"></div><p class="row"><button class="b" onclick="portalQRShare()">${_t('مشاركة / حفظ الصورة','Partager / enregistrer')}</button><button class="b s" onclick="closeM()">${_t('إغلاق','Fermer')}</button></p>`);
+    const im=document.getElementById('qrimg');if(im)im.src=cv.toDataURL('image/png');
+  };
+  window.portalQRShare=async function(){
+    const cv=window._qrCv;if(!cv)return;
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png')),name=window._qrName+'.png',R=window.__rcpt||{};
+    try{const res=R.shareFile?await R.shareFile(blob,name,'image/png',name):'unsupported';if(res!=='unsupported')return}catch(e){}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+    toast(_t('اضغط مطولًا على الصورة لحفظها أو التقط لقطة شاشة','Appuyez longuement sur l’image pour l’enregistrer ou faites une capture d’écran'));
+  };
+})();
+
 </script>
 </body>
 </html>

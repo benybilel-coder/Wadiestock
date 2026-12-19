@@ -1,5 +1,5 @@
 // Wadiestock service worker: يتيح فتح التطبيق وخريطة التتبع بدون إنترنت
-const V='ws-v85',T='ws-tiles',OWN=['./','index.html','order.html','config.js','manifest.webmanifest','order.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/logo-mark.png'];
+const V='ws-v89',T='ws-tiles',OWN=['./','index.html','order.html','config.js','manifest.webmanifest','order.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/logo-mark.png'];
 const FBJS=['app','auth','firestore'].map(n=>'https://www.gstatic.com/firebasejs/10.14.1/firebase-'+n+'-compat.js');
 const EXT=['www.gstatic.com','fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all([...OWN,...FBJS].map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});

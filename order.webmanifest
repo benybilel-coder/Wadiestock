@@ -1,8 +1,8 @@
 {
  "id": "order",
- "name": "طلب جديد",
- "short_name": "طلب",
- "description": "اطلب بضاعتك مباشرة من المورّد",
+ "name": "Wadiestock commande",
+ "short_name": "Wadiestock commande",
+ "description": "Wadiestock commande : commandez vos produits directement auprès du fournisseur · اطلب بضاعتك مباشرة من المورّد",
  "start_url": "./order.html",
  "scope": "./",
  "display": "standalone",
